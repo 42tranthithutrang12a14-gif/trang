@@ -1,187 +1,212 @@
-import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync } from "node:fs";
-import os from "node:os";
-import path from "node:path";
-import ExcelJS from "exceljs";
 import { describe, it, expect } from "vitest";
-import ledgerJson from "@/content/so-ke-toan.json";
-import { FUND_BANK, FUND_CASH, SHEETS, buildLedgerWorkbook, ledgerLayout, type LedgerSpec } from "@/lib/so-ke-toan";
+import { SHEETS, ledgerLayout } from "@/lib/so-ke-toan";
+import {
+  HAS_LIBREOFFICE,
+  buildAndRecalculate,
+  compareSummary,
+  model,
+  num,
+  rowTexts,
+  valueAt,
+} from "./helpers/ledger-recalc";
+import {
+  BUSY_CONFIG,
+  CATALOG,
+  CATALOG_CONFIG,
+  DIRECT_NO_RATE_CONFIG,
+  G,
+  GAP_CONFIG,
+  GAP_ENTRIES,
+  SETUP_ISSUES_CONFIG,
+  SETUP_ISSUES_EXPECTED,
+  SPEC,
+  YEAR_DEDUCTION,
+  YEAR_DIRECT,
+  busyYear,
+} from "./helpers/ledger-scenarios";
+import { day } from "./helpers/ledger-recalc";
 
-// Fills the workbook with test rows, lets LibreOffice recalculate it, and compares every summary
-// figure and running balance with values computed here. Skipped where LibreOffice is not installed.
-const hasLibreOffice = spawnSync("soffice", ["--version"]).status === 0;
-
-const SPEC = ledgerJson as LedgerSpec;
+// These tests fill the workbook, let LibreOffice calculate every formula, and compare the result with
+// a model written in tests/helpers/ledger-recalc.ts. Skipped where LibreOffice (`soffice`) is not installed.
 const LAYOUT = ledgerLayout(SPEC);
-const YEAR = 2026;
-const CASH_OPEN = 2_000_000;
-const BANK_OPEN = 30_000_000;
-const CUSTOM = "Cho thuê lại mặt bằng";
-const SALES = SPEC.income_groups[0].name;
-const OTHER = SPEC.income_groups[1].name;
-const group = (name: string) => {
-  const found = [...SPEC.income_groups, ...SPEC.expense_groups].find((g) => g.name === name);
-  if (!found) throw new Error(`Không có nhóm ${name}`);
-  return found.name;
-};
-const day = (d: number, m: number, y = YEAR) => new Date(Date.UTC(y, m - 1, d));
+const run = HAS_LIBREOFFICE ? describe : describe.skip;
+const TIMEOUT = 300_000;
 
-type Entry = { date: Date | null; group: string | null; in?: number; out?: number; vat?: number; fund: string | null };
+const checkNumber = (calc: Awaited<ReturnType<typeof buildAndRecalculate>>, row: number) => num(calc.getWorksheet(SHEETS.check)!, `B${row}`);
+const statusOf = (calc: Awaited<ReturnType<typeof buildAndRecalculate>>) => String(valueAt(calc.getWorksheet(SHEETS.check)!, LAYOUT.check.status));
+const yearCell = (calc: Awaited<ReturnType<typeof buildAndRecalculate>>, row: number) => num(calc.getWorksheet(SHEETS.summary)!, `N${row}`);
 
-const ENTRIES: (Entry | null)[] = [
-  { date: day(5, 1), group: group("Chủ sở hữu góp vốn"), in: 50_000_000, fund: FUND_BANK },
-  { date: day(6, 1), group: group("Mua hàng hóa, nguyên vật liệu"), out: 11_000_000, vat: 1_000_000, fund: FUND_BANK },
-  { date: day(7, 1), group: SALES, in: 3_300_000, vat: 300_000, fund: FUND_CASH },
-  { date: day(10, 1), group: group("Thuê mặt bằng, văn phòng"), out: 5_000_000, fund: FUND_CASH },
-  { date: day(12, 1), group: group("Chuyển tiền nội bộ đi"), out: 10_000_000, fund: FUND_BANK },
-  { date: day(12, 1), group: group("Nhận tiền chuyển nội bộ"), in: 10_000_000, fund: FUND_CASH },
-  { date: day(31, 1), group: SALES, in: 22_000_000, vat: 2_000_000, fund: FUND_BANK },
-  { date: day(1, 2), group: group("Lương, tiền công"), out: 8_000_000, fund: FUND_CASH },
-  { date: day(15, 2), group: SALES, out: 1_100_000, vat: 100_000, fund: FUND_CASH }, // trả lại tiền cho khách
-  { date: day(20, 2), group: OTHER, in: 500_000, fund: FUND_CASH },
-  { date: day(28, 2), group: group("Nộp thuế"), out: 1_200_000, fund: FUND_BANK }, // không tính vào lãi lỗ
-  { date: day(3, 3), group: CUSTOM, in: 2_200_000, vat: 200_000, fund: FUND_BANK }, // nhóm người dùng tự thêm
-  { date: day(10, 3), group: SALES, in: 1_000_000, fund: null }, // thiếu quỹ
-  { date: day(11, 3), group: null, out: 300_000, fund: FUND_CASH }, // thiếu nhóm
-  { date: null, group: group("Mua hàng hóa, nguyên vật liệu"), out: 700_000, fund: FUND_CASH }, // thiếu ngày
-  { date: day(15, 12, YEAR - 1), group: SALES, in: 900_000, fund: FUND_CASH }, // ngoài năm ghi sổ
-  { date: day(31, 12), group: SALES, in: 1_100_000, vat: 100_000, fund: FUND_CASH },
-  null, // dòng trống ở giữa
-  { date: day(5, 4), group: group("Điện, nước, internet, điện thoại"), out: 550_000, vat: 50_000, fund: FUND_BANK },
-];
+run("Sổ thu chi tính lại bằng LibreOffice", () => {
+  it(
+    "TL1: năm tính GTGT khấu trừ khớp mô hình ở cả 12 tháng và cả năm (bán chịu, mua chịu, đặt cọc, trả hàng, kiểm kê, ví)",
+    async () => {
+      const scenario = YEAR_DEDUCTION;
+      const calc = await buildAndRecalculate(SPEC, scenario.config, scenario.entries);
+      const expected = model(SPEC, scenario.config, scenario.entries);
+      expect(compareSummary(SPEC, scenario.config, calc, expected)).toEqual([]);
 
-const incomeNames = [...SPEC.income_groups.map((g) => g.name), CUSTOM];
-const expenseNames = SPEC.expense_groups.map((g) => g.name);
-const inResult = new Map([...SPEC.income_groups, ...SPEC.expense_groups].map((g) => [g.name, g.in_result]));
-inResult.set(CUSTOM, true);
-
-const numberAt = (ws: ExcelJS.Worksheet, address: string): number | string => {
-  const cell = ws.getCell(address);
-  const value = cell.formula ? cell.result : cell.value;
-  return typeof value === "number" ? value : value === null || value === undefined ? "" : String(value);
-};
-
-async function recalculated(): Promise<ExcelJS.Workbook> {
-  const workbook = buildLedgerWorkbook(SPEC, YEAR);
-  const setup = workbook.getWorksheet(SHEETS.setup)!;
-  setup.getCell(LAYOUT.setup.cashOpen).value = CASH_OPEN;
-  setup.getCell(LAYOUT.setup.bankOpen).value = BANK_OPEN;
-  setup.getCell(LAYOUT.setup.incomeFirst + SPEC.income_groups.length, 1).value = CUSTOM;
-  const journal = workbook.getWorksheet(SHEETS.journal)!;
-  ENTRIES.forEach((entry, i) => {
-    if (!entry) return;
-    const row = LAYOUT.journal.first + i;
-    const cells: [number, ExcelJS.CellValue | undefined][] = [
-      [1, entry.date], [4, entry.group], [5, entry.in], [6, entry.out], [7, entry.vat], [8, entry.fund],
-    ];
-    for (const [column, value] of cells) {
-      if (value !== null && value !== undefined) journal.getCell(row, column).value = value;
-    }
-  });
-  // Drop cached results so LibreOffice has to compute every formula.
-  for (const ws of workbook.worksheets) {
-    ws.eachRow((row) => row.eachCell((cell) => {
-      if (cell.formula) cell.value = { formula: cell.formula };
-    }));
-  }
-  const dir = mkdtempSync(path.join(os.tmpdir(), "so-thu-chi-"));
-  const source = path.join(dir, "so.xlsx");
-  await workbook.xlsx.writeFile(source);
-  execFileSync(
-    "soffice",
-    [`-env:UserInstallation=file://${dir}/profile`, "--headless", "--norestore", "--convert-to", "xlsx", "--outdir", path.join(dir, "out"), source],
-    { timeout: 240_000, stdio: "ignore" },
+      // Numbers worked out by hand from the entries (million đồng in comments), so the model is not the only judge.
+      const R = LAYOUT.summary;
+      expect(yearCell(calc, R.revenue)).toBe(68_000_000); // 10+50+2+5-5+1+2+3-1+1
+      expect(yearCell(calc, R.otherIncome)).toBe(500_000);
+      expect(yearCell(calc, R.purchases)).toBe(54_600_000); // 20+30+6,6+6+2-10
+      expect(yearCell(calc, R.cogs)).toBe(52_600_000); // tồn đầu 10 + mua 54,6 - tồn cuối 12
+      expect(yearCell(calc, R.opex)).toBe(27_100_000);
+      expect(yearCell(calc, R.profit)).toBe(-11_200_000); // 68 + 0,5 - 52,6 - 27,1
+      expect(yearCell(calc, R.nonDocs)).toBe(12_600_000); // mua tiền mặt 6,6 + 6 từ người bán gõ tên Bà Tư
+      expect(yearCell(calc, R.nonGroups)).toBe(11_000_000); // tiền phạt 1 + lương chủ 10
+      expect(yearCell(calc, R.vatOut)).toBe(6_350_000);
+      expect(yearCell(calc, R.vatIn)).toBe(7_000_000); // 2 + 3 - 1 + 3 (tài sản)
+      expect(yearCell(calc, R.vatNotDeductible)).toBe(600_000); // thuế của khoản mua tiền mặt 6,6
+      expect(yearCell(calc, R.vatPayable)).toBe(-650_000);
+      expect(yearCell(calc, R.receivable)).toBe(18_900_000); // 5 + 53,9 - 30 - 10 (khách Y đặt cọc)
+      expect(yearCell(calc, R.payable)).toBe(3_000_000); // 3 + 22 - 22
+    },
+    TIMEOUT,
   );
-  const result = new ExcelJS.Workbook();
-  await result.xlsx.readFile(path.join(dir, "out", "so.xlsx"));
-  return result;
-}
 
-describe.skipIf(!hasLibreOffice)("sổ thu chi: LibreOffice tính lại với số liệu thử", () => {
-  it("SK11: tồn quỹ từng dòng và mọi chỉ tiêu tổng hợp 12 tháng khớp số tính độc lập", async () => {
-    const workbook = await recalculated();
-    const journal = workbook.getWorksheet(SHEETS.journal)!;
-    const summary = workbook.getWorksheet(SHEETS.summary)!;
-    const s = LAYOUT.summary;
-    const mismatches: string[] = [];
-    const check = (label: string, got: number | string, want: number | string) => {
-      if (got !== want) mismatches.push(`${label}: file=${JSON.stringify(got)} mong đợi=${JSON.stringify(want)}`);
-    };
+  it(
+    "TL2: dòng nào cần xem lại thì báo đúng dòng đó, các dòng còn lại để trống; không dòng nào bị đánh dấu lỗi",
+    async () => {
+      const scenario = YEAR_DEDUCTION;
+      const calc = await buildAndRecalculate(SPEC, scenario.config, scenario.entries);
+      scenario.entries.forEach((entry, i) => {
+        if (!entry) return;
+        const texts = rowTexts(calc, SPEC, i);
+        expect(texts.fix, `dòng ${i}`).toBe("");
+        const want = scenario.reviews[i];
+        if (want) expect(texts.review, `dòng ${i}`).toContain(want);
+        else expect(texts.review, `dòng ${i}`).toBe("");
+      });
+      expect(checkNumber(calc, LAYOUT.check.errors)).toBe(0);
+      expect(checkNumber(calc, LAYOUT.check.warnings)).toBe(Object.keys(scenario.reviews).length);
+      expect(checkNumber(calc, LAYOUT.check.noStock)).toBe(0);
+      expect(checkNumber(calc, LAYOUT.check.transferGap)).toBe(0);
+      expect(statusOf(calc)).toContain("⚠");
+    },
+    TIMEOUT,
+  );
 
-    for (const ws of workbook.worksheets) {
-      ws.eachRow((row) => row.eachCell((cell) => {
-        const value = cell.formula ? cell.result : cell.value;
-        const text = value && typeof value === "object" && "error" in value ? String(value.error) : String(value ?? "");
-        if (/^#(REF|NAME|VALUE|DIV|N\/A|NUM|NULL)/.test(text)) mismatches.push(`${ws.name}!${cell.address}: ${text}`);
-      }));
-    }
+  it(
+    "TL3: đối chiếu quỹ với tiền thật và ô tra công nợ theo tên",
+    async () => {
+      const scenario = YEAR_DEDUCTION;
+      const calc = await buildAndRecalculate(SPEC, scenario.config, scenario.entries);
+      expect(checkNumber(calc, LAYOUT.check.fundDiff)).toBe(1); // tiền mặt thực tế hơn sổ 100.000, ngân hàng khớp
+      const check = calc.getWorksheet(SHEETS.check)!;
+      expect(num(check, `D${LAYOUT.check.fundFirst}`)).toBe(100_000);
+      expect(num(check, `D${LAYOUT.check.fundFirst + 1}`)).toBe(0);
+      // "Nhà thầu X": bán chịu 55 trừ giảm giá 1,1; đã trả 30
+      expect(num(check, `B${LAYOUT.check.custSales}`)).toBe(53_900_000);
+      expect(num(check, `B${LAYOUT.check.custPaid}`)).toBe(30_000_000);
+      expect(num(check, `B${LAYOUT.check.custBalance}`)).toBe(23_900_000);
+    },
+    TIMEOUT,
+  );
 
-    let cash = CASH_OPEN;
-    let bank = BANK_OPEN;
-    ENTRIES.forEach((entry, i) => {
-      const row = LAYOUT.journal.first + i;
-      if (!entry) {
-        check(`L${row} (dòng trống)`, numberAt(journal, `L${row}`), "");
-        return;
-      }
-      const delta = (entry.in ?? 0) - (entry.out ?? 0);
-      if (entry.fund === FUND_CASH) cash += delta;
-      if (entry.fund === FUND_BANK) bank += delta;
-      check(`L${row} tồn tiền mặt`, numberAt(journal, `L${row}`), cash);
-      check(`M${row} tồn ngân hàng`, numberAt(journal, `M${row}`), bank);
-    });
-    check("dòng chưa ghi vẫn trống", numberAt(journal, `L${LAYOUT.journal.first + ENTRIES.length}`), "");
+  it(
+    "TL4: năm tính GTGT trực tiếp: thuế = doanh thu từng nhóm × tỷ lệ, tính vào lãi lỗ, cột thuế GTGT không được dùng",
+    async () => {
+      const scenario = YEAR_DIRECT;
+      const calc = await buildAndRecalculate(SPEC, scenario.config, scenario.entries);
+      const expected = model(SPEC, scenario.config, scenario.entries);
+      expect(compareSummary(SPEC, scenario.config, calc, expected)).toEqual([]);
+      const R = LAYOUT.summary;
+      // 1% × 60 + 5% × 40 + 3% × 30 + 2% × 10 + (5% × 20 + 1% × 33.333.333 làm tròn ở tháng 5)
+      expect(yearCell(calc, R.vatDirect)).toBe(5_033_333);
+      expect(yearCell(calc, R.vatIn)).toBe(0);
+      expect(yearCell(calc, R.vatOut)).toBe(0);
+      expect(yearCell(calc, R.vatPayable)).toBe(5_033_333);
+      // doanh thu gồm thuế 193.333.333 - giá vốn 7 - chi phí 3 - thuế GTGT trực tiếp 5.033.333
+      expect(yearCell(calc, R.profit)).toBe(178_300_000);
+      scenario.entries.forEach((entry, i) => {
+        if (!entry) return;
+        const texts = rowTexts(calc, SPEC, i);
+        expect(texts.fix, `dòng ${i}`).toBe("");
+        const want = scenario.reviews[i];
+        if (want) expect(texts.review, `dòng ${i}`).toContain(want);
+        else expect(texts.review, `dòng ${i}`).toBe("");
+      });
+    },
+    TIMEOUT,
+  );
 
-    const entries = ENTRIES.filter((entry): entry is Entry => entry !== null);
-    const net = (amount: number | undefined, vat: number | undefined) => (amount ? amount - (vat ?? 0) : 0);
-    const yearTotals = new Map<number, number>();
-    for (let month = 1; month <= 12; month++) {
-      const column = String.fromCharCode("A".charCodeAt(0) + month);
-      const inMonth = entries.filter((e) => e.date && e.date.getUTCFullYear() === YEAR && e.date.getUTCMonth() === month - 1);
-      const upToMonthEnd = entries.filter((e) => e.date && e.date.getTime() < Date.UTC(YEAR, month, 1));
-      const fundEnd = (open: number, fund: string) =>
-        open + upToMonthEnd.filter((e) => e.fund === fund).reduce((sum, e) => sum + (e.in ?? 0) - (e.out ?? 0), 0);
-      const detail = (names: string[], sign: 1 | -1) =>
-        names.map((name) => inMonth.filter((e) => e.group === name).reduce((sum, e) => sum + sign * (net(e.in, e.vat) - net(e.out, e.vat)), 0));
-      const incomeDetail = detail(incomeNames, 1);
-      const expenseDetail = detail(expenseNames, -1);
-      const flagged = (names: string[], values: number[]) => values.reduce((sum, value, i) => sum + (inResult.get(names[i]) ? value : 0), 0);
-      const totalIn = inMonth.reduce((sum, e) => sum + (e.in ?? 0), 0);
-      const totalOut = inMonth.reduce((sum, e) => sum + (e.out ?? 0), 0);
-      const revenue = flagged(incomeNames, incomeDetail);
-      const cost = flagged(expenseNames, expenseDetail);
-      const expected = new Map<number, number>([
-        [s.totalIn, totalIn],
-        [s.totalOut, totalOut],
-        [s.net, totalIn - totalOut],
-        [s.cashEnd, fundEnd(CASH_OPEN, FUND_CASH)],
-        [s.bankEnd, fundEnd(BANK_OPEN, FUND_BANK)],
-        [s.revenue, revenue],
-        [s.expense, cost],
-        [s.profit, revenue - cost],
-        [s.vatOut, inMonth.reduce((sum, e) => sum + (e.in ? (e.vat ?? 0) : 0), 0)],
-        [s.vatIn, inMonth.reduce((sum, e) => sum + (e.out ? (e.vat ?? 0) : 0), 0)],
-        [s.incomeTotal, incomeDetail.reduce((a, b) => a + b, 0)],
-        [s.expenseTotal, expenseDetail.reduce((a, b) => a + b, 0)],
-      ]);
-      incomeDetail.forEach((value, i) => expected.set(s.incomeDetailFirst + i, value));
-      expenseDetail.forEach((value, i) => expected.set(s.expenseDetailFirst + i, value));
-      for (const [row, want] of expected) {
-        check(`Tổng hợp tháng ${month}, dòng ${row}`, numberAt(summary, `${column}${row}`), want);
-        const keepsLast = row === s.cashEnd || row === s.bankEnd;
-        yearTotals.set(row, keepsLast ? want : (yearTotals.get(row) ?? 0) + want);
-      }
-    }
-    for (const [row, want] of yearTotals) {
-      check(`Tổng hợp cả năm, dòng ${row}`, numberAt(summary, `N${row}`), want);
-    }
+  it(
+    "TL5: bảng lỗi cố ý: mỗi dòng sai một quy tắc thì báo đúng lời nhắc ở đúng dòng đó",
+    async () => {
+      const entries = CATALOG.map((row) => row.entry);
+      const calc = await buildAndRecalculate(SPEC, CATALOG_CONFIG, entries);
+      let fixRows = 0;
+      let reviewRows = 0;
+      CATALOG.forEach((row, i) => {
+        const texts = rowTexts(calc, SPEC, i);
+        if (row.fix) expect(texts.fix, `${i}: ${row.why}`).toContain(row.fix);
+        else expect(texts.fix, `${i}: ${row.why}`).toBe("");
+        if (row.review) expect(texts.review, `${i}: ${row.why}`).toContain(row.review);
+        else expect(texts.review, `${i}: ${row.why}`).toBe("");
+        if (row.fix) fixRows++;
+        if (row.review) reviewRows++;
+      });
+      expect(checkNumber(calc, LAYOUT.check.errors)).toBe(fixRows);
+      expect(checkNumber(calc, LAYOUT.check.warnings)).toBe(reviewRows);
+      expect(statusOf(calc)).toContain("✗");
+    },
+    TIMEOUT,
+  );
 
-    incomeNames.forEach((name, i) => check(`tên nhóm thu ${i + 1}`, numberAt(summary, `A${s.incomeDetailFirst + i}`), name));
-    expenseNames.forEach((name, i) => check(`tên nhóm chi ${i + 1}`, numberAt(summary, `A${s.expenseDetailFirst + i}`), name));
-    for (const row of [s.checkNoDate, s.checkNoGroup, s.checkNoFund, s.checkOutsideYear]) {
-      check(`ô kiểm tra dòng ${row}`, numberAt(summary, `B${row}`), 1);
-    }
+  it(
+    "TL6: trang Thiết lập sai thì trang Kiểm tra đếm đủ: nhóm trùng tên, thiếu Kiểu, Kiểu sai khối, quỹ trùng tên",
+    async () => {
+      const calc = await buildAndRecalculate(SPEC, SETUP_ISSUES_CONFIG, []);
+      expect(checkNumber(calc, LAYOUT.check.setupIssues)).toBe(SETUP_ISSUES_EXPECTED);
+      expect(statusOf(calc)).toContain("✗");
+    },
+    TIMEOUT,
+  );
 
-    expect(mismatches).toEqual([]);
-  }, 300_000);
+  it(
+    "TL7: cách Trực tiếp mà nhóm Doanh thu chưa có tỷ lệ thì báo lỗi thiết lập",
+    async () => {
+      const entries = [{ date: day(15, 5), group: G.rent, in: 20_000_000, fund: SPEC.funds[1], docType: "Hóa đơn", invoice: "R1", partner: "Khách" }];
+      const calc = await buildAndRecalculate(SPEC, DIRECT_NO_RATE_CONFIG, entries);
+      expect(checkNumber(calc, LAYOUT.check.setupIssues)).toBe(1);
+      expect(statusOf(calc)).toContain("✗");
+      // The same setup is fine while the group has no revenue: only groups in use need a rate.
+      const unused = [{ date: day(15, 5), group: G.sell, in: 20_000_000, fund: SPEC.funds[1], docType: "Hóa đơn", invoice: "R2", partner: "Khách" }];
+      const fine = await buildAndRecalculate(SPEC, DIRECT_NO_RATE_CONFIG, unused);
+      expect(checkNumber(fine, LAYOUT.check.setupIssues)).toBe(0);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL8: chuyển tiền một chiều và tháng có mua hàng nhưng chưa kiểm kê đều được nhắc; sổ trắng thì báo khớp",
+    async () => {
+      const calc = await buildAndRecalculate(SPEC, GAP_CONFIG, GAP_ENTRIES);
+      expect(checkNumber(calc, LAYOUT.check.transferGap)).toBe(10_000_000);
+      expect(checkNumber(calc, LAYOUT.check.noStock)).toBe(1);
+      expect(checkNumber(calc, LAYOUT.check.errors)).toBe(0);
+      expect(statusOf(calc)).toContain("⚠");
+
+      expect(checkNumber(calc, LAYOUT.check.rowsUsed)).toBe(GAP_ENTRIES.length);
+      const blank = await buildAndRecalculate(SPEC, GAP_CONFIG, []);
+      expect(statusOf(blank)).toContain("✓");
+      expect(yearCell(blank, LAYOUT.summary.revenue)).toBe(0);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL9: gần kín 3.000 dòng vẫn tính đúng, đủ nhanh, và trang Kiểm tra nhắc sắp hết chỗ",
+    async () => {
+      const entries = busyYear(2900);
+      const calc = await buildAndRecalculate(SPEC, BUSY_CONFIG, entries);
+      const expected = model(SPEC, BUSY_CONFIG, entries);
+      expect(compareSummary(SPEC, BUSY_CONFIG, calc, expected)).toEqual([]);
+      expect(checkNumber(calc, LAYOUT.check.rowsUsed)).toBe(2900);
+      expect(checkNumber(calc, LAYOUT.check.errors)).toBe(0);
+      expect(statusOf(calc)).toContain("⚠");
+    },
+    TIMEOUT,
+  );
 });

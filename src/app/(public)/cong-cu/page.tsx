@@ -5,7 +5,7 @@ import thaoTacJson from "@/content/thao-tac.json";
 import { DraftNotice } from "@/components/draft-notice";
 import { isVisible } from "@/lib/bat-dau";
 import { CONTENT_PREVIEW } from "@/lib/content/preview";
-import type { LedgerSpec } from "@/lib/so-ke-toan";
+import { KIND_EFFECT, type LedgerSpec } from "@/lib/so-ke-toan";
 import { visibleGuides, type ThaoTacContent } from "@/lib/thao-tac";
 
 export const metadata: Metadata = {
@@ -92,7 +92,7 @@ export default function CongCuPage() {
 
           <details className="mt-5">
             <summary className="cursor-pointer text-sm font-semibold text-accent">
-              Xem {ledger.income_groups.length + ledger.expense_groups.length} nhóm thu, chi có sẵn (bạn sửa và thêm được)
+              Xem {[...ledger.income_groups, ...ledger.expense_groups].filter((group) => group.name).length} nhóm thu, chi có sẵn (bạn sửa và thêm được)
             </summary>
             <div className="mt-3 grid gap-4 sm:grid-cols-2">
               {[
@@ -102,12 +102,47 @@ export default function CongCuPage() {
                 <div key={label}>
                   <p className="mb-1.5 text-xs font-semibold text-foreground">{label}</p>
                   <ul className="space-y-1.5">
-                    {groups.map((group) => (
-                      <li key={group.name} className="text-xs leading-relaxed text-muted">
-                        <span className="font-medium text-foreground">{group.name}</span>
-                        {!group.in_result && <span className="ml-1 rounded bg-border px-1 py-0.5">không tính vào lãi, lỗ</span>}
+                    {groups
+                      .filter((group) => group.name)
+                      .map((group) => (
+                        <li key={group.name} className="text-xs leading-relaxed text-muted">
+                          <span className="font-medium text-foreground">{group.name}</span>
+                          <span className="ml-1 rounded bg-border px-1 py-0.5">
+                            {group.kind}: {KIND_EFFECT[group.kind] ?? ""}
+                          </span>
+                          <br />
+                          {group.example}
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+
+          <details className="mt-3">
+            <summary className="cursor-pointer text-sm font-semibold text-accent">
+              Ghi thế nào? Cách ghi theo từng loại hàng, từng việc
+            </summary>
+            <div className="mt-3 space-y-4">
+              {ledger.situations.map((family) => (
+                <div key={family.id}>
+                  <p className="text-xs font-semibold text-foreground">{family.title}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted">{family.intro}</p>
+                  <ul className="mt-2 space-y-2">
+                    {family.items.map((item) => (
+                      <li key={item.when} className="rounded-lg border border-border px-3 py-2 text-xs leading-relaxed text-muted">
+                        <span className="font-medium text-foreground">{item.when}</span>
                         <br />
-                        {group.example}
+                        {item.side === "–" ? (
+                          <span>{item.group}</span>
+                        ) : (
+                          <span>
+                            Nhóm: {item.group}. Cột {item.side}. Quỹ: {item.fund}.
+                          </span>
+                        )}
+                        <br />
+                        {item.note}
                       </li>
                     ))}
                   </ul>
@@ -120,6 +155,20 @@ export default function CongCuPage() {
             <summary className="cursor-pointer text-sm font-semibold text-accent">Lưu ý khi ghi sổ</summary>
             <ul className="mt-3 space-y-1.5">
               {ledger.notes.map((note) => (
+                <li key={note} className="flex gap-2 text-sm text-muted">
+                  <span>•</span>
+                  <span className="leading-relaxed">{note}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+
+          <details className="mt-3">
+            <summary className="cursor-pointer text-sm font-semibold text-accent">
+              Lưu ý về thuế, bảo hiểm, lương (nguồn ghi trong ngoặc, còn là bản nháp)
+            </summary>
+            <ul className="mt-3 space-y-1.5">
+              {ledger.legal_notes.map((note) => (
                 <li key={note} className="flex gap-2 text-sm text-muted">
                   <span>•</span>
                   <span className="leading-relaxed">{note}</span>
