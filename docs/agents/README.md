@@ -37,6 +37,7 @@ Không agent nào sửa file của agent kia.
 
 1. **Sổ kế toán thực tế và đúng luật** (`src/content/so-ke-toan.json`, file Excel tải ở trang `/cong-cu`):
    - Đọc toàn văn Thông tư 132/2018/TT-BTC (phụ lục danh mục và mẫu sổ cho DN siêu nhỏ), kiểm tra còn hiệu lực hay đã có văn bản thay thế. Ghi đặc tả: tên sổ, mã mẫu, các cột, cách ghi.
+   - Việc tra cứu đang chờ từ vòng sổ v2 (2026-11-26): bảy mục NC-047 trở đi, liệt kê trong `bien-tap.md`, mục "Câu hỏi cho agent Nghiên cứu" (vòng 68), lý do ở `phan-tich-so-thu-chi.md` mục 5.
    - Nghiên cứu tính thực tế, linh hoạt: nhóm thu, nhóm chi chi tiết mà DN siêu nhỏ thật sự cần; khoản chi nào cần hóa đơn, chứng từ để được tính vào chi phí; thuế GTGT đầu ra, đầu vào; tiền mặt và chuyển khoản. Mẫu nhà nước có thể không đủ chi tiết: người dùng ghi chi tiết ở "Nhật ký thu chi", các sổ theo mẫu lấy ra từ đó.
 2. **Hướng dẫn thao tác trên mạng, cầm tay chỉ việc từng cú nhấp chuột, có ảnh** (`src/content/thao-tac.json`, ảnh trong `public/thao-tac/`):
    - Tìm tài liệu hướng dẫn sử dụng chính thức của từng cổng (đăng ký doanh nghiệp, thuế điện tử, hóa đơn điện tử, BHXH, dịch vụ công).
@@ -60,7 +61,7 @@ Không agent nào sửa file của agent kia.
 | Phần | Trang | Nội dung | Code |
 | --- | --- | --- | --- |
 | Lộ trình | `/lo-trinh` | `src/content/lo-trinh.json` (giai đoạn, việc định kỳ); việc của 2 giai đoạn đầu lấy từ `tu-0-den-1.json` | `src/lib/lo-trinh.ts`, `src/app/(public)/lo-trinh/` |
-| Sổ thu chi Excel | `/cong-cu`, tải ở `/tai-ve/so-thu-chi.xlsx` | `src/content/so-ke-toan.json` (nhóm thu chi, cách dùng, ví dụ) | `src/lib/so-ke-toan.ts` (dựng 4 trang bằng exceljs) |
+| Sổ thu chi Excel | `/cong-cu`, tải ở `/tai-ve/so-thu-chi.xlsx` | `src/content/so-ke-toan.json` (nhóm thu chi, cách dùng, ví dụ) | `src/lib/so-ke-toan.ts` (dựng bằng exceljs 12 trang: Hướng dẫn, Ghi thế nào, Thiết lập, Nhật ký thu chi, Kiểm tra, Tổng hợp, S1–S4, thuế TNDN theo %, thuế TNCN) |
 | Thao tác từng cú nhấp chuột | `/thao-tac/<slug>` | `src/content/thao-tac.json`, ảnh trong `public/thao-tac/<slug>/` | `src/lib/thao-tac.ts`, `src/app/(public)/thao-tac/` |
 
 Mọi nội dung mới đều là "draft". Sửa nội dung thì sửa file JSON; chỉ sửa code khi cần thêm cột, thêm trang sổ.
@@ -68,9 +69,12 @@ Mọi nội dung mới đều là "draft". Sửa nội dung thì sửa file JSON
 ### Sổ thu chi
 
 - Người dùng ghi chi tiết ở trang "Nhật ký thu chi". Trang "Tổng hợp" tự tính. Sổ theo mẫu nhà nước (khi nghiên cứu xong) là các trang thêm vào, lấy số từ nhật ký; không thay nhật ký.
-- Đổi tên nhóm, thêm nhóm, sửa cách dùng: sửa `so-ke-toan.json`.
-- `npm test` có test `tests/so-ke-toan-tinh-lai.test.ts`: điền 18 dòng thử, cho LibreOffice tính lại, rồi so tồn quỹ và mọi chỉ tiêu tổng hợp với số tính độc lập. Test tự bỏ qua nếu máy không có LibreOffice (`soffice`). Thêm trang sổ hoặc công thức mới thì thêm phép so tương ứng vào test này.
+- Đổi tên nhóm, thêm nhóm, sửa cách dùng: sửa `so-ke-toan.json`. Mỗi nhóm có `kind` (Kiểu), Kiểu quyết định công thức (doanh thu, mua hàng, chi phí, công nợ...). Nhóm có `name` trống là dòng trống dành cho người dùng, phải có sẵn `kind`.
+- Bán chịu, mua chịu dùng quỹ "Ghi nợ". Hàng tồn kho do người dùng kiểm kê và gõ ở trang Tổng hợp. Cách tính thuế GTGT (Khấu trừ hoặc Trực tiếp) chọn ở trang Thiết lập.
+- Ghi chú trong JSON tách hai nhóm: `notes` (cách ghi sổ, không nêu luật) và `legal_notes` (thuế, bảo hiểm, lương, mỗi mục ghi nguồn trong ngoặc). Mục "Ghi thế nào" (`situations`) không được nêu điều luật; chỗ chưa chắc ghi "chưa xác minh" và thêm vào `todo_for_reviewer`.
+- `npm test` có hai file cho sổ. `tests/so-ke-toan.test.ts` kiểm cấu trúc (nhóm, Kiểu, danh sách chọn, khóa ô, công thức, nguồn pháp lý). `tests/so-ke-toan-tinh-lai.test.ts` điền sổ, cho LibreOffice tính lại, rồi so cả 12 tháng và cả năm với mô hình tính độc lập trong `tests/helpers/ledger-recalc.ts`; kịch bản nằm ở `tests/helpers/ledger-scenarios.ts` (năm GTGT khấu trừ, năm GTGT trực tiếp, bảng 25 lỗi cố ý, lỗi trang Thiết lập, năm 2.900 dòng). Test tự bỏ qua nếu máy không có LibreOffice (`soffice`). Thêm Kiểu, cột hoặc công thức mới thì thêm kịch bản và phép so tương ứng.
 - Muốn xem file: `npm run tao-so -- <đường dẫn>.xlsx`.
+- Phân tích lỗ hổng của sổ cũ, vấn đề theo từng loại hàng, việc sổ chưa làm: `docs/agents/phan-tich-so-thu-chi.md` (do phiên chính viết, không agent nào sửa).
 
 ### Ảnh minh họa cho thao tác
 

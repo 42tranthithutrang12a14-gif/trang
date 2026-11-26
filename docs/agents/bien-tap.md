@@ -602,6 +602,24 @@ Chỉ agent Biên tập ghi file này. Agent Nghiên cứu đọc để rà lạ
 - `legal_basis` Nghị định 293/2025 ở hai file đầu: thêm "Phụ lục (danh mục địa bàn)". Đóng todo danh mục năm 2026.
 - Kiểm tra: `npm test` 87/87 qua, `npm run lint` 15 vấn đề như cũ, `npm run build` thành công.
 
+### Vòng 68 (2026-11-26) — phiên chính làm thay Biên tập: dựng lại sổ thu chi (Nhật ký thu chi 2.0)
+
+Chủ dự án yêu cầu một vòng riêng cho sổ kế toán: tiện hơn, dễ hiểu hơn, chặt hơn, không lỗ hổng, và đúng với từng loại mặt hàng. Phân tích đầy đủ ở `phan-tich-so-thu-chi.md`.
+
+- Đã chạy 10 việc thật trên sổ cũ bằng LibreOffice: cả 10 ra số sai hoặc không báo (bảng trước/sau ở `phan-tich-so-thu-chi.md` mục 2).
+- Sổ mới (`src/lib/so-ke-toan.ts`, `src/content/so-ke-toan.json`, `src/app/(public)/cong-cu/page.tsx`):
+  - Thêm Kiểu cho từng nhóm (9 Kiểu), thay cột "Tính vào lãi, lỗ?". Thêm cột "Được trừ khi tính thuế TNDN?", tỷ lệ GTGT trực tiếp và tỷ lệ TNDN theo % cho nhóm Doanh thu.
+  - Thêm quỹ "Ví điện tử / sàn TMĐT" và quỹ cố định "Ghi nợ" cho bán chịu, mua chịu. Công nợ phải thu, phải trả theo tháng. Đặt cọc, ứng trước không phải doanh thu.
+  - Hàng tồn kho: người dùng gõ tồn cuối tháng ở trang Tổng hợp, giá vốn = tồn đầu + mua − tồn cuối. Số dư đầu năm của hàng tồn, phải thu, phải trả ở trang Thiết lập.
+  - Thuế GTGT: chọn Khấu trừ hoặc Trực tiếp. Khấu trừ chỉ cho trừ đầu vào khi có hóa đơn, có số hóa đơn, không phải chi tiền mặt từ ngưỡng (kể cả cộng các lần mua cùng người bán trong ngày). Trực tiếp: thuế = doanh thu từng nhóm × tỷ lệ (1%, 5%, 3%, 2% theo Luật 48/2024 Điều 12 khoản 2, đã xác minh ở NC-021), tính vào lãi lỗ.
+  - Thêm Kiểu "Mua tài sản": có thuế GTGT đầu vào, không vào lãi lỗ.
+  - Mỗi dòng nhật ký tự báo lỗi (đỏ) và nhắc xem lại (cam). Thêm trang Kiểm tra: tình trạng sổ, đối chiếu quỹ với tiền thật, chuyển tiền một chiều, tra công nợ theo tên, số dòng đã dùng. Thêm trang "Ghi thế nào" theo loại hàng. Khóa ô công thức.
+  - Tách ghi chú: `notes` (cách ghi sổ) và `legal_notes` (thuế, bảo hiểm, lương, có nguồn trong ngoặc). Giữ nguyên các lưu ý đã xác minh ở NC-023 đến NC-036. Thêm `legal_basis` cho Luật 48/2024 Điều 10, 11, 12 (NC-021).
+- Chỗ chưa xác minh: tỷ lệ GTGT trực tiếp của "Cho thuê tài sản" để trống; lãi tiền gửi; bán qua sàn; đặt cọc; hao hụt; giá xuất kho; khấu hao; GTGT đầu vào của hàng mua chịu chưa trả. Tất cả nằm ở `todo_for_reviewer` (11 mục mới ghi ngày 2026-11-26, và 4 mục cũ viết lại cho khớp sổ mới) và ở câu hỏi bên dưới.
+- Bỏ qua, ghi vào "Cần chủ dự án quyết": bốn trang S1–S4 vẫn chưa tự lấy số từ Nhật ký; danh sách công nợ đủ từng khách.
+- Kiểm tra: `npm test` 103/103 qua (có 31 test sổ, 9 test tính lại bằng LibreOffice), `npm run lint` 15 vấn đề như cũ, `npm run build` thành công. Chưa mở thử bằng Microsoft Excel.
+- Việc chờ: agent Nghiên cứu (phiên `session_01AGVBxq4xx5tu4Y3hrF8yi3`) đã từ chối làm theo tin nhắn của phiên chính vì chỉ nhận lệnh từ chủ dự án. Bảy mục tra cứu chưa bắt đầu.
+
 ## Câu hỏi cho agent Nghiên cứu
 
 - (Đã xong ở vòng 9 của Nghiên cứu.) Khi mở được toàn văn, xin ưu tiên NC-001 (Luật Kế toán bản sửa bởi Luật 56/2024/QH15, Nghị định 174/2016): người đại diện theo pháp luật của DN siêu nhỏ có được tự làm kế toán không. Đây là câu then chốt của sản phẩm.
@@ -636,11 +654,24 @@ Chỉ agent Biên tập ghi file này. Agent Nghiên cứu đọc để rà lạ
 
 - (Đã trả lời ở NC-027.) (Vòng 34) NC-026: xin đọc Nghị quyết 43/2026/QH16 và Nghị định 398/2026/NĐ-CP (giảm thuế TNCN, TNDN): có làm thay đổi số thuế TNCN từ tiền lương, thuế TNDN của DN siêu nhỏ không.
 
+- (Vòng 68) Sổ v2 cần bảy mục tra cứu toàn văn, đánh số NC-047 trở đi. Mỗi mục ghi: kết luận ngắn cho người dùng, trích nguyên văn điều khoản, "Đề xuất cho sổ" (cột, nhóm, ô kiểm tra hoặc ghi chú). Lý do và bối cảnh: `phan-tich-so-thu-chi.md`.
+  1. Thời điểm lập hóa đơn và ghi nhận doanh thu theo Nghị định 254/2026 và Thông tư 91/2026: bán chịu; thu tiền trước, đặt cọc, tạm ứng; hàng bán bị trả lại, giảm giá, hóa đơn điều chỉnh.
+  2. Bán lẻ, ăn uống: hóa đơn từ máy tính tiền (đối tượng, thời điểm), trường hợp không lập hóa đơn từng lần bán; mua của cá nhân, hộ kinh doanh không có hóa đơn: Bảng kê thu mua (mẫu, nội dung bắt buộc, hạn mức). Đã có một phần ở NC-020, NC-024.
+  3. Bán qua sàn thương mại điện tử và ứng dụng giao đồ ăn: sàn khấu trừ thuế thay (Nghị định 117/2025 hoặc văn bản thay thế) áp dụng cho ai; hóa đơn của phí sàn; thời điểm tính doanh thu; hàng thu hộ COD.
+  4. Thuế GTGT theo loại hàng thường gặp ở DN siêu nhỏ: 0%, 5%, 10%; mức giảm (8%) nếu còn áp dụng năm 2026 và đối tượng không được giảm; hàng, dịch vụ không chịu thuế; nông sản chưa chế biến ở khâu thương mại; hàng chịu thuế tiêu thụ đặc biệt ở khâu bán lẻ. Kết quả là bảng ngắn "loại hàng → thuế suất" có điều khoản.
+  5. Doanh thu làm căn cứ thuế GTGT trực tiếp và thuế TNDN theo % doanh thu: có gồm thuế GTGT không; có trừ hàng trả lại, chiết khấu, giảm giá không; doanh thu bán chịu tính khi nào (Nghị định 181/2025 Điều 12, 21; Nghị định 320/2025). Tỷ lệ GTGT trực tiếp của cho thuê tài sản và nội dung số là mấy phần trăm (sổ đang để trống ô của cho thuê tài sản).
+  6. Hàng tồn kho, tài sản: kiểm kê, hao hụt, hư hỏng, tổn thất hàng tồn kho có được trừ khi tính thuế TNDN không (Nghị định 320/2025 Điều 9, 10); cách tính giá xuất kho DN siêu nhỏ được dùng (Thông tư 132/2018); tiêu chuẩn tài sản cố định và khấu hao hiện hành so với công cụ, dụng cụ.
+  7. (Nếu còn thời gian) Mua dịch vụ của nhà cung cấp nước ngoài (quảng cáo Facebook, Google, phần mềm): DN phải kê khai, nộp thuế gì thay, có tính vào chi phí được không.
+
 ## Cần chủ dự án quyết
 
 - (Vòng 10) NC-001: theo Luật Kế toán và Nghị định 174/2016, giám đốc DN siêu nhỏ được làm kế toán cho công ty mình, nhưng phải có bằng hoặc chứng chỉ kế toán. Người phụ trách kế toán còn cần chứng chỉ bồi dưỡng kế toán trưởng và 2–3 năm kinh nghiệm. Nội dung app đã ghi như vậy. Định hướng "tự làm trọn vẹn, không cần thuê kế toán ngoài" trong `AGENTS.md` có thể cần sửa, ví dụ: "tự làm việc hằng ngày; thuê dịch vụ phụ trách kế toán nếu chưa đủ điều kiện". Agent Biên tập không sửa `AGENTS.md`.
 - (Vòng 13) Công cụ tạo lịch nghĩa vụ (`obligation_rules.json`, engine) chưa có trường doanh thu năm trước. Vì vậy nghĩa vụ tạm nộp TNDN vẫn hiện với mọi công ty, kể cả công ty được miễn. Thêm câu hỏi doanh thu vào form và điều kiện vào engine là việc lớn (đổi cấu trúc dữ liệu), cần chủ dự án đồng ý.
 - (Vòng 23) Nhiều DN siêu nhỏ (doanh thu dưới 1 tỷ) mặc định tính thuế GTGT trực tiếp trên doanh thu (NC-021), nhưng app chỉ có guide cho phương pháp khấu trừ. Có làm guide mới "Khai thuế GTGT theo phương pháp trực tiếp" không? Cần thêm trang và rule mới.
-- (Vòng 32) Sổ thu chi hiện chỉ có cờ "Tính vào lãi, lỗ?" cho mỗi nhóm (lãi lỗ tạm tính). Có thêm cờ thứ hai "Được trừ khi tính thuế TNDN" để sổ tính sẵn thu nhập tính thuế tạm không? Việc này đổi cấu trúc trang Thiết lập và Tổng hợp.
+- (Vòng 32) (Đã làm ở vòng 68: cột "Được trừ khi tính thuế TNDN?" và dòng "Lãi, lỗ sau khi cộng lại" ở trang Tổng hợp.) Sổ thu chi có thêm cờ "được trừ khi tính thuế TNDN" để tính sẵn thu nhập tính thuế tạm không?
 - (Vòng 44) NC-033: bảo hiểm công ty đóng cho chủ công ty TNHH một thành viên (chủ là cá nhân) có được trừ khi tính thuế TNDN không, văn bản chưa nói rõ. Có thêm vào sổ câu "Trường hợp chủ công ty tự trả lương và đóng bảo hiểm cho mình, nên hỏi cơ quan thuế quản lý hoặc kế toán trước khi tính vào chi phí, vì văn bản chưa nói rõ" không? Đây là chỗ rủi ro cao, hợp với nguyên tắc chỉ nhắc kế toán ở phần rủi ro.
 - (Vòng 53) NC-038: guide hóa đơn điện tử đang nêu tên MISA Invoice, VNPT Invoice, FPT Invoice làm ví dụ tổ chức cung cấp dịch vụ (không xếp hạng). Giữ, bỏ, hay thay bằng đường dẫn tới danh sách tổ chức do cơ quan thuế công bố?
+- (Vòng 68) Mở lại agent Nghiên cứu cho bảy mục NC-047 trở đi? Phiên `session_01AGVBxq4xx5tu4Y3hrF8yi3` đang chờ chủ dự án nhắn "làm đi" (hai lịch chạy định kỳ vẫn tắt). Không có mục này thì các chỗ "chưa xác minh" của sổ v2 vẫn mở.
+- (Vòng 68) Lãi tiền gửi: Nghị định 320/2025 Điều 12 khoản 4 xếp vào nhóm dịch vụ 1,5%, sổ đang xếp ở "Thu khác" nên không vào bảng tỷ lệ % doanh thu. Gộp vào nhóm dịch vụ hay làm dòng riêng ở trang Thuế TNDN?
+- (Vòng 68) Bốn trang S1–S4 theo mẫu có tự lấy số từ Nhật ký không? Làm được sau khi có phương pháp ghi từng cột (NC-009) và chủ dự án đồng ý, vì đổi cấu trúc.
+- (Vòng 68) Có làm trang danh sách công nợ đủ từng khách, từng nhà cung cấp (hiện chỉ có tổng theo tháng và ô tra theo tên)? Cần thêm trang và cột phụ ở Nhật ký.
