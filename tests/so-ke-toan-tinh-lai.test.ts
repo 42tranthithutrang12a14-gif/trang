@@ -1,0 +1,212 @@
+import { describe, it, expect } from "vitest";
+import { SHEETS, ledgerLayout } from "@/lib/so-ke-toan";
+import {
+  HAS_LIBREOFFICE,
+  buildAndRecalculate,
+  compareSummary,
+  model,
+  num,
+  rowTexts,
+  valueAt,
+} from "./helpers/ledger-recalc";
+import {
+  BUSY_CONFIG,
+  CATALOG,
+  CATALOG_CONFIG,
+  DIRECT_NO_RATE_CONFIG,
+  G,
+  GAP_CONFIG,
+  GAP_ENTRIES,
+  SETUP_ISSUES_CONFIG,
+  SETUP_ISSUES_EXPECTED,
+  SPEC,
+  YEAR_DEDUCTION,
+  YEAR_DIRECT,
+  busyYear,
+} from "./helpers/ledger-scenarios";
+import { day } from "./helpers/ledger-recalc";
+
+// These tests fill the workbook, let LibreOffice calculate every formula, and compare the result with
+// a model written in tests/helpers/ledger-recalc.ts. Skipped where LibreOffice (`soffice`) is not installed.
+const LAYOUT = ledgerLayout(SPEC);
+const run = HAS_LIBREOFFICE ? describe : describe.skip;
+const TIMEOUT = 300_000;
+
+const checkNumber = (calc: Awaited<ReturnType<typeof buildAndRecalculate>>, row: number) => num(calc.getWorksheet(SHEETS.check)!, `B${row}`);
+const statusOf = (calc: Awaited<ReturnType<typeof buildAndRecalculate>>) => String(valueAt(calc.getWorksheet(SHEETS.check)!, LAYOUT.check.status));
+const yearCell = (calc: Awaited<ReturnType<typeof buildAndRecalculate>>, row: number) => num(calc.getWorksheet(SHEETS.summary)!, `N${row}`);
+
+run("Sổ thu chi tính lại bằng LibreOffice", () => {
+  it(
+    "TL1: năm tính GTGT khấu trừ khớp mô hình ở cả 12 tháng và cả năm (bán chịu, mua chịu, đặt cọc, trả hàng, kiểm kê, ví)",
+    async () => {
+      const scenario = YEAR_DEDUCTION;
+      const calc = await buildAndRecalculate(SPEC, scenario.config, scenario.entries);
+      const expected = model(SPEC, scenario.config, scenario.entries);
+      expect(compareSummary(SPEC, scenario.config, calc, expected)).toEqual([]);
+
+      // Numbers worked out by hand from the entries (million đồng in comments), so the model is not the only judge.
+      const R = LAYOUT.summary;
+      expect(yearCell(calc, R.revenue)).toBe(68_000_000); // 10+50+2+5-5+1+2+3-1+1
+      expect(yearCell(calc, R.otherIncome)).toBe(500_000);
+      expect(yearCell(calc, R.purchases)).toBe(54_600_000); // 20+30+6,6+6+2-10
+      expect(yearCell(calc, R.cogs)).toBe(52_600_000); // tồn đầu 10 + mua 54,6 - tồn cuối 12
+      expect(yearCell(calc, R.opex)).toBe(27_100_000);
+      expect(yearCell(calc, R.profit)).toBe(-11_200_000); // 68 + 0,5 - 52,6 - 27,1
+      expect(yearCell(calc, R.nonDocs)).toBe(12_600_000); // mua tiền mặt 6,6 + 6 từ người bán gõ tên Bà Tư
+      expect(yearCell(calc, R.nonGroups)).toBe(11_000_000); // tiền phạt 1 + lương chủ 10
+      expect(yearCell(calc, R.vatOut)).toBe(6_350_000);
+      expect(yearCell(calc, R.vatIn)).toBe(7_000_000); // 2 + 3 - 1 + 3 (tài sản)
+      expect(yearCell(calc, R.vatNotDeductible)).toBe(600_000); // thuế của khoản mua tiền mặt 6,6
+      expect(yearCell(calc, R.vatPayable)).toBe(-650_000);
+      expect(yearCell(calc, R.receivable)).toBe(18_900_000); // 5 + 53,9 - 30 - 10 (khách Y đặt cọc)
+      expect(yearCell(calc, R.payable)).toBe(3_000_000); // 3 + 22 - 22
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL2: dòng nào cần xem lại thì báo đúng dòng đó, các dòng còn lại để trống; không dòng nào bị đánh dấu lỗi",
+    async () => {
+      const scenario = YEAR_DEDUCTION;
+      const calc = await buildAndRecalculate(SPEC, scenario.config, scenario.entries);
+      scenario.entries.forEach((entry, i) => {
+        if (!entry) return;
+        const texts = rowTexts(calc, SPEC, i);
+        expect(texts.fix, `dòng ${i}`).toBe("");
+        const want = scenario.reviews[i];
+        if (want) expect(texts.review, `dòng ${i}`).toContain(want);
+        else expect(texts.review, `dòng ${i}`).toBe("");
+      });
+      expect(checkNumber(calc, LAYOUT.check.errors)).toBe(0);
+      expect(checkNumber(calc, LAYOUT.check.warnings)).toBe(Object.keys(scenario.reviews).length);
+      expect(checkNumber(calc, LAYOUT.check.noStock)).toBe(0);
+      expect(checkNumber(calc, LAYOUT.check.transferGap)).toBe(0);
+      expect(statusOf(calc)).toContain("⚠");
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL3: đối chiếu quỹ với tiền thật và ô tra công nợ theo tên",
+    async () => {
+      const scenario = YEAR_DEDUCTION;
+      const calc = await buildAndRecalculate(SPEC, scenario.config, scenario.entries);
+      expect(checkNumber(calc, LAYOUT.check.fundDiff)).toBe(1); // tiền mặt thực tế hơn sổ 100.000, ngân hàng khớp
+      const check = calc.getWorksheet(SHEETS.check)!;
+      expect(num(check, `D${LAYOUT.check.fundFirst}`)).toBe(100_000);
+      expect(num(check, `D${LAYOUT.check.fundFirst + 1}`)).toBe(0);
+      // "Nhà thầu X": bán chịu 55 trừ giảm giá 1,1; đã trả 30
+      expect(num(check, `B${LAYOUT.check.custSales}`)).toBe(53_900_000);
+      expect(num(check, `B${LAYOUT.check.custPaid}`)).toBe(30_000_000);
+      expect(num(check, `B${LAYOUT.check.custBalance}`)).toBe(23_900_000);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL4: năm tính GTGT trực tiếp: thuế = doanh thu từng nhóm × tỷ lệ, tính vào lãi lỗ, cột thuế GTGT không được dùng",
+    async () => {
+      const scenario = YEAR_DIRECT;
+      const calc = await buildAndRecalculate(SPEC, scenario.config, scenario.entries);
+      const expected = model(SPEC, scenario.config, scenario.entries);
+      expect(compareSummary(SPEC, scenario.config, calc, expected)).toEqual([]);
+      const R = LAYOUT.summary;
+      // 1% × 60 + 5% × 40 + 3% × 30 + 2% × 10 + (5% × 20 + 1% × 33.333.333 làm tròn ở tháng 5)
+      expect(yearCell(calc, R.vatDirect)).toBe(5_033_333);
+      expect(yearCell(calc, R.vatIn)).toBe(0);
+      expect(yearCell(calc, R.vatOut)).toBe(0);
+      expect(yearCell(calc, R.vatPayable)).toBe(5_033_333);
+      // doanh thu gồm thuế 193.333.333 - giá vốn 7 - chi phí 3 - thuế GTGT trực tiếp 5.033.333
+      expect(yearCell(calc, R.profit)).toBe(178_300_000);
+      scenario.entries.forEach((entry, i) => {
+        if (!entry) return;
+        const texts = rowTexts(calc, SPEC, i);
+        expect(texts.fix, `dòng ${i}`).toBe("");
+        const want = scenario.reviews[i];
+        if (want) expect(texts.review, `dòng ${i}`).toContain(want);
+        else expect(texts.review, `dòng ${i}`).toBe("");
+      });
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL5: bảng lỗi cố ý: mỗi dòng sai một quy tắc thì báo đúng lời nhắc ở đúng dòng đó",
+    async () => {
+      const entries = CATALOG.map((row) => row.entry);
+      const calc = await buildAndRecalculate(SPEC, CATALOG_CONFIG, entries);
+      let fixRows = 0;
+      let reviewRows = 0;
+      CATALOG.forEach((row, i) => {
+        const texts = rowTexts(calc, SPEC, i);
+        if (row.fix) expect(texts.fix, `${i}: ${row.why}`).toContain(row.fix);
+        else expect(texts.fix, `${i}: ${row.why}`).toBe("");
+        if (row.review) expect(texts.review, `${i}: ${row.why}`).toContain(row.review);
+        else expect(texts.review, `${i}: ${row.why}`).toBe("");
+        if (row.fix) fixRows++;
+        if (row.review) reviewRows++;
+      });
+      expect(checkNumber(calc, LAYOUT.check.errors)).toBe(fixRows);
+      expect(checkNumber(calc, LAYOUT.check.warnings)).toBe(reviewRows);
+      expect(statusOf(calc)).toContain("✗");
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL6: trang Thiết lập sai thì trang Kiểm tra đếm đủ: nhóm trùng tên, thiếu Kiểu, Kiểu sai khối, quỹ trùng tên",
+    async () => {
+      const calc = await buildAndRecalculate(SPEC, SETUP_ISSUES_CONFIG, []);
+      expect(checkNumber(calc, LAYOUT.check.setupIssues)).toBe(SETUP_ISSUES_EXPECTED);
+      expect(statusOf(calc)).toContain("✗");
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL7: cách Trực tiếp mà nhóm Doanh thu chưa có tỷ lệ thì báo lỗi thiết lập",
+    async () => {
+      const entries = [{ date: day(15, 5), group: G.rent, in: 20_000_000, fund: SPEC.funds[1], docType: "Hóa đơn", invoice: "R1", partner: "Khách" }];
+      const calc = await buildAndRecalculate(SPEC, DIRECT_NO_RATE_CONFIG, entries);
+      expect(checkNumber(calc, LAYOUT.check.setupIssues)).toBe(1);
+      expect(statusOf(calc)).toContain("✗");
+      // The same setup is fine while the group has no revenue: only groups in use need a rate.
+      const unused = [{ date: day(15, 5), group: G.sell, in: 20_000_000, fund: SPEC.funds[1], docType: "Hóa đơn", invoice: "R2", partner: "Khách" }];
+      const fine = await buildAndRecalculate(SPEC, DIRECT_NO_RATE_CONFIG, unused);
+      expect(checkNumber(fine, LAYOUT.check.setupIssues)).toBe(0);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL8: chuyển tiền một chiều và tháng có mua hàng nhưng chưa kiểm kê đều được nhắc; sổ trắng thì báo khớp",
+    async () => {
+      const calc = await buildAndRecalculate(SPEC, GAP_CONFIG, GAP_ENTRIES);
+      expect(checkNumber(calc, LAYOUT.check.transferGap)).toBe(10_000_000);
+      expect(checkNumber(calc, LAYOUT.check.noStock)).toBe(1);
+      expect(checkNumber(calc, LAYOUT.check.errors)).toBe(0);
+      expect(statusOf(calc)).toContain("⚠");
+
+      expect(checkNumber(calc, LAYOUT.check.rowsUsed)).toBe(GAP_ENTRIES.length);
+      const blank = await buildAndRecalculate(SPEC, GAP_CONFIG, []);
+      expect(statusOf(blank)).toContain("✓");
+      expect(yearCell(blank, LAYOUT.summary.revenue)).toBe(0);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL9: gần kín 3.000 dòng vẫn tính đúng, đủ nhanh, và trang Kiểm tra nhắc sắp hết chỗ",
+    async () => {
+      const entries = busyYear(2900);
+      const calc = await buildAndRecalculate(SPEC, BUSY_CONFIG, entries);
+      const expected = model(SPEC, BUSY_CONFIG, entries);
+      expect(compareSummary(SPEC, BUSY_CONFIG, calc, expected)).toEqual([]);
+      expect(checkNumber(calc, LAYOUT.check.rowsUsed)).toBe(2900);
+      expect(checkNumber(calc, LAYOUT.check.errors)).toBe(0);
+      expect(statusOf(calc)).toContain("⚠");
+    },
+    TIMEOUT,
+  );
+});
