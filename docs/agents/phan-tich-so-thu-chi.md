@@ -33,7 +33,7 @@ Số đo bằng LibreOffice, đồng. "Trước" là bản sổ ở commit trư�
 | Ăn uống | Nguyên liệu mua hằng ngày ở chợ, hay không hóa đơn. Tiền từ ứng dụng giao đồ ăn về ví sau khi trừ hoa hồng. Lương theo ca. Nguyên liệu hư | Quỹ "Ví điện tử / sàn TMĐT". Ghi đủ tiền khách trả, hoa hồng ghi dòng Chi riêng. Bảng kê thu mua. Nhắc cách khấu trừ 10% cho lao động thời vụ | Quán ăn thuộc nhóm tỷ lệ thuế nào. Hóa đơn của ứng dụng |
 | Dịch vụ (sửa chữa, tư vấn, làm đẹp, dạy học) | Thu trước, đặt cọc, thu theo đợt. Xuất hóa đơn khi làm xong. Gần như không có hàng tồn | Nhóm "Khách trả nợ, đặt cọc, ứng trước": không phải doanh thu, công nợ ra số âm. Khi ghi bán chịu, phần đã cọc tự trừ | Thời điểm xuất hóa đơn và tính doanh thu cho khoản cọc |
 | Sản xuất, gia công | Nguyên liệu, sản phẩm dở dang, thành phẩm đều là hàng tồn. Lương công nhân nằm trong giá thành. Nhận nguyên liệu của khách | Hàng tồn là một tổng giá trị. Lương ghi vào chi phí kỳ. Ghi rõ không đếm nguyên liệu của khách vào tồn | Không tính giá thành từng sản phẩm. Không tách ba loại tồn. Thuế cho gia công |
-| Vật liệu xây dựng (sắt thép, xi măng, gạch, sơn, gỗ) | Bán chịu nhiều khách, nhập chịu nhiều nhà cung cấp, tiền lớn, trả dần. Đặt cọc, giảm giá, trả hàng. Giá nhập đổi liên tục | Quỹ "Ghi nợ" cho bán chịu, mua chịu. Công nợ cuối tháng ở trang Tổng hợp. Ô tra công nợ theo tên ở trang Kiểm tra. Giảm giá, trả hàng ở cột đối diện. Chi tiền mặt từ 5 triệu bị nhắc | Danh sách công nợ đủ từng khách. Công nợ đầu năm từng khách. Bù trừ công nợ hai chiều. Cách tính giá khi giá nhập đổi. Thuế GTGT đầu vào của hàng mua chịu chưa trả |
+| Vật liệu xây dựng (sắt thép, xi măng, gạch, sơn, gỗ) | Bán chịu nhiều khách, nhập chịu nhiều nhà cung cấp, tiền lớn, trả dần. Đặt cọc, giảm giá, trả hàng. Giá nhập đổi liên tục | Quỹ "Ghi nợ" cho bán chịu, mua chịu. Công nợ cuối tháng ở trang Tổng hợp. Trang Công nợ liệt kê từng khách, từng nhà cung cấp (tối đa 300 người). Ô tra công nợ theo tên ở trang Kiểm tra. Giảm giá, trả hàng ở cột đối diện. Chi tiền mặt từ 5 triệu bị nhắc | Công nợ đầu năm từng khách. Bù trừ công nợ hai chiều. Cách tính giá khi giá nhập đổi. Thuế GTGT đầu vào của hàng mua chịu chưa trả |
 | Bán online (Shopee, TikTok Shop, Lazada, Facebook, Zalo) | Sàn giữ tiền rồi mới chuyển, đã trừ phí. Đơn hoàn, đơn hủy. Thu hộ COD. Quảng cáo trừ vào ví | Quỹ ví. Ghi tổng tiền hàng của kỳ đối soát và phí ở dòng riêng. Đơn hoàn ở cột Chi. COD ghi vào ngân hàng | Sàn có khấu trừ thuế thay không. Doanh thu tính lúc giao hay lúc sàn chuyển tiền. Hóa đơn của phí sàn |
 | Hàng đặc thù (nhiều thuế suất, nông sản, xăng dầu, rượu bia, ký gửi, đại lý) | Thuế suất khác nhau. Thuế tiêu thụ đặc biệt. Hàng ký gửi: tiền hàng thu hộ không phải doanh thu | Mức thuế suất thường gặp để bắt gõ nhầm. Ký gửi, đại lý ghi "chưa ghi được" trong bảng Ghi thế nào | Bảng loại hàng và thuế suất. Cách ghi ký gửi, đại lý |
 
@@ -41,7 +41,7 @@ Số đo bằng LibreOffice, đồng. "Trước" là bản sổ ở commit trư�
 
 - **Kiểu của nhóm** quyết định mọi công thức. Có 9 Kiểu: Doanh thu, Thu khác, Khách trả nợ / đặt cọc, Vốn / vay / nội bộ, Mua hàng, Chi phí, Mua tài sản, Trả nợ / đặt cọc cho NCC, Không tính chi phí. Người dùng thêm nhóm mới chỉ cần chọn Kiểu.
 - **Quỹ**: tiền mặt, ngân hàng, ví điện tử, thêm một quỹ tùy ý, và quỹ cố định "Ghi nợ" (không phải tiền). Ghi nợ dùng cho bán chịu, mua chịu.
-- **Công nợ**: phải thu = đầu năm + bán chịu − tiền khách trả hoặc đặt cọc. Phải trả = đầu năm + mua chịu − tiền trả hoặc ứng trước nhà cung cấp.
+- **Công nợ**: phải thu = đầu năm + bán chịu − tiền khách trả hoặc đặt cọc. Phải trả = đầu năm + mua chịu − tiền trả hoặc ứng trước nhà cung cấp. Trang "Công nợ" chia theo từng người (tối đa 300), có dòng người chưa ghi tên và dòng đối chiếu với trang Tổng hợp (phải bằng 0).
 - **Giá vốn** theo kiểm kê định kỳ: tồn đầu + mua − tồn cuối. Tháng bỏ trống ô tồn thì lấy tồn tháng trước và trang Kiểm tra nhắc.
 - **GTGT**: chọn Khấu trừ hoặc Trực tiếp. Khấu trừ: đầu vào chỉ được tính khi có hóa đơn, số hóa đơn, và không phải chi tiền mặt từ ngưỡng. Trực tiếp: thuế = doanh thu từng nhóm × tỷ lệ của nhóm, tính vào lãi lỗ.
 - **Mỗi dòng nhật ký tự kiểm tra**: lỗi (nền đỏ) và nhắc xem lại (nền cam), có lời nhắc bằng chữ. Trang Kiểm tra gom lại, kèm đối chiếu quỹ với tiền thật, chuyển tiền một chiều, tra công nợ theo tên, số dòng đã dùng.
@@ -63,7 +63,7 @@ Bảy mục tra cứu, đánh số NC-047 trở đi khi làm, đã ghi ở mục
 Việc sổ chưa làm được:
 
 - Bốn trang S1–S4 theo mẫu vẫn để trống: cần phương pháp ghi từng cột (NC-009).
-- Danh sách công nợ từng khách và công nợ đầu năm từng khách.
+- Công nợ đầu năm của từng khách, từng nhà cung cấp (trang Thiết lập chỉ nhận một số tổng).
 - Khấu hao, ngoại tệ, số lượng hàng, bù trừ công nợ, hàng ký gửi, đại lý, gia công.
 - Lãi tiền gửi: sổ xếp ở "Thu khác" nên không vào bảng tỷ lệ % doanh thu.
 - Chưa mở thử bằng Microsoft Excel. Công thức chỉ dùng hàm từ Excel 2007 (SUMIFS, COUNTIFS, IFERROR, SUMPRODUCT, INDEX, MATCH). Kiểm tra bằng LibreOffice.
@@ -73,5 +73,5 @@ Việc sổ chưa làm được:
 `npm test` có hai file cho sổ:
 
 - `tests/so-ke-toan.test.ts`: cấu trúc file, nhóm, Kiểu, danh sách chọn, khóa ô, công thức không dùng hàm mới, nguồn pháp lý, mục Ghi thế nào không trích luật.
-- `tests/so-ke-toan-tinh-lai.test.ts`: điền sổ, cho LibreOffice tính lại, so với mô hình trong `tests/helpers/ledger-recalc.ts` ở cả 12 tháng và cả năm (kịch bản trong `tests/helpers/ledger-scenarios.ts`). Có năm GTGT khấu trừ, năm GTGT trực tiếp, bảng 25 lỗi cố ý, lỗi trang Thiết lập, và một năm 2.900 dòng. Một số con số được tính tay ghi sẵn trong test để mô hình không phải là người phán xét duy nhất.
+- `tests/so-ke-toan-tinh-lai.test.ts`: điền sổ, cho LibreOffice tính lại, so với mô hình trong `tests/helpers/ledger-recalc.ts` ở cả 12 tháng và cả năm (kịch bản trong `tests/helpers/ledger-scenarios.ts`). Có năm GTGT khấu trừ, năm GTGT trực tiếp, bảng 25 lỗi cố ý, lỗi trang Thiết lập, trang Công nợ (kể cả quá 300 người) và một năm 2.900 dòng. Một số con số được tính tay ghi sẵn trong test để mô hình không phải là người phán xét duy nhất.
 - Thêm Kiểu, cột, công thức mới thì thêm kịch bản và phép so tương ứng.

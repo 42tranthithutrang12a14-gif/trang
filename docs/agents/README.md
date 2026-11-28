@@ -61,7 +61,7 @@ Không agent nào sửa file của agent kia.
 | Phần | Trang | Nội dung | Code |
 | --- | --- | --- | --- |
 | Lộ trình | `/lo-trinh` | `src/content/lo-trinh.json` (giai đoạn, việc định kỳ); việc của 2 giai đoạn đầu lấy từ `tu-0-den-1.json` | `src/lib/lo-trinh.ts`, `src/app/(public)/lo-trinh/` |
-| Sổ thu chi Excel | `/cong-cu`, tải ở `/tai-ve/so-thu-chi.xlsx` | `src/content/so-ke-toan.json` (nhóm thu chi, cách dùng, ví dụ) | `src/lib/so-ke-toan.ts` (dựng bằng exceljs 12 trang: Hướng dẫn, Ghi thế nào, Thiết lập, Nhật ký thu chi, Kiểm tra, Tổng hợp, S1–S4, thuế TNDN theo %, thuế TNCN) |
+| Sổ thu chi Excel | `/cong-cu`, tải ở `/tai-ve/so-thu-chi.xlsx` | `src/content/so-ke-toan.json` (nhóm thu chi, cách dùng, ví dụ) | `src/lib/so-ke-toan.ts` (dựng bằng exceljs 13 trang: Hướng dẫn, Ghi thế nào, Thiết lập, Nhật ký thu chi, Kiểm tra, Tổng hợp, Công nợ, S1–S4, thuế TNDN theo %, thuế TNCN) |
 | Thao tác từng cú nhấp chuột | `/thao-tac/<slug>` | `src/content/thao-tac.json`, ảnh trong `public/thao-tac/<slug>/` | `src/lib/thao-tac.ts`, `src/app/(public)/thao-tac/` |
 
 Mọi nội dung mới đều là "draft". Sửa nội dung thì sửa file JSON; chỉ sửa code khi cần thêm cột, thêm trang sổ.

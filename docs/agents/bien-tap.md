@@ -620,6 +620,13 @@ Chủ dự án yêu cầu một vòng riêng cho sổ kế toán: tiện hơn, d
 - Kiểm tra: `npm test` 103/103 qua (có 31 test sổ, 9 test tính lại bằng LibreOffice), `npm run lint` 15 vấn đề như cũ, `npm run build` thành công. Chưa mở thử bằng Microsoft Excel.
 - Việc chờ: agent Nghiên cứu (phiên `session_01AGVBxq4xx5tu4Y3hrF8yi3`) đã từ chối làm theo tin nhắn của phiên chính vì chỉ nhận lệnh từ chủ dự án. Bảy mục tra cứu chưa bắt đầu.
 
+### Vòng 69 (2026-11-28) — phiên chính làm thay Biên tập: trang Công nợ
+
+- Chủ dự án nhắn "chạy tiếp đi". Việc tra cứu bảy mục NC-047 trở đi vẫn chưa chạy: phiên Nghiên cứu từ chối lệnh chuyển tiếp lần thứ hai (chỉ nhận "làm đi" gõ thẳng trong phiên đó), phiên chính không vào được các cổng văn bản nhà nước và không chuyển sang được môi trường "trang" (phiên có quyền nâng cao).
+- Làm phần sổ không cần tra luật: thêm trang "Công nợ" (`SHEETS.debts`): liệt kê từng khách, từng nhà cung cấp theo thứ tự xuất hiện, tối đa 300 người; chỉ gồm người có dòng bán chịu, mua chịu, trả nợ hoặc đặt cọc. Có dòng người chưa ghi tên, dòng cộng chung và dòng "Lệch so với trang Tổng hợp" (phải bằng 0). Hai cột phụ ẩn ở Nhật ký (U, V) đánh số người.
+- Test: thêm `SK13b`, `TL10`, `TL11` (so với mô hình `partnerBalances`; có ca 320 người). `npm test` đạt, lint và build như cũ.
+- Chưa làm: công nợ đầu năm từng người.
+
 ## Câu hỏi cho agent Nghiên cứu
 
 - (Đã xong ở vòng 9 của Nghiên cứu.) Khi mở được toàn văn, xin ưu tiên NC-001 (Luật Kế toán bản sửa bởi Luật 56/2024/QH15, Nghị định 174/2016): người đại diện theo pháp luật của DN siêu nhỏ có được tự làm kế toán không. Đây là câu then chốt của sản phẩm.
@@ -674,4 +681,4 @@ Chủ dự án yêu cầu một vòng riêng cho sổ kế toán: tiện hơn, d
 - (Vòng 68) Mở lại agent Nghiên cứu cho bảy mục NC-047 trở đi? Phiên `session_01AGVBxq4xx5tu4Y3hrF8yi3` đang chờ chủ dự án nhắn "làm đi" (hai lịch chạy định kỳ vẫn tắt). Không có mục này thì các chỗ "chưa xác minh" của sổ v2 vẫn mở.
 - (Vòng 68) Lãi tiền gửi: Nghị định 320/2025 Điều 12 khoản 4 xếp vào nhóm dịch vụ 1,5%, sổ đang xếp ở "Thu khác" nên không vào bảng tỷ lệ % doanh thu. Gộp vào nhóm dịch vụ hay làm dòng riêng ở trang Thuế TNDN?
 - (Vòng 68) Bốn trang S1–S4 theo mẫu có tự lấy số từ Nhật ký không? Làm được sau khi có phương pháp ghi từng cột (NC-009) và chủ dự án đồng ý, vì đổi cấu trúc.
-- (Vòng 68) Có làm trang danh sách công nợ đủ từng khách, từng nhà cung cấp (hiện chỉ có tổng theo tháng và ô tra theo tên)? Cần thêm trang và cột phụ ở Nhật ký.
+- (Vòng 68) (Đã làm ở vòng 69: trang Công nợ.) Công nợ đầu năm của từng khách, từng nhà cung cấp: có cần không? Hiện trang Thiết lập chỉ nhận một số tổng.
