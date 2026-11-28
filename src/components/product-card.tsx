@@ -37,6 +37,9 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         <p className="mt-auto pt-2 text-sm font-semibold text-foreground">
           {formatPrice(product.price)}
         </p>
+        {product.price !== null && (
+          <p className="text-xs text-muted">Giá niêm yết, chưa chiết khấu</p>
+        )}
       </div>
     </Link>
   );

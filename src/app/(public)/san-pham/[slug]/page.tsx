@@ -85,6 +85,11 @@ export default async function ProductDetailPage({
           <p className="mt-4 text-2xl font-semibold text-foreground">
             {formatPrice(product.price)}
           </p>
+          {product.price !== null && (
+            <p className="mt-1 text-sm text-muted">
+              Giá niêm yết, chưa chiết khấu. Liên hệ để nhận giá ưu đãi.
+            </p>
+          )}
           {stock && (
             <p
               className={`mt-1 text-sm font-medium ${
