@@ -448,3 +448,68 @@ export async function buildAndRecalculate(spec: LedgerSpec, cfg: Config, entries
   fillWorkbook(workbook, spec, cfg, entries);
   return recalculate(workbook);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Debts sheet: one row per person, in the order the names first appear.
+// ---------------------------------------------------------------------------------------------
+
+export type PartnerRow = { name: string; sold: number; paid: number; bought: number; repaid: number };
+
+const emptyPartner = (name: string): PartnerRow => ({ name, sold: 0, paid: 0, bought: 0, repaid: 0 });
+
+export function partnerBalances(spec: LedgerSpec, cfg: Config, entries: (Entry | null)[]): { list: PartnerRow[]; blank: PartnerRow } {
+  const byName = new Map(effectiveGroups(spec, cfg).filter((g) => g.name).map((g) => [g.name, g]));
+  const list: PartnerRow[] = [];
+  const index = new Map<string, PartnerRow>();
+  const blank = emptyPartner("");
+  for (const entry of entries) {
+    if (!entry) continue;
+    const hasAmount = (entry.in !== undefined && entry.in !== "") || (entry.out !== undefined && entry.out !== "");
+    if (!hasAmount) continue;
+    const kind = (entry.group ? byName.get(entry.group)?.kind : "") ?? "";
+    const inn = typeof entry.in === "number" ? entry.in : 0;
+    const out = typeof entry.out === "number" ? entry.out : 0;
+    const onDebt = entry.fund === FUND_DEBT;
+    // Only rows that touch a debt count: a credit sale or purchase, a payment of a debt, a deposit.
+    if (!(onDebt || kind === KIND.collect || kind === KIND.payDebt)) continue;
+    let row = blank;
+    if (entry.partner) {
+      const key = entry.partner.toLowerCase();
+      let found = index.get(key);
+      if (!found) {
+        found = emptyPartner(entry.partner);
+        index.set(key, found);
+        list.push(found);
+      }
+      row = found;
+    }
+    if (onDebt && (kind === KIND.revenue || kind === KIND.otherIncome)) row.sold += inn - out;
+    if (kind === KIND.collect) row.paid += inn - out;
+    if (onDebt && (kind === KIND.purchase || kind === KIND.expense || kind === KIND.asset)) row.bought += out - inn;
+    if (kind === KIND.payDebt) row.repaid += out - inn;
+  }
+  return { list, blank };
+}
+
+/** Compares the Debts sheet with the model. Returns every difference. */
+export function compareDebts(spec: LedgerSpec, calc: ExcelJS.Workbook, expected: { list: PartnerRow[]; blank: PartnerRow }): Mismatch[] {
+  const D = ledgerLayout(spec).debts;
+  const ws = calc.getWorksheet(SHEETS.debts)!;
+  const mismatches: Mismatch[] = [];
+  const same = (address: string, want: number) => {
+    const got = num(ws, address);
+    if (Number.isNaN(got) || Math.abs(got - want) > 0.5) mismatches.push({ sheet: SHEETS.debts, address, expected: want, actual: valueAt(ws, address) });
+  };
+  const figures = (row: PartnerRow) => [row.sold, row.paid, row.sold - row.paid, row.bought, row.repaid, row.bought - row.repaid];
+  expected.list.slice(0, 300).forEach((person, i) => {
+    const row = D.first + i;
+    const name = valueAt(ws, `B${row}`);
+    if (String(name) !== person.name) mismatches.push({ sheet: SHEETS.debts, address: `B${row}`, expected: Number.NaN, actual: `${name} (đúng ra: ${person.name})` });
+    figures(person).forEach((value, c) => same(`${String.fromCharCode(67 + c)}${row}`, value));
+  });
+  const shown = expected.list.slice(0, 300);
+  const total = shown.reduce((a, p) => [a[0] + p.sold, a[1] + p.paid, a[2] + p.bought, a[3] + p.repaid], [0, 0, 0, 0]);
+  figures({ name: "", sold: total[0], paid: total[1], bought: total[2], repaid: total[3] }).forEach((value, c) => same(`${String.fromCharCode(67 + c)}${D.total}`, value));
+  figures(expected.blank).forEach((value, c) => same(`${String.fromCharCode(67 + c)}${D.blank}`, value));
+  return mismatches;
+}

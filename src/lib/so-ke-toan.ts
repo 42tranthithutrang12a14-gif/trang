@@ -164,6 +164,7 @@ export const SHEETS = {
   journal: "Nhật ký thu chi",
   check: "Kiểm tra",
   summary: "Tổng hợp",
+  debts: "Công nợ",
 } as const;
 
 export const JOURNAL_HEADERS = [
@@ -187,9 +188,11 @@ export const JOURNAL_HEADERS = [
   "Cờ tiền mặt từ ngưỡng",
   "Thuế GTGT được khấu trừ",
   "Chi chưa đủ điều kiện",
+  "Số thứ tự người (cho trang Công nợ)",
+  "Dòng công nợ (1 = có)",
 ] as const;
 
-/** Journal column letters. A-L are typed by the user, M-P are shown, Q-T are hidden helpers. */
+/** Journal column letters. A-L are typed by the user, M-P are shown, Q-V are hidden helpers. */
 export const JC = {
   date: "A",
   doc: "B",
@@ -211,11 +214,15 @@ export const JC = {
   cash_flag: "R",
   vat_in: "S",
   weak: "T",
+  partner_index: "U",
+  debt_row: "V",
 } as const;
 
 const JOURNAL_INPUT_COLUMNS = 12;
 const JOURNAL_VISIBLE_COLUMNS = 16;
-const JOURNAL_WIDTHS = [12, 12, 32, 32, 15, 15, 14, 22, 17, 13, 22, 20, 20, 16, 38, 46, 14, 10, 14, 14];
+const JOURNAL_WIDTHS = [12, 12, 32, 32, 15, 15, 14, 22, 17, 13, 22, 20, 20, 16, 38, 46, 14, 10, 14, 14, 12, 10];
+/** People listed on the Debts sheet: one row each, in the order they first appear in the journal. */
+export const DEBT_ROWS = 300;
 export const JOURNAL_ROWS = 3000;
 /** 3000 -> "3.000", the way the sheets write numbers in text. */
 const vnNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
@@ -326,7 +333,18 @@ export function ledgerLayout(spec: LedgerSpec) {
     supBalance: 30,
     lookupNote: 31,
   };
-  return { setup, journal, summary, check };
+  const debts = {
+    /** Warning line, shown only when there are more people than rows. */
+    warning: 4,
+    total: 5,
+    blank: 6,
+    all: 7,
+    diff: 8,
+    header: 9,
+    first: 10,
+    last: 10 + DEBT_ROWS - 1,
+  };
+  return { setup, journal, summary, check, debts };
 }
 
 type Sheet = ExcelJS.Worksheet;
@@ -660,6 +678,8 @@ function buildJournal(ws: Sheet, spec: LedgerSpec) {
       `IF(OR(NOT(${has}),${H}="",${H}="${FUND_DEBT}"),"",IFERROR(INDEX(${fundOpen},MATCH(${H},${fundNames},0))+SUMIFS($E$${first}:${E},$H$${first}:${H},${H})-SUMIFS($F$${first}:${F},$H$${first}:${H},${H}),""))`,
     );
     set("Q", `IF(NOT(${has}),0,IF(${method}="${VAT_DIRECT}",0,N(${G})))`, false);
+    set("V", `IF(NOT(${has}),0,IF(OR(${H}="${FUND_DEBT}",${M}="${K.collect}",${M}="${K.payDebt}"),1,0))`, false);
+    set("U", `IF(OR($V${row}=0,${K_}=""),"",IF(COUNTIFS($K$${first}:${K_},${K_},$V$${first}:$V${row},1)=1,MAX($U$${journal.header}:$U${row - 1})+1,""))`, false);
     set(
       "R",
       `IF(OR(NOT(${has}),${H}<>${cash},N(${F})=0),0,IF(N(${F})>=${limit},1,IF(${K_}="",0,IF(SUMIFS(${col("F")},${col("K")},${K_},${col("A")},${A},${col("H")},${cash})>=${limit},1,0))))`,
@@ -747,7 +767,7 @@ function buildJournal(ws: Sheet, spec: LedgerSpec) {
   ws.addConditionalFormatting({ ref: `P${first}:P${last}`, rules: [fillRule(`LEN($P${first})>0`, 2, COLOR.warn)] });
   ws.addConditionalFormatting({ ref: `F${first}:F${last}`, rules: [fillRule(`$R${first}=1`, 3, COLOR.warn)] });
 
-  for (const letter of [JC.split, JC.cash_flag, JC.vat_in, JC.weak]) ws.getColumn(letter).hidden = true;
+  for (const letter of [JC.split, JC.cash_flag, JC.vat_in, JC.weak, JC.partner_index, JC.debt_row]) ws.getColumn(letter).hidden = true;
   ws.views = [{ state: "frozen", ySplit: journal.header, xSplit: 0 }];
   ws.autoFilter = { from: { row: journal.header, column: 1 }, to: { row: last, column: JOURNAL_VISIBLE_COLUMNS } };
   ws.pageSetup = { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: `${journal.header}:${journal.header}` };
@@ -1639,6 +1659,135 @@ function buildPit(ws: Sheet, spec: LedgerSpec) {
 }
 
 
+function buildDebts(ws: Sheet, spec: LedgerSpec) {
+  const { journal, summary, debts, check, setup } = ledgerLayout(spec);
+  const S = quoted(SHEETS.setup);
+  const J = quoted(SHEETS.journal);
+  const T = quoted(SHEETS.summary);
+  const rng = (letter: string) => `${J}!$${letter}$${journal.first}:$${letter}$${journal.last}`;
+  const K = KIND;
+  setColumns(ws, [8, 36, 20, 20, 24, 20, 20, 24], { 3: MONEY_DASH, 4: MONEY_DASH, 5: MONEY_DASH, 6: MONEY_DASH, 7: MONEY_DASH, 8: MONEY_DASH });
+  titleCell(ws, "A1", "CÔNG NỢ THEO TỪNG KHÁCH, TỪNG NHÀ CUNG CẤP");
+  ws.getCell("A2").value = formula(`'${SHEETS.check}'!${check.status}`);
+  ws.getCell("A2").font = { ...FONT, bold: true };
+  ws.getCell("A3").value =
+    "Chỉ gồm người có dòng bán chịu, mua chịu, trả nợ hoặc đặt cọc ở Nhật ký thu chi, theo thứ tự xuất hiện đầu tiên. Chưa gồm số đầu năm ở trang Thiết lập. Tên gõ lệch (thừa dấu cách, khác chữ) thành hai người. Không gõ vào trang này.";
+  ws.getCell("A4").value = formula(
+    `IF(MAX(${rng(JC.partner_index)})>${DEBT_ROWS},"⚠ Có "&MAX(${rng(JC.partner_index)})&" người, trang này chỉ có ${DEBT_ROWS} dòng. Người sau đó chỉ nằm trong số cộng chung, dòng Lệch sẽ khác 0. Tra từng người ở trang Kiểm tra.","")`,
+  );
+  ws.getCell("A4").font = { ...FONT, bold: true, color: { argb: "FFC62828" } };
+
+  const heads = [
+    "STT",
+    "Tên khách hàng / nhà cung cấp",
+    "Khách đã mua chịu (đồng, gồm thuế GTGT)",
+    "Khách đã trả nợ, đã đặt cọc",
+    "Khách còn nợ công ty (+) / đã ứng trước (−)",
+    "Công ty đã mua chịu (gồm thuế GTGT)",
+    "Công ty đã trả nợ, đã ứng trước",
+    "Công ty còn nợ nhà cung cấp (+) / đã ứng trước (−)",
+  ];
+  heads.forEach((text, i) => headerCell(ws.getCell(debts.header, i + 1), text, COLOR.grey));
+  ws.getRow(debts.header).height = 58;
+
+  /** Money in minus money out, for one person, one kind, optionally only the credit rows. */
+  const signed = (partnerCell: string, kind: string, onDebt: boolean) => {
+    const base = `${rng(JC.partner)},${partnerCell},${rng(JC.kind)},"${kind}"${onDebt ? `,${rng(JC.fund)},"${FUND_DEBT}"` : ""}`;
+    return `(SUMIFS(${rng(JC.money_in)},${base})-SUMIFS(${rng(JC.money_out)},${base}))`;
+  };
+  const columns = (partnerCell: string): string[] => [
+    `${signed(partnerCell, K.revenue, true)}+${signed(partnerCell, K.otherIncome, true)}`,
+    signed(partnerCell, K.collect, false),
+    "",
+    `-(${signed(partnerCell, K.purchase, true)}+${signed(partnerCell, K.expense, true)}+${signed(partnerCell, K.asset, true)})`,
+    `-${signed(partnerCell, K.payDebt, false)}`,
+    "",
+  ];
+
+  for (let i = 0; i < DEBT_ROWS; i++) {
+    const row = debts.first + i;
+    ws.getCell(row, 1).value = i + 1;
+    ws.getCell(row, 1).font = { ...FONT, color: { argb: "FF757575" } };
+    ws.getCell(row, 2).value = formula(`IFERROR(INDEX(${rng(JC.partner)},MATCH($A${row},${rng(JC.partner_index)},0)),"")`);
+    const [sales, paid, , bought, repaid] = columns(`$B${row}`);
+    const text: [number, string][] = [
+      [3, sales],
+      [4, paid],
+      [5, `C${row}-D${row}`],
+      [6, bought],
+      [7, repaid],
+      [8, `F${row}-G${row}`],
+    ];
+    for (const [column, body] of text) {
+      const cell = ws.getCell(row, column);
+      cell.value = formula(`IF($B${row}="","",${body})`);
+      cell.numFmt = MONEY_DASH;
+    }
+    for (const column of [5, 8]) ws.getCell(row, column).font = { ...FONT, bold: true };
+  }
+
+  // Totals, people without a name, and the check against the Summary sheet
+  const first = debts.first;
+  const last = debts.last;
+  const labels: [number, string][] = [
+    [debts.total, "Cộng những người có tên ở danh sách dưới"],
+    [debts.blank, "Dòng Nhật ký chưa ghi tên người"],
+    [debts.all, "Cộng chung"],
+    [debts.diff, "Lệch so với trang Tổng hợp (phải bằng 0)"],
+  ];
+  for (const [row, label] of labels) {
+    ws.mergeCells(row, 1, row, 2);
+    ws.getCell(row, 1).value = label;
+    ws.getCell(row, 1).font = { ...FONT, bold: row === debts.all };
+  }
+  const blankPartner = `"="`;
+  const blankBase = `${rng(JC.partner)},${blankPartner}`;
+  const blankSigned = (kind: string, onDebt: boolean) => {
+    const base = `${blankBase},${rng(JC.kind)},"${kind}"${onDebt ? `,${rng(JC.fund)},"${FUND_DEBT}"` : ""}`;
+    return `(SUMIFS(${rng(JC.money_in)},${base})-SUMIFS(${rng(JC.money_out)},${base}))`;
+  };
+  const blankColumns: [number, string][] = [
+    [3, `${blankSigned(K.revenue, true)}+${blankSigned(K.otherIncome, true)}`],
+    [4, blankSigned(K.collect, false)],
+    [5, `C${debts.blank}-D${debts.blank}`],
+    [6, `-(${blankSigned(K.purchase, true)}+${blankSigned(K.expense, true)}+${blankSigned(K.asset, true)})`],
+    [7, `-${blankSigned(K.payDebt, false)}`],
+    [8, `F${debts.blank}-G${debts.blank}`],
+  ];
+  for (let column = 3; column <= 8; column++) {
+    const letter = String.fromCharCode(64 + column);
+    ws.getCell(debts.total, column).value = formula(`SUM(${letter}${first}:${letter}${last})`);
+    const blank = blankColumns.find(([c]) => c === column)![1];
+    ws.getCell(debts.blank, column).value = formula(blank);
+    ws.getCell(debts.all, column).value = formula(`${letter}${debts.total}+${letter}${debts.blank}`);
+    for (const row of [debts.total, debts.blank, debts.all]) {
+      const cell = ws.getCell(row, column);
+      cell.numFmt = MONEY_DASH;
+      cell.fill = solid(COLOR.auto);
+      if (row === debts.all) cell.font = { ...FONT, bold: true };
+    }
+  }
+  // Balances must equal what the Summary shows at the end of the year, less the opening figure typed on the Setup sheet.
+  const yearEnd = (row: number) => `${T}!$N$${row}`;
+  ws.getCell(debts.diff, 5).value = formula(`E${debts.all}-(${yearEnd(summary.receivable)}-${S}!$B$19)`);
+  ws.getCell(debts.diff, 8).value = formula(`H${debts.all}-(${yearEnd(summary.payable)}-${S}!$B$20)`);
+  for (const column of [5, 8]) {
+    const cell = ws.getCell(debts.diff, column);
+    cell.numFmt = MONEY_DASH;
+    cell.fill = solid(COLOR.auto);
+  }
+  ws.addConditionalFormatting({
+    ref: `E${debts.diff}:H${debts.diff}`,
+    rules: [fillRule(`AND(ISNUMBER(E${debts.diff}),ABS(E${debts.diff})>0.5)`, 1, COLOR.alert)],
+  });
+  void setup;
+
+  ws.views = [{ state: "frozen", ySplit: debts.header, xSplit: 2 }];
+  ws.autoFilter = { from: { row: debts.header, column: 1 }, to: { row: last, column: 8 } };
+  ws.pageSetup = { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: `${debts.header}:${debts.header}` };
+  lock(ws);
+}
+
 export function buildLedgerWorkbook(spec: LedgerSpec, year: number): ExcelJS.Workbook {
   const workbook = new ExcelJS.Workbook();
   workbook.creator = "Sổ tay DN Siêu nhỏ";
@@ -1649,6 +1798,7 @@ export function buildLedgerWorkbook(spec: LedgerSpec, year: number): ExcelJS.Wor
   buildJournal(workbook.addWorksheet(SHEETS.journal), spec);
   buildCheck(workbook.addWorksheet(SHEETS.check), spec);
   buildSummary(workbook.addWorksheet(SHEETS.summary), spec, year);
+  buildDebts(workbook.addWorksheet(SHEETS.debts), spec);
   for (const form of spec.forms) buildForm(workbook.addWorksheet(form.sheet), spec, form);
   buildCitRates(workbook.addWorksheet(spec.cit_rate_sheet.sheet), spec);
   buildPit(workbook.addWorksheet(spec.pit_sheet.sheet), spec);

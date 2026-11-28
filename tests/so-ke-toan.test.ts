@@ -4,6 +4,7 @@ import ledgerJson from "@/content/so-ke-toan.json";
 import { isOfficialSourceUrl } from "@/lib/content/validate-source";
 import {
   CASH_LIMIT,
+  DEBT_ROWS,
   DOC,
   EXPENSE_KINDS,
   FUND_DEBT,
@@ -232,9 +233,11 @@ describe("buildLedgerWorkbook", () => {
       expect(balance).toContain(`SUMIFS($F$${first}:$F${row},$H$${first}:$H${row},$H${row})`);
       expect(formulaOf(journal, `O${row}`), `O${row}`).not.toBe("");
       expect(formulaOf(journal, `P${row}`), `P${row}`).not.toBe("");
-      for (const column of ["Q", "R", "S", "T"]) expect(formulaOf(journal, `${column}${row}`), `${column}${row}`).not.toBe("");
+      for (const column of ["Q", "R", "S", "T", "U", "V"]) expect(formulaOf(journal, `${column}${row}`), `${column}${row}`).not.toBe("");
     }
-    for (const column of ["Q", "R", "S", "T"]) expect(journal.getColumn(column).hidden, column).toBe(true);
+    for (const column of ["Q", "R", "S", "T", "U", "V"]) expect(journal.getColumn(column).hidden, column).toBe(true);
+    expect(formulaOf(journal, `U${first}`), "U5").toContain("COUNTIF");
+    expect(formulaOf(journal, `U${last}`), "U last").toContain("MAX");
     for (const column of ["M", "N", "O", "P"]) expect(journal.getColumn(column).hidden ?? false, column).toBe(false);
     expect(formulaOf(journal, `M${last + 1}`)).toBe("");
   });
@@ -257,6 +260,22 @@ describe("buildLedgerWorkbook", () => {
     // Hàng tồn kho cuối tháng: ô nhập của người dùng, nền vàng, không khóa.
     for (const column of ["B", "M"]) expect(isLocked(summary.getCell(`${column}${s.stockInput}`))).toBe(false);
     expect(isLocked(summary.getCell(`B${s.revenue}`))).toBe(true);
+  });
+
+  it("SK13b: trang Công nợ có đủ dòng, mỗi dòng tra tên từ cột phụ của Nhật ký, có dòng cộng và dòng đối chiếu", () => {
+    const ws = sheet(SHEETS.debts);
+    const D = LAYOUT.debts;
+    expect(D.last - D.first + 1).toBe(DEBT_ROWS);
+    for (const row of [D.first, D.first + 1, D.last]) {
+      expect(formulaOf(ws, `B${row}`), `B${row}`).toContain("MATCH");
+      for (const column of ["C", "D", "E", "F", "G", "H"]) expect(formulaOf(ws, `${column}${row}`), `${column}${row}`).not.toBe("");
+    }
+    for (const column of ["C", "D", "E", "F", "G", "H"]) {
+      for (const row of [D.total, D.blank, D.all]) expect(formulaOf(ws, `${column}${row}`), `${column}${row}`).not.toBe("");
+    }
+    expect(formulaOf(ws, `E${D.diff}`)).toContain(`'${SHEETS.summary}'!$N$${LAYOUT.summary.receivable}`);
+    expect(formulaOf(ws, `H${D.diff}`)).toContain(`'${SHEETS.summary}'!$N$${LAYOUT.summary.payable}`);
+    expect(ws.autoFilter).toBeTruthy();
   });
 
   it("SK14: mọi công thức tham chiếu trang khác đều đặt tên trang trong dấu nháy", () => {
@@ -302,14 +321,14 @@ describe("buildLedgerWorkbook", () => {
   });
 
   it("SK16: các trang tính đều khóa công thức (không mật khẩu); ô người dùng gõ vào thì mở khóa", () => {
-    for (const name of [SHEETS.setup, SHEETS.journal, SHEETS.check, SHEETS.summary, SPEC.cit_rate_sheet.sheet]) {
+    for (const name of [SHEETS.setup, SHEETS.journal, SHEETS.check, SHEETS.summary, SHEETS.debts, SPEC.cit_rate_sheet.sheet]) {
       expect(isProtected(sheet(name)), name).toBe(true);
     }
     const journal = sheet(SHEETS.journal);
     const { first, last } = LAYOUT.journal;
     for (const row of [first, first + 10, last]) {
       for (let column = 1; column <= 12; column++) expect(isLocked(journal.getCell(row, column)), `nhật ký ${row}/${column}`).toBe(false);
-      for (let column = 13; column <= 20; column++) expect(isLocked(journal.getCell(row, column)), `nhật ký ${row}/${column}`).toBe(true);
+      for (let column = 13; column <= 22; column++) expect(isLocked(journal.getCell(row, column)), `nhật ký ${row}/${column}`).toBe(true);
     }
     const setup = sheet(SHEETS.setup);
     for (const address of [LAYOUT.setup.company, LAYOUT.setup.year, LAYOUT.setup.vatMethod, LAYOUT.setup.openStock, LAYOUT.setup.cashLimit]) {

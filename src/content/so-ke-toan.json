@@ -11,7 +11,7 @@
     "Cũng ở trang \"Thiết lập\": gõ số tiền đang có ở từng quỹ (tiền mặt, ngân hàng, ví điện tử) và ba số đầu năm khác: hàng tồn kho, khách còn nợ, công ty còn nợ nhà cung cấp. Công ty mới lập thì để 0.",
     "Xem danh mục nhóm thu, nhóm chi. Đổi tên hoặc thêm nhóm vào dòng trống. Mỗi nhóm có một Kiểu: Kiểu quyết định nhóm đó được tính vào đâu.",
     "Mỗi lần có tiền vào hoặc ra: mở trang \"Nhật ký thu chi\", ghi một dòng. Gõ vào các cột tiêu đề xanh: ngày, nội dung, nhóm, số tiền, quỹ, loại chứng từ. Không biết ghi thế nào thì tra trang \"Ghi thế nào\".",
-    "Bán chịu, mua chịu: chọn quỹ \"Ghi nợ\" và gõ tên khách hoặc nhà cung cấp. Khi họ trả tiền hoặc công ty trả tiền: ghi dòng ở nhóm \"Khách trả nợ, đặt cọc, ứng trước\" hoặc \"Trả nợ, đặt cọc cho nhà cung cấp\".",
+    "Bán chịu, mua chịu: chọn quỹ \"Ghi nợ\" và gõ tên khách hoặc nhà cung cấp. Khi họ trả tiền hoặc công ty trả tiền: ghi dòng ở nhóm \"Khách trả nợ, đặt cọc, ứng trước\" hoặc \"Trả nợ, đặt cọc cho nhà cung cấp\". Trang \"Công nợ\" cho biết từng người còn nợ bao nhiêu.",
     "Có hóa đơn thì chọn Chứng từ = Hóa đơn, gõ số hóa đơn và tiền thuế GTGT ghi trên hóa đơn.",
     "Nhìn cột \"Cần sửa\" (nền đỏ) và \"Cần xem lại\" (nền cam). Sửa hết lỗi đỏ rồi mới đọc số ở trang Tổng hợp. Trang \"Kiểm tra\" cho biết sổ còn lỗi hay không.",
     "Cuối tháng: đếm tiền trong két, xem số dư ngân hàng, gõ vào trang \"Kiểm tra\" để so với sổ. Kiểm kê hàng, gõ giá trị hàng còn lại vào trang \"Tổng hợp\". Rồi đọc lãi lỗ và thuế GTGT tạm tính.",
@@ -22,6 +22,7 @@
     "Mỗi dòng chỉ ghi Tiền vào hoặc Tiền ra, không ghi cả hai.",
     "Chuyển tiền giữa các quỹ (tiền mặt, ngân hàng, ví điện tử): ghi 2 dòng cùng số tiền. Một dòng nhóm Chuyển tiền nội bộ đi ở quỹ chuyển, một dòng nhóm Nhận tiền chuyển nội bộ ở quỹ nhận.",
     "Bán chịu, mua chịu: chọn quỹ Ghi nợ và gõ tên khách hoặc nhà cung cấp. Doanh thu, chi phí và thuế GTGT tính ngay ở dòng này. Tiền thật chỉ vào hoặc ra khi bạn ghi dòng Khách trả nợ hoặc Trả nợ cho nhà cung cấp.",
+    "Gõ tên khách hàng, nhà cung cấp luôn giống nhau (cùng chữ, không thừa dấu cách): trang Công nợ gộp theo tên, gõ lệch là thành hai người.",
     "Khách đặt cọc, trả trước, hoặc công ty ứng trước cho nhà cung cấp: ghi vào nhóm Khách trả nợ, đặt cọc, ứng trước hoặc nhóm Trả nợ, đặt cọc cho nhà cung cấp. Công nợ ở trang Tổng hợp có thể ra số âm: đó là tiền đã ứng trước, chưa phải nợ.",
     "Hàng tồn kho: lãi lỗ chỉ đúng khi bạn kiểm kê cuối tháng và gõ giá trị hàng còn lại vào trang Tổng hợp. Chưa gõ thì sổ coi như hàng tồn không đổi, và trang Kiểm tra nhắc bạn.",
     "Tiền thuế GTGT: gõ đúng số ghi trên hóa đơn. Không có hóa đơn thì để trống. Công ty tính thuế GTGT theo cách Trực tiếp thì sổ không dùng cột này.",
@@ -50,6 +51,7 @@
     { "name": "Nhật ký thu chi", "desc": "Nơi ghi hằng ngày. Mỗi khoản thu hoặc chi là một dòng, kể cả bán chịu, mua chịu. Tồn quỹ tự tính. Mỗi dòng tự báo lỗi, tự nhắc chỗ cần xem lại." },
     { "name": "Kiểm tra", "desc": "Tình trạng sổ, số dòng còn lỗi, đối chiếu quỹ với tiền thật, tra công nợ theo tên." },
     { "name": "Tổng hợp", "desc": "Tự tính theo từng tháng: tiền, công nợ, hàng tồn, giá vốn, lãi lỗ tạm tính, thuế GTGT tạm tính, chi tiết từng nhóm." },
+    { "name": "Công nợ", "desc": "Từng khách hàng, từng nhà cung cấp: đã mua chịu, đã trả, còn nợ bao nhiêu. Tự lấy từ Nhật ký, tối đa 300 người." },
     { "name": "S1-DNSN Doanh thu", "desc": "Mẫu S1-DNSN: sổ chi tiết doanh thu bán hàng hóa, dịch vụ. Ghi theo từng hóa đơn bán ra." },
     { "name": "S2-DNSN Lương", "desc": "Mẫu S2-DNSN: theo dõi tiền lương và các khoản BHXH, BHYT, BHTN. Dùng khi có người lao động." },
     { "name": "S3-DNSN Hàng tồn kho", "desc": "Mẫu S3-DNSN: theo dõi nhập, xuất, tồn từng loại vật liệu, dụng cụ, hàng hóa. Mỗi mặt hàng một bảng." },
@@ -198,7 +200,7 @@
       "title": "Vật liệu xây dựng: sắt thép, xi măng, gạch, sơn, gỗ",
       "intro": "Bán chịu cho nhiều khách, nhập chịu từ nhiều nhà cung cấp, tiền lớn. Phải theo dõi ai nợ bao nhiêu.",
       "items": [
-        { "when": "Bán hàng cho khách quen, hẹn trả sau", "group": "Bán hàng hóa", "side": "Thu", "fund": "Ghi nợ", "note": "Gõ tên khách, số hóa đơn, tiền thuế. Số tiền là giá trị hóa đơn. Trang Kiểm tra có ô tra công nợ theo tên." },
+        { "when": "Bán hàng cho khách quen, hẹn trả sau", "group": "Bán hàng hóa", "side": "Thu", "fund": "Ghi nợ", "note": "Gõ tên khách, số hóa đơn, tiền thuế. Số tiền là giá trị hóa đơn. Trang Công nợ cho biết từng khách còn nợ bao nhiêu." },
         { "when": "Khách trả từng đợt", "group": "Khách trả nợ, đặt cọc, ứng trước", "side": "Thu", "fund": "Ngân hàng", "note": "Mỗi lần trả một dòng, cùng tên khách. Được trả thiếu, trả dần." },
         { "when": "Khách đặt cọc trước khi lấy hàng", "group": "Khách trả nợ, đặt cọc, ứng trước", "side": "Thu", "fund": "Ngân hàng", "note": "Ghi như khách trả nợ. Khi giao hàng, ghi dòng bán (Ghi nợ): số còn nợ tự trừ phần cọc." },
         { "when": "Giảm giá, chiết khấu cho khách sau khi bán", "group": "Bán hàng hóa", "side": "Chi", "fund": "Ghi nợ nếu khách chưa trả, hoặc quỹ đã hoàn tiền", "note": "Ghi cùng nhóm lúc bán, ở cột Chi. Cách ghi thuế GTGT cho khoản giảm giá: chưa xác minh." },
@@ -233,7 +235,7 @@
         { "when": "Bán, mua bằng ngoại tệ", "group": "Chưa ghi được", "side": "–", "fund": "–", "note": "Sổ chỉ ghi đồng Việt Nam." },
         { "when": "Theo dõi số lượng, nhiều kho, tính giá thành từng sản phẩm", "group": "Chưa ghi được", "side": "–", "fund": "–", "note": "Sổ chỉ theo dõi giá trị hàng tồn. Dùng trang S3-DNSN hoặc bảng riêng cho số lượng." },
         { "when": "Trích khấu hao máy móc, xe, nhà xưởng", "group": "Chưa ghi được", "side": "–", "fund": "–", "note": "Sổ chưa tính khấu hao. Tiền mua ghi nhóm Mua tài sản giá trị lớn, không vào lãi lỗ tạm tính." },
-        { "when": "Công nợ đầu năm của từng khách, từng nhà cung cấp", "group": "Chưa ghi được", "side": "–", "fund": "–", "note": "Ô trên trang Thiết lập chỉ nhận một số tổng. Ô tra công nợ ở trang Kiểm tra chưa tính số đầu năm." }
+        { "when": "Công nợ đầu năm của từng khách, từng nhà cung cấp", "group": "Chưa ghi được", "side": "–", "fund": "–", "note": "Ô trên trang Thiết lập chỉ nhận một số tổng. Trang Công nợ và ô tra ở trang Kiểm tra chưa tính số đầu năm." }
       ]
     }
   ],
@@ -624,7 +626,7 @@
     "Ngày 2026-11-26: giảm giá, chiết khấu, hàng bán bị trả lại: sổ ghi ở cột đối diện của nhóm đã bán, kèm số thuế GTGT trên hóa đơn điều chỉnh nếu có. Cách lập hóa đơn điều chỉnh, thời điểm điều chỉnh thuế GTGT chưa tra.",
     "Ngày 2026-11-26: cách ghi lương trong sổ: lương thực trả, bảo hiểm nộp (cả phần công ty và phần trừ vào lương), thuế TNCN nộp thay đều là chi phí; cộng lại bằng lương trước khấu trừ cộng phần bảo hiểm công ty đóng. Đây là cách ghi sổ thông dụng, chưa đối chiếu văn bản.",
     "Ngày 2026-11-26: tài sản cố định (ngưỡng giá trị, khấu hao) sổ chưa có; mua tài sản lớn xếp \"Không tính chi phí\". Hàng ký gửi, đại lý, gia công nhận nguyên liệu của khách, bù trừ công nợ, ngoại tệ: sổ chưa hỗ trợ, đã ghi ở bảng \"Ghi thế nào\", mục \"Việc sổ này chưa ghi được\".",
-    "Ngày 2026-11-26: ô tra công nợ theo tên ở trang Kiểm tra tìm đúng tên đã gõ ở cột Khách hàng / Nhà cung cấp và chưa tính số đầu năm. Chưa có danh sách công nợ từng khách. Tên gõ lệch (thừa dấu cách, khác chữ) cho số sai: cần chuẩn hóa tên.",
+    "Ngày 2026-11-26: trang Công nợ (tối đa 300 người) và ô tra công nợ theo tên ở trang Kiểm tra gộp theo đúng tên đã gõ ở cột Khách hàng / Nhà cung cấp, chưa tính số đầu năm. Tên gõ lệch (thừa dấu cách, khác chữ) thành hai người: cần chuẩn hóa tên.",
     "Ngày 2026-11-26: thuế GTGT đầu vào của hàng mua chịu hoặc tài sản mua chịu mà chưa trả tiền (nhất là từ 5 triệu đồng): sổ cho khấu trừ ngay khi có hóa đơn. Điều kiện chứng từ thanh toán không dùng tiền mặt và thời điểm khấu trừ: chưa đối chiếu. Thuế GTGT đầu vào của tài sản (ô tô, tài sản dùng chung cho cả hoạt động không chịu thuế): chưa tra, sổ cho khấu trừ như hàng hóa.",
     "Ngày 2026-11-26: ngưỡng tiền mặt từ 5 triệu đồng cộng các lần mua cùng người bán trong một ngày: sổ cộng theo tên người bán gõ ở cột Khách hàng / Nhà cung cấp (Nghị định 320/2025 Điều 9 đã đối chiếu, NC-024). Mua của người bán nhỏ lập Bảng kê thu mua có áp ngưỡng này hay không: chưa đối chiếu.",
     "Ngày 2026-11-15 (NC-036, đã đối chiếu toàn văn Nghị định 158/2025/NĐ-CP Điều 7 khoản 1): thêm cách xác định tiền lương làm căn cứ đóng BHXH. Nguồn: https://vanban.chinhphu.vn/?pageid=27160&docid=214189&classid=1",

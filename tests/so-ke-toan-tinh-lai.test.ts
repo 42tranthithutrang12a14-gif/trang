@@ -3,9 +3,11 @@ import { SHEETS, ledgerLayout } from "@/lib/so-ke-toan";
 import {
   HAS_LIBREOFFICE,
   buildAndRecalculate,
+  compareDebts,
   compareSummary,
   model,
   num,
+  partnerBalances,
   rowTexts,
   valueAt,
 } from "./helpers/ledger-recalc";
@@ -24,7 +26,7 @@ import {
   YEAR_DIRECT,
   busyYear,
 } from "./helpers/ledger-scenarios";
-import { day } from "./helpers/ledger-recalc";
+import { day, type Entry } from "./helpers/ledger-recalc";
 
 // These tests fill the workbook, let LibreOffice calculate every formula, and compare the result with
 // a model written in tests/helpers/ledger-recalc.ts. Skipped where LibreOffice (`soffice`) is not installed.
@@ -206,6 +208,64 @@ run("Sổ thu chi tính lại bằng LibreOffice", () => {
       expect(checkNumber(calc, LAYOUT.check.rowsUsed)).toBe(2900);
       expect(checkNumber(calc, LAYOUT.check.errors)).toBe(0);
       expect(statusOf(calc)).toContain("⚠");
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL10: trang Công nợ liệt kê từng người theo thứ tự xuất hiện, số khớp mô hình, cộng khớp trang Tổng hợp",
+    async () => {
+      const scenario = YEAR_DEDUCTION;
+      const calc = await buildAndRecalculate(SPEC, scenario.config, scenario.entries);
+      const expected = partnerBalances(SPEC, scenario.config, scenario.entries);
+      expect(compareDebts(SPEC, calc, expected)).toEqual([]);
+      const D = LAYOUT.debts;
+      const ws = calc.getWorksheet(SHEETS.debts)!;
+      const names = expected.list.map((p) => p.name);
+      // Chỉ người có dòng bán chịu, mua chịu, trả nợ, đặt cọc; người chỉ mua bán tiền mặt (Khách lẻ, Chủ nhà...) không có mặt.
+      expect(names).toEqual(["NCC Một", "Nhà thầu X", "Khách Y"]);
+      // Tính tay: Nhà thầu X mua chịu 55 trừ giảm giá 1,1 và đã trả 30; NCC Một mua chịu 22 và đã trả 22.
+      const row = (name: string) => D.first + names.indexOf(name);
+      expect(num(ws, `C${row("Nhà thầu X")}`)).toBe(53_900_000);
+      expect(num(ws, `E${row("Nhà thầu X")}`)).toBe(23_900_000);
+      expect(num(ws, `F${row("NCC Một")}`)).toBe(22_000_000);
+      expect(num(ws, `H${row("NCC Một")}`)).toBe(0);
+      expect(num(ws, `E${row("Khách Y")}`)).toBe(-10_000_000); // đặt cọc 10 triệu
+      // Cộng chung phải bằng số cuối năm của trang Tổng hợp trừ số đầu năm gõ ở trang Thiết lập.
+      expect(num(ws, `E${D.diff}`)).toBe(0);
+      expect(num(ws, `H${D.diff}`)).toBe(0);
+      expect(String(valueAt(ws, "A4"))).toBe("");
+      expect(valueAt(ws, `B${D.first + names.length}`)).toBe("");
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL11: dòng thiếu tên người vẫn nằm trong cộng chung; quá 300 người thì báo và dòng đối chiếu lệch",
+    async () => {
+      const noName: Entry[] = [
+        { date: day(5, 1), group: G.sell, in: 11_000_000, vat: 1_000_000, fund: "Ghi nợ", docType: "Hóa đơn", invoice: "N1" },
+        { date: day(6, 1), group: G.collect, in: 4_000_000, fund: SPEC.funds[1] },
+      ];
+      const calc = await buildAndRecalculate(SPEC, GAP_CONFIG, noName);
+      const D = LAYOUT.debts;
+      const ws = calc.getWorksheet(SHEETS.debts)!;
+      expect(compareDebts(SPEC, calc, partnerBalances(SPEC, GAP_CONFIG, noName))).toEqual([]);
+      expect(num(ws, `C${D.blank}`)).toBe(11_000_000);
+      expect(num(ws, `E${D.all}`)).toBe(7_000_000);
+      expect(num(ws, `E${D.diff}`)).toBe(0);
+      // Bán chịu không ghi tên khách là lỗi ở dòng Nhật ký.
+      expect(rowTexts(calc, SPEC, 0).fix).toContain("Ghi nợ cần ghi tên");
+
+      const many: Entry[] = [];
+      for (let i = 0; i < 320; i++) many.push({ date: day(1 + (i % 28), 1 + Math.floor(i / 28) % 12), group: G.sell, in: 1_100_000, vat: 100_000, fund: "Ghi nợ", docType: "Hóa đơn", invoice: `M${i}`, partner: `Người ${i}` });
+      many.sort((a, b) => (a.date as Date).getTime() - (b.date as Date).getTime());
+      const full = await buildAndRecalculate(SPEC, GAP_CONFIG, many);
+      const wsFull = full.getWorksheet(SHEETS.debts)!;
+      expect(String(valueAt(wsFull, "A4"))).toContain("320 người");
+      // 20 người cuối nằm ngoài danh sách: đúng 20 × 1,1 triệu
+      expect(Math.abs(num(wsFull, `E${D.diff}`))).toBe(20 * 1_100_000);
+      expect(compareDebts(SPEC, full, partnerBalances(SPEC, GAP_CONFIG, many))).toEqual([]);
     },
     TIMEOUT,
   );
