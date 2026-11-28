@@ -3,9 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { requireAdmin } from "@/lib/auth";
 import { saveUploadedImages } from "@/lib/upload";
 
 export async function updateSettings(formData: FormData) {
+  await requireAdmin();
   const companyName = String(formData.get("companyName") ?? "").trim();
   const shortName = String(formData.get("shortName") ?? "").trim();
   const slogan = String(formData.get("slogan") ?? "").trim();

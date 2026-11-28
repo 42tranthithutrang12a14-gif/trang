@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { requireAdmin } from "@/lib/auth";
 import { slugify } from "@/lib/slug";
 import { saveUploadedImages } from "@/lib/upload";
 
@@ -34,6 +35,7 @@ function parseStock(value: FormDataEntryValue | null) {
 }
 
 export async function createProduct(formData: FormData) {
+  await requireAdmin();
   const name = String(formData.get("name") ?? "").trim();
   const categoryId = Number(formData.get("categoryId"));
   const description = String(formData.get("description") ?? "").trim();
@@ -71,6 +73,7 @@ export async function createProduct(formData: FormData) {
 }
 
 export async function updateProduct(productId: number, formData: FormData) {
+  await requireAdmin();
   const name = String(formData.get("name") ?? "").trim();
   const categoryId = Number(formData.get("categoryId"));
   const description = String(formData.get("description") ?? "").trim();
@@ -120,6 +123,7 @@ export async function updateProduct(productId: number, formData: FormData) {
 }
 
 export async function adjustStock(productId: number, delta: number) {
+  await requireAdmin();
   const product = await prisma.product.findUnique({
     where: { id: productId },
     select: { stock: true, slug: true },
@@ -136,6 +140,7 @@ export async function adjustStock(productId: number, delta: number) {
 }
 
 export async function deleteProduct(productId: number) {
+  await requireAdmin();
   await prisma.product.delete({ where: { id: productId } });
   revalidatePath("/admin");
   revalidatePath("/san-pham");

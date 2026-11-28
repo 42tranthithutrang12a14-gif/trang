@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
+import { requireAdmin } from "@/lib/auth";
 import { slugify } from "@/lib/slug";
 import { saveUploadedImages } from "@/lib/upload";
 import { getSelfAndDescendantIds } from "@/lib/categories";
@@ -30,6 +31,7 @@ function parseParentId(formData: FormData): number | null {
 }
 
 export async function createCategory(formData: FormData) {
+  await requireAdmin();
   const name = String(formData.get("name") ?? "").trim();
   if (!name) throw new Error("Thiếu tên danh mục");
 
@@ -57,6 +59,7 @@ export async function createCategory(formData: FormData) {
 }
 
 export async function updateCategory(categoryId: number, formData: FormData) {
+  await requireAdmin();
   const name = String(formData.get("name") ?? "").trim();
   if (!name) throw new Error("Thiếu tên danh mục");
 
@@ -95,6 +98,7 @@ export async function updateCategory(categoryId: number, formData: FormData) {
 }
 
 export async function deleteCategory(categoryId: number) {
+  await requireAdmin();
   const productCount = await prisma.product.count({ where: { categoryId } });
   if (productCount > 0) {
     redirect("/admin/categories?error=has-products");
