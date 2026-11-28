@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 
 const adminNav = [
   { label: "Sản phẩm", href: "/admin" },
+  { label: "Giá nhập", href: "/admin/gia-nhap" },
   { label: "Danh mục", href: "/admin/categories" },
   { label: "Dịch vụ", href: "/admin/services" },
   { label: "Cài đặt", href: "/admin/settings" },

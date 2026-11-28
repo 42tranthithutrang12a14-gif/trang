@@ -1,6 +1,7 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 
 const SESSION_COOKIE = "admin_session";
@@ -52,6 +53,12 @@ export async function getSession() {
   } catch {
     return null;
   }
+}
+
+// Server Action gọi được bằng POST trực tiếp nên phải tự kiểm tra đăng nhập,
+// không chỉ dựa vào proxy.
+export async function requireAdmin() {
+  if (!(await getSession())) redirect("/admin/login");
 }
 
 export { SESSION_COOKIE };
