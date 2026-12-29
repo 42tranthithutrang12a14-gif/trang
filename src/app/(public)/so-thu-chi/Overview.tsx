@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { VAT_DIRECT } from "@/lib/so-thu-chi/common";
+import { VAT_CUT_LAST_YEAR, VAT_DIRECT, VAT_DIRECT_CUT } from "@/lib/so-thu-chi/common";
 import type { Book } from "@/lib/so-thu-chi/book";
 import type { Computed } from "@/lib/so-thu-chi/engine";
 import { Money, MoneyInput } from "./ui";
@@ -195,9 +195,16 @@ export function Overview({ book, computed, month, onMonth, onSave, onOpenDebts, 
             Cách tính đang chọn: <strong>{book.method}</strong>
           </p>
           {direct ? (
-            <p>
-              Thuế phải nộp: <Money value={flow(s.vatDirect)} className="font-bold" />
-            </p>
+            <>
+              <p>
+                Thuế phải nộp: <Money value={flow(s.vatDirect)} className="font-bold" />
+              </p>
+              {book.year <= VAT_CUT_LAST_YEAR && (
+                <p className="text-xs leading-relaxed text-muted">
+                  Đã tính giảm {Math.round(VAT_DIRECT_CUT * 100)}% tỷ lệ, áp dụng đến hết {VAT_CUT_LAST_YEAR}. Hàng không thuộc diện giảm: chỉnh ở cột “giảm 20%” trong file Excel. Xem “Lưu ý về thuế” ở phần Cài đặt.
+                </p>
+              )}
+            </>
           ) : (
             <>
               <p>

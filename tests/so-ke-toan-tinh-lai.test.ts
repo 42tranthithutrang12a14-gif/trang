@@ -16,6 +16,9 @@ import {
   BUSY_CONFIG,
   CATALOG,
   CATALOG_CONFIG,
+  DIRECT_2027_CONFIG,
+  DIRECT_2027_ENTRIES,
+  DIRECT_NO_CUT_CONFIG,
   DIRECT_NO_RATE_CONFIG,
   G,
   GAP_CONFIG,
@@ -115,13 +118,14 @@ run("Sổ thu chi tính lại bằng LibreOffice", () => {
       const expected = model(SPEC, scenario.config, scenario.entries);
       expect(compareSummary(SPEC, scenario.config, calc, expected)).toEqual([]);
       const R = LAYOUT.summary;
-      // 1% × 60 + 5% × 40 + 3% × 30 + 2% × 10 + (5% × 20 + 1% × 33.333.333 làm tròn ở tháng 5)
-      expect(yearCell(calc, R.vatDirect)).toBe(5_033_333);
+      // Năm 2026: tỷ lệ giảm 20%. (1% × 60 + 5% × 40 + 3% × 30 + 2% × 10 + (5% × 20 + 1% × 33.333.333)) × 80%, làm tròn từng tháng.
+      // Tháng 5: (1.000.000 + 333.333,33) × 0,8 = 1.066.666,67 → 1.066.667.
+      expect(yearCell(calc, R.vatDirect)).toBe(4_026_667);
       expect(yearCell(calc, R.vatIn)).toBe(0);
       expect(yearCell(calc, R.vatOut)).toBe(0);
-      expect(yearCell(calc, R.vatPayable)).toBe(5_033_333);
-      // doanh thu gồm thuế 193.333.333 - giá vốn 7 - chi phí 3 - thuế GTGT trực tiếp 5.033.333
-      expect(yearCell(calc, R.profit)).toBe(178_300_000);
+      expect(yearCell(calc, R.vatPayable)).toBe(4_026_667);
+      // doanh thu gồm thuế 193.333.333 - giá vốn 7 - chi phí 3 - thuế GTGT trực tiếp 4.026.667
+      expect(yearCell(calc, R.profit)).toBe(179_306_666);
       scenario.entries.forEach((entry, i) => {
         if (!entry) return;
         const texts = rowTexts(calc, SPEC, i);
@@ -130,6 +134,48 @@ run("Sổ thu chi tính lại bằng LibreOffice", () => {
         if (want) expect(texts.review, `dòng ${i}`).toContain(want);
         else expect(texts.review, `dòng ${i}`).toBe("");
       });
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL4b: từ năm 2027 tỷ lệ GTGT trực tiếp trở lại đủ; nhóm đặt \"Không giảm 20%\" thì năm 2026 cũng tính đủ",
+    async () => {
+      const R = LAYOUT.summary;
+      // 2027: no cut. 1% × 60 + 5% × 40 + 3% × 30 + 2% × 10 + 5% × 20 + 1% × 33.333.333 = 5.033.333 (làm tròn từng tháng).
+      const calc27 = await buildAndRecalculate(SPEC, DIRECT_2027_CONFIG, DIRECT_2027_ENTRIES);
+      expect(compareSummary(SPEC, DIRECT_2027_CONFIG, calc27, model(SPEC, DIRECT_2027_CONFIG, DIRECT_2027_ENTRIES))).toEqual([]);
+      expect(yearCell(calc27, R.vatDirect)).toBe(5_033_333);
+
+      // 2026 but "Bán hàng hóa" outside the cut: only that group pays the full 1%.
+      // Tháng 1: 1% × 60.000.000 = 600.000 (đủ). Tháng 5: 5% × 20.000.000 × 0,8 + 1% × 33.333.333 = 800.000 + 333.333 = 1.133.333.
+      const calcNoCut = await buildAndRecalculate(SPEC, DIRECT_NO_CUT_CONFIG, YEAR_DIRECT.entries);
+      expect(compareSummary(SPEC, DIRECT_NO_CUT_CONFIG, calcNoCut, model(SPEC, DIRECT_NO_CUT_CONFIG, YEAR_DIRECT.entries))).toEqual([]);
+      // 600.000 + 1.600.000 + 720.000 + 160.000 + 1.133.333
+      expect(yearCell(calcNoCut, R.vatDirect)).toBe(4_213_333);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL4c: hóa đơn từ năm 2027 còn ghi thuế 8% thì dòng đó được nhắc; thuế 10% hoặc 5% thì không",
+    async () => {
+      const config = { ...YEAR_DEDUCTION.config, year: 2027, groupEdits: [] };
+      const entries: Entry[] = [
+        { date: day(10, 2, 2027), group: G.sell, in: 1_080_000, vat: 80_000, fund: SPEC.funds[1], docType: "Hóa đơn", invoice: "T8", partner: "Khách 8" },
+        { date: day(11, 2, 2027), group: G.sell, in: 1_100_000, vat: 100_000, fund: SPEC.funds[1], docType: "Hóa đơn", invoice: "T10", partner: "Khách 10" },
+        { date: day(12, 2, 2027), group: G.sell, in: 1_050_000, vat: 50_000, fund: SPEC.funds[1], docType: "Hóa đơn", invoice: "T5", partner: "Khách 5" },
+        // The same 8% in 2026 is fine.
+        { date: day(10, 2, 2026), group: G.sell, in: 1_080_000, vat: 80_000, fund: SPEC.funds[1], docType: "Hóa đơn", invoice: "T8b", partner: "Khách 8" },
+      ];
+      const calc = await buildAndRecalculate(SPEC, config, entries);
+      expect(rowTexts(calc, SPEC, 0).review).toContain("8% chỉ áp dụng đến hết 31/12/2026");
+      expect(rowTexts(calc, SPEC, 1).review).not.toContain("8%");
+      expect(rowTexts(calc, SPEC, 2).review).not.toContain("8%");
+      const book = computeBook(SPEC, config, entries);
+      expect(book.rows[0].review).toContain("vat8Expired");
+      expect(book.rows[1].review).not.toContain("vat8Expired");
+      expect(book.rows[2].review).not.toContain("vat8Expired");
     },
     TIMEOUT,
   );

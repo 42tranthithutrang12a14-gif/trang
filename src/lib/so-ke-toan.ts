@@ -15,7 +15,9 @@ import {
   REVIEW_TEXT,
   TRANSFER_IN_GROUP,
   TRANSFER_OUT_GROUP,
+  VAT_CUT_LAST_YEAR,
   VAT_DEDUCTION,
+  VAT_DIRECT_CUT,
   VAT_DIRECT,
   VAT_METHOD_HELP,
   YES,
@@ -431,7 +433,7 @@ function buildSetup(ws: Sheet, spec: LedgerSpec, year: number) {
   });
 
   sectionRow(ws, setup.groupHeader - 1, "DANH MỤC NHÓM THU, NHÓM CHI (mỗi dòng Nhật ký phải chọn một nhóm)", 7);
-  ["Tên nhóm", "Loại", "Kiểu (nhóm này làm gì)", "Được trừ khi tính thuế TNDN?", "Thuế GTGT trực tiếp", "Thuế TNDN theo % doanh thu", "Ví dụ"].forEach((text, i) => {
+  ["Tên nhóm", "Loại", "Kiểu (nhóm này làm gì)", "Nhóm chi: được trừ khi tính thuế TNDN? Nhóm doanh thu: được giảm 20% tỷ lệ GTGT trực tiếp (đến hết 2026)?", "Thuế GTGT trực tiếp", "Thuế TNDN theo % doanh thu", "Ví dụ"].forEach((text, i) => {
     headerCell(ws.getCell(setup.groupHeader, i + 1), text, i === 1 ? COLOR.grey : COLOR.blue);
   });
   ws.getRow(setup.groupHeader).height = 44;
@@ -449,8 +451,9 @@ function buildSetup(ws: Sheet, spec: LedgerSpec, year: number) {
     const expense = type === "Chi";
     const deductible = ws.getCell(row, 4);
     if (expense) input(deductible, group.deductible === false ? NO : YES);
+    else if (group.kind === KIND.revenue) input(deductible, group.vat_reduce_2026 === false ? NO : YES);
     else deductible.fill = solid(COLOR.auto);
-    deductible.alignment = { horizontal: "center" };
+    deductible.alignment = { horizontal: "center", vertical: "top", wrapText: true };
     const vatRate = ws.getCell(row, 5);
     const citRate = ws.getCell(row, 6);
     if (type === "Thu") {
@@ -485,6 +488,14 @@ function buildSetup(ws: Sheet, spec: LedgerSpec, year: number) {
     showErrorMessage: true,
     errorTitle: "Được trừ khi tính thuế TNDN?",
     error: `Chọn ${YES} hoặc ${NO}.`,
+  });
+  addValidation(ws, `D${setup.incomeFirst}:D${setup.incomeLast}`, {
+    type: "list",
+    formulae: [`"${YES},${NO}"`],
+    allowBlank: true,
+    showErrorMessage: true,
+    errorTitle: "Giảm 20% tỷ lệ GTGT trực tiếp?",
+    error: `Chọn ${YES} hoặc ${NO}. Chọn Không cho hàng nằm ngoài mức giảm (sắt, thép, hàng chịu thuế tiêu thụ đặc biệt...).`,
   });
   addValidation(ws, `E${setup.incomeFirst}:F${setup.incomeLast}`, {
     type: "decimal",
@@ -597,6 +608,7 @@ function buildJournal(ws: Sheet, spec: LedgerSpec) {
       `IF(AND(${M}="${K.revenue}",${J}=""),"; ${REVIEW_TEXT.revenueNoInvoice}","")`,
       `IF(AND(N(${G})>0,${method}<>"${VAT_DIRECT}"),IF(SUMPRODUCT(--(ABS(N(${G})-ROUND((N(${E})+N(${F})-N(${G}))*${rates},0))<=1))=0,"; ${REVIEW_TEXT.vatRate}",""),"")`,
       `IF(AND(${method}="${VAT_DIRECT}",N(${G})>0),"; ${REVIEW_TEXT.vatIgnored}","")`,
+      `IF(AND(N(${G})>0,${method}<>"${VAT_DIRECT}",ISNUMBER(${A}),${A}>=DATE(${VAT_CUT_LAST_YEAR + 1},1,1)),IF(AND(ABS(N(${G})-ROUND((N(${E})+N(${F})-N(${G}))*0.08,0))<=1,ABS(N(${G})-ROUND((N(${E})+N(${F})-N(${G}))*0.1,0))>1,ABS(N(${G})-ROUND((N(${E})+N(${F})-N(${G}))*0.05,0))>1),"; ${REVIEW_TEXT.vat8Expired}",""),"")`,
       `IF(AND(ISNUMBER(${A}),${A}<MAX($A$${journal.header}:$A${row - 1})),"; ${REVIEW_TEXT.dateOrder}","")`,
       `IF(AND(OR(${M}="${K.collect}",${M}="${K.payDebt}"),${K_}=""),"; ${REVIEW_TEXT.partnerMissing}","")`,
     ];
@@ -1037,10 +1049,13 @@ function buildSummary(ws: Sheet, spec: LedgerSpec, year: number) {
   monthly(R.vatDeduction, "Khấu trừ: thuế phải nộp (+) hoặc còn được khấu trừ (−)", (c) => `${c}${R.vatOut}-${c}${R.vatIn}`, "sum");
   const incKinds = `${S}!$C$${setup.incomeFirst}:$C$${setup.incomeLast}`;
   const incRates = `${S}!$E$${setup.incomeFirst}:$E$${setup.incomeLast}`;
+  const incCut = `${S}!$D$${setup.incomeFirst}:$D$${setup.incomeLast}`;
+  const cutYear = `(${S}!$B$6<=${VAT_CUT_LAST_YEAR})`;
   monthly(
     R.vatDirect,
-    "Trực tiếp: thuế phải nộp = doanh thu từng nhóm × tỷ lệ (cột Thuế GTGT trực tiếp ở trang Thiết lập)",
-    (c) => `IF(${direct},ROUND(SUMPRODUCT((${incKinds}="${K.revenue}")*${incRates}*${c}${R.incomeDetailFirst}:${c}${R.incomeDetailLast}),0),0)`,
+    "Trực tiếp: thuế phải nộp = doanh thu từng nhóm × tỷ lệ (cột Thuế GTGT trực tiếp ở trang Thiết lập), đã trừ 20% nếu nhóm được giảm và là năm 2026 trở về trước",
+    (c) =>
+      `IF(${direct},ROUND(SUMPRODUCT((${incKinds}="${K.revenue}")*${incRates}*(1-${VAT_DIRECT_CUT}*(${incCut}="${YES}")*${cutYear})*${c}${R.incomeDetailFirst}:${c}${R.incomeDetailLast}),0),0)`,
     "sum",
   );
   monthly(R.vatPayable, "THUẾ GTGT PHẢI NỘP TẠM TÍNH", (c) => `IF(${direct},${c}${R.vatDirect},${c}${R.vatDeduction})`, "sum");

@@ -23,13 +23,14 @@ export const FIX_FRIENDLY: Record<FixCode, string> = {
 export const REVIEW_FRIENDLY: Record<ReviewCode, string> = {
   cash: "Chi tiền mặt từ 5 triệu: có thể không được tính vào chi phí và khấu trừ thuế GTGT",
   docMissing: "Chưa chọn giấy tờ đi kèm",
-  docNone: "Chi không có giấy tờ: có thể không được tính vào chi phí",
+  docNone: "Chi không có giấy tờ: có thể không được tính vào chi phí. Mua của người bán nhỏ không có hóa đơn thì lập Bảng kê thu mua",
   invoiceMissing: "Chọn hóa đơn nhưng chưa ghi số hóa đơn",
   revenueNoInvoice: "Bán hàng chưa ghi số hóa đơn",
   vatRate: "Thuế GTGT khác các mức thường gặp: xem lại trên hóa đơn",
   vatIgnored: "Đang tính thuế GTGT trực tiếp, số thuế ghi ở dòng này không được dùng",
   dateOrder: "Ngày sớm hơn dòng trên",
   partnerMissing: "Nên ghi tên khách hoặc người bán để theo dõi công nợ",
+  vat8Expired: "Mức thuế 8% chỉ áp dụng đến hết 31/12/2026: xem lại hóa đơn, xem đã có văn bản gia hạn chưa",
 };
 
 /** The reasons worth showing on a phone: the date-order hint is only about the Excel file. */

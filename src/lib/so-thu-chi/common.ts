@@ -50,12 +50,17 @@ export const NO = "Không";
 /** Purchases from this amount (VAT included) need a non-cash payment record (Decree 320/2025 Art. 9; Decree 181/2025 Art. 26). */
 export const CASH_LIMIT = 5_000_000;
 export const DEFAULT_VAT_RATES = [0, 0.05, 0.08, 0.1];
+/** Last year of the temporary VAT cuts (8% instead of 10%, and 20% off the direct rates): Nghị quyết 204/2025/QH15, Nghị định 174/2025/NĐ-CP. */
+export const VAT_CUT_LAST_YEAR = 2026;
+export const VAT_DIRECT_CUT = 0.2;
 
 export type LedgerGroup = {
   name: string;
   kind: string;
   /** Expense groups only. false = never deductible for CIT (fines, charity, owner's pay). Default true. */
   deductible?: boolean;
+  /** Revenue groups only: the direct VAT rate is cut by 20% until 31/12/2026 (Nghị định 174/2025). Default true; false for goods outside the cut (steel, excise goods...). */
+  vat_reduce_2026?: boolean;
   /** Revenue groups only: VAT rate under the direct method. */
   vat_direct_rate?: number;
   /** Revenue groups only: CIT rate as a percentage of revenue. */
@@ -168,13 +173,14 @@ export type FixCode = keyof typeof FIX_TEXT;
 export const REVIEW_TEXT = {
   cash: "Chi tiền mặt từ ngưỡng ở trang Thiết lập (hoặc cộng các lần mua cùng người trong ngày): có thể không được tính vào chi phí, không được khấu trừ GTGT",
   docMissing: "Chưa chọn loại chứng từ",
-  docNone: "Chi không có chứng từ: có thể không được tính vào chi phí",
+  docNone: "Chi không có chứng từ: có thể không được tính vào chi phí. Mua của người bán nhỏ không có hóa đơn thì lập Bảng kê thu mua",
   invoiceMissing: "Thiếu số hóa đơn",
   revenueNoInvoice: "Doanh thu chưa ghi số hóa đơn",
   vatRate: "Thuế GTGT không khớp mức thuế suất thường gặp: kiểm tra lại số trên hóa đơn",
   vatIgnored: "Tính GTGT trực tiếp: số thuế ghi ở cột này không được dùng",
   dateOrder: "Ngày sớm hơn dòng trên: nên ghi theo thứ tự ngày",
   partnerMissing: "Nên ghi tên khách hàng hoặc nhà cung cấp để theo dõi công nợ",
+  vat8Expired: "Mức thuế GTGT 8% chỉ áp dụng đến hết 31/12/2026: kiểm tra hóa đơn và xem đã có văn bản gia hạn chưa",
 } as const;
 export type ReviewCode = keyof typeof REVIEW_TEXT;
 

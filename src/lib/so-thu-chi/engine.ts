@@ -6,7 +6,9 @@ import {
   KIND,
   TRANSFER_IN_GROUP,
   TRANSFER_OUT_GROUP,
+  VAT_CUT_LAST_YEAR,
   VAT_DIRECT,
+  VAT_DIRECT_CUT,
   type FixCode,
   type LedgerCore,
   type ReviewCode,
@@ -32,7 +34,7 @@ export type EngineEntry = {
   note?: string;
 };
 
-export type GroupEdit = { index: number; name?: string; kind?: string; vatRate?: number | null; deductible?: boolean };
+export type GroupEdit = { index: number; name?: string; kind?: string; vatRate?: number | null; deductible?: boolean; reduce20?: boolean };
 
 export type EngineConfig = {
   year: number;
@@ -57,7 +59,7 @@ export type EngineConfig = {
   vatRates?: number[];
 };
 
-export type EffectiveGroup = { name: string; kind: string; deductible: boolean; vatRate: number | null; income: boolean };
+export type EffectiveGroup = { name: string; kind: string; deductible: boolean; vatRate: number | null; income: boolean; /** The 20% cut of the direct VAT rate applies to this group (until the end of 2026). */ reduce20: boolean };
 
 export type Series = number[];
 
@@ -154,6 +156,7 @@ export function effectiveGroups(spec: LedgerCore, cfg: Pick<EngineConfig, "group
       deductible: true,
       vatRate: g.vat_direct_rate ?? null,
       income: true,
+      reduce20: g.vat_reduce_2026 !== false,
     })),
     ...spec.expense_groups.map((g) => ({
       name: g.name,
@@ -161,6 +164,7 @@ export function effectiveGroups(spec: LedgerCore, cfg: Pick<EngineConfig, "group
       deductible: g.deductible !== false,
       vatRate: null,
       income: false,
+      reduce20: false,
     })),
   ];
   for (const edit of cfg.groupEdits ?? []) {
@@ -170,6 +174,7 @@ export function effectiveGroups(spec: LedgerCore, cfg: Pick<EngineConfig, "group
     if (edit.kind !== undefined) group.kind = edit.kind;
     if (edit.vatRate !== undefined) group.vatRate = edit.vatRate;
     if (edit.deductible !== undefined) group.deductible = edit.deductible;
+    if (edit.reduce20 !== undefined) group.reduce20 = edit.reduce20;
   }
   return groups;
 }
@@ -296,6 +301,11 @@ export function computeBook(spec: LedgerCore, cfg: EngineConfig, input: (EngineE
         if (!fits) review.push("vatRate");
       }
       if (direct && n(e.vat) > 0) review.push("vatIgnored");
+      if (!direct && n(e.vat) > 0 && dates[i] && dates[i]!.time >= Date.UTC(VAT_CUT_LAST_YEAR + 1, 0, 1)) {
+        const net = n(e.in) + n(e.out) - n(e.vat);
+        const fits = (rate: number) => Math.abs(n(e.vat) - roundAway(net * rate)) <= 1;
+        if (fits(0.08) && !fits(0.1) && !fits(0.05)) review.push("vat8Expired");
+      }
       const placed = dates[i];
       if (placed) {
         let latest = -Infinity;
@@ -414,7 +424,9 @@ export function computeBook(spec: LedgerCore, cfg: EngineConfig, input: (EngineE
   for (let i = 0; i < 12; i++) {
     if (direct) {
       summary.vatDirect[i] = roundAway(
-        groups.filter((g) => g.income && g.kind === KIND.revenue && g.name).reduce((sum, g) => sum + (g.vatRate ?? 0) * summary.incomeDetail[g.name][i], 0),
+        groups
+          .filter((g) => g.income && g.kind === KIND.revenue && g.name)
+          .reduce((sum, g) => sum + (g.vatRate ?? 0) * (cfg.year <= VAT_CUT_LAST_YEAR && g.reduce20 ? 1 - VAT_DIRECT_CUT : 1) * summary.incomeDetail[g.name][i], 0),
       );
     }
     summary.vatCost[i] = direct ? summary.vatDirect[i] : 0;

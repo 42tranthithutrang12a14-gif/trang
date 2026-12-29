@@ -37,6 +37,7 @@ export function fillWorkbook(workbook: ExcelJS.Workbook, spec: LedgerSpec, cfg: 
     if (edit.kind !== undefined) setup.getCell(row, 3).value = edit.kind || null;
     if (edit.vatRate !== undefined) setup.getCell(row, 5).value = edit.vatRate;
     if (edit.deductible !== undefined) setup.getCell(row, 4).value = edit.deductible ? YES : NO;
+    if (edit.reduce20 !== undefined) setup.getCell(row, 4).value = edit.reduce20 ? YES : NO;
   }
 
   const summary = workbook.getWorksheet(SHEETS.summary)!;

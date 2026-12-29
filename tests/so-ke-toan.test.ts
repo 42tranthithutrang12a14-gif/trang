@@ -93,8 +93,9 @@ describe("so-ke-toan.json", () => {
     expect(vat.get("Bán dịch vụ")).toBe(0.05);
     expect(vat.get("Sản xuất, vận tải, dịch vụ gắn hàng hóa")).toBe(0.03);
     expect(vat.get("Hoạt động kinh doanh khác")).toBe(0.02);
-    // Not verified in the source, so it stays empty until a reviewer fills it in.
-    expect(vat.get("Cho thuê tài sản")).toBeNull();
+    // NC-051 (đã đọc Thông tư 69/2025 Phụ lục I): cho thuê tài sản 5%, TNDN 4%.
+    expect(vat.get("Cho thuê tài sản")).toBe(0.05);
+    expect(SPEC.income_groups.find((g) => g.name === "Cho thuê tài sản")?.cit_rate).toBe(0.04);
     const tableRates = SPEC.cit_rate_sheet.rates.map((rate) => rate.rate);
     for (const group of SPEC.income_groups.filter((g) => g.kind === KIND.revenue && g.name)) {
       expect(tableRates, group.name).toContain(group.cit_rate);
@@ -171,7 +172,8 @@ describe("so-ke-toan.json", () => {
 
   it("SK9: chỗ chưa chắc nằm trong todo_for_reviewer, không bịa vào nội dung", () => {
     const todo = SPEC.todo_for_reviewer.join("\n");
-    for (const word of ["Cho thuê tài sản", "lãi tiền gửi", "bán qua sàn", "đặt cọc", "hao hụt", "bù trừ", "tài sản cố định"]) {
+    // Still open: the interest group, goods on consignment, netting of debts, depreciation, and the dates of the 2027 change.
+    for (const word of ["lãi tiền gửi", "ký gửi", "bù trừ", "khấu hao", "01/01/2027", "NC-049", "NC-055"]) {
       expect(todo.toLowerCase(), word).toContain(word.toLowerCase());
     }
   });

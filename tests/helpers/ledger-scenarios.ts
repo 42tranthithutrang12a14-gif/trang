@@ -147,8 +147,6 @@ const direct: Config = {
   openReceivable: 0,
   openPayable: 0,
   stock: [null, null, null, null, 4_000_000],
-  // The rental group has no direct rate in the JSON: the user fills in 5% here.
-  groupEdits: [{ index: indexOfGroup(G.rent), vatRate: 0.05 }],
 };
 
 export const YEAR_DIRECT: Scenario = {
@@ -228,8 +226,18 @@ export const SETUP_ISSUES_CONFIG: Config = {
 };
 export const SETUP_ISSUES_EXPECTED = 6;
 
-// Direct method with a revenue group that has no rate: one setup issue.
-export const DIRECT_NO_RATE_CONFIG: Config = { ...direct, groupEdits: [] };
+// Direct method with a revenue group whose rate was cleared: one setup issue.
+export const DIRECT_NO_RATE_CONFIG: Config = { ...direct, groupEdits: [{ index: indexOfGroup(G.rent), vatRate: null }] };
+
+// The same year of direct-method sales with the dates moved to 2027, when the 20% cut of the direct rates is over.
+export const DIRECT_2027_CONFIG: Config = { ...direct, year: 2027 };
+export const DIRECT_2027_ENTRIES: Entry[] = (YEAR_DIRECT.entries as Entry[]).map((entry) => ({
+  ...entry,
+  date: entry.date instanceof Date ? new Date(Date.UTC(2027, entry.date.getUTCMonth(), entry.date.getUTCDate())) : entry.date,
+}));
+
+// Year 2026 where the goods of the first group are outside the cut (steel, excise goods): "Không" in the cut column.
+export const DIRECT_NO_CUT_CONFIG: Config = { ...direct, groupEdits: [{ index: indexOfGroup(G.sell), reduce20: false }] };
 
 // A transfer with one leg only, and a purchase with no stock count typed.
 export const GAP_CONFIG: Config = { ...catalogConfig };
