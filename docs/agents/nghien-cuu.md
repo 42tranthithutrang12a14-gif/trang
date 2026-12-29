@@ -2126,6 +2126,48 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
   - Thêm bảng trên (rút gọn) vào trang "Ghi thế nào", ghi ngày tra.
   - Câu chữ: "Không chắc mặt hàng thuộc mức nào thì xem thuế suất trên hóa đơn mua vào và tra Phụ lục Nghị định 174/2025. Bán nhiều mức mà không tách được thì phải tính mức cao nhất."
 
+### NC-051 — Doanh thu làm căn cứ tính thuế GTGT trực tiếp và thuế TNDN theo tỷ lệ %; tỷ lệ GTGT của cho thuê tài sản, ăn uống, nội dung số, giáo dục, y tế
+
+- **Trạng thái:** đã đọc văn bản gốc (bản quét, OCR; bảng tỷ lệ đã đối chiếu bằng ảnh trang). Chưa tìm thấy thông tư sửa Thông tư 69/2025 (tìm 2026-12-29, chưa loại trừ hẳn).
+- **Liên quan:** NC-047 (thời điểm doanh thu), NC-050 (giảm thuế năm 2026), ô tỷ lệ còn trống của "cho thuê tài sản" trong sổ.
+- **Kết luận cho người dùng:**
+  1. GTGT trực tiếp: doanh thu là tổng tiền ghi trên hóa đơn bán hàng, gồm cả phụ thu, phí thu thêm. Hóa đơn bán hàng không tách thuế, nên không tự trừ thuế GTGT ra (cách hiểu).
+  2. TNDN: DN tính GTGT trực tiếp thì doanh thu gồm cả thuế GTGT. DN khấu trừ thì không gồm (NC-047).
+  3. Bán chịu vẫn là doanh thu khi đã giao hàng hoặc làm xong dịch vụ, chưa thu tiền cũng tính (NC-047).
+  4. Chiết khấu, giảm giá trừ ngay trên hóa đơn thì doanh thu là số đã giảm. Phát sinh sau khi bán thì ghi giảm ở kỳ phát sinh, có hóa đơn điều chỉnh (NC-047).
+  5. Cho thuê tài sản (nhà, cửa hàng, kho; xe, máy không kèm người điều khiển): GTGT trực tiếp **5%**.
+  6. Ăn uống: **3%** (không phải 5%).
+  7. Quảng cáo trên sản phẩm, dịch vụ nội dung số; xử lý dữ liệu: **5%**.
+  8. Dạy học, dạy nghề đúng pháp luật giáo dục và khám, chữa bệnh: **không chịu thuế GTGT**. Sản phẩm, dịch vụ phần mềm cũng không chịu.
+  9. Bán nhiều loại có tỷ lệ khác nhau thì phải ghi riêng doanh thu từng loại. Không tách được thì chịu tỷ lệ cao nhất cho toàn bộ.
+  10. Riêng kỳ tính thuế đến hết 31/12/2026, tỷ lệ GTGT trực tiếp được giảm 20% với nhóm thuộc diện giảm (NC-050).
+
+| Nhóm (Luật GTGT Đ12.2.b) | GTGT trực tiếp | TNDN theo % doanh thu (DN ≤ 3 tỷ không xác định được chi phí) |
+|---|---|---|
+| Phân phối, bán buôn, bán lẻ hàng | 1% | 0,3% |
+| Dịch vụ, xây dựng không bao thầu vật liệu | 5% | 1,5% |
+| — trong đó cho thuê tài sản | 5% | **4%** |
+| Sản xuất, vận tải, dịch vụ gắn hàng hóa (gồm ăn uống), xây dựng bao thầu vật liệu | 3% | 1,2% |
+| Hoạt động khác | 2% | 0,5% |
+| Nội dung số giải trí, game, phim/ảnh/nhạc số, quảng cáo số | 5% (cách hiểu) | **4%** |
+
+- **Trích:**
+  - Luật GTGT (VBHN 114/VBHN-VPQH) Điều 12 khoản 2 điểm c: "Doanh thu để tính thuế giá trị gia tăng là tổng số tiền bán hàng hóa, dịch vụ ghi trên hóa đơn bán hàng, bao gồm các khoản phụ thu và phí thu thêm".
+  - Cùng Luật, Điều 5: khoản 10 (dịch vụ y tế), khoản 13 "Hoạt động dạy học, dạy nghề theo quy định của pháp luật về giáo dục, giáo dục nghề nghiệp", khoản 21 (sản phẩm, dịch vụ phần mềm).
+  - TT 69/2025/TT-BTC Điều 5 khoản 2 (trang PDF 4): không xác định được doanh thu theo từng mức thì "phải áp dụng theo mức tỷ lệ % cao nhất".
+  - TT 69/2025 Phụ lục I (trang PDF 14–15): nhóm 2 (5%) gồm điểm e "quảng cáo trên sản phẩm, dịch vụ nội dung thông tin số", điểm m dịch vụ khác chịu 10% khi khấu trừ, điểm o "Cho thuê tài sản"; nhóm 3 (3%) gồm điểm đ "Dịch vụ ăn uống".
+  - NĐ 320/2025 Điều 12 khoản 4 (trang PDF 44–45): tỷ lệ TNDN; điểm c "Riêng hoạt động cho thuê tài sản, đại lý bảo hiểm, đại lý xổ số, đại lý bán hàng đa cấp: 4%".
+- **Cách hiểu / còn mở:**
+  - Phụ lục I không nêu tên "game, phim số, nhạc số". Xếp 5% theo điểm m (dịch vụ khác chịu 10%) là cách hiểu. Nếu là phần mềm thì không chịu thuế GTGT.
+  - Điều 12 khoản 5 NĐ 320 (dịch vụ 5%, giáo dục và y tế 2%) dành cho HTX, đơn vị sự nghiệp, tổ chức khác. Không dùng cho công ty.
+  - DN tổng doanh thu năm không quá 01 tỷ được miễn thuế TNDN theo NĐ 141/2026 (bổ sung khoản 15 Điều 4 NĐ 320), có điều kiện loại trừ công ty con, công ty liên kết. Bảng tỷ lệ TNDN trên chỉ cần khi vượt ngưỡng hoặc không được miễn.
+- **Nguồn:** TT 69/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=214417 ; VBHN 114 https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-114-vbhn-vpqh-469597.htm ; NĐ 320/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=216219&classid=1 ; NĐ 141/2026 https://vanban.chinhphu.vn/?pageid=27160&docid=217960 (mở ngày 2026-12-29).
+- **Đề xuất cho sổ/app:**
+  - Điền tỷ lệ cho "cho thuê tài sản": GTGT 5%, TNDN 4%. Ghi chú: "Cho thuê kèm người lái, người vận hành là loại khác".
+  - Thêm nhóm "Ăn uống: GTGT 3%, TNDN 1,2% (cách hiểu: dịch vụ gắn với hàng hóa)".
+  - Cột doanh thu: "Tổng tiền trên hóa đơn (đã trừ chiết khấu ghi trên hóa đơn)".
+  - Nhắc: "Bán nhiều loại thì ghi riêng từng loại. Không tách được sẽ bị tính tỷ lệ cao nhất."
+
 ## Cần chủ dự án quyết
 
 - Mạng của môi trường "trang" chặn các máy chủ chứa toàn văn PDF: `datafiles.chinhphu.vn` (PDF của vanban.chinhphu.vn), `congbaocdn.chinhphu.vn` và `g7.cdnchinhphu.vn` (PDF của Công báo). Không có các máy chủ này thì agent Nghiên cứu không trích được điều, khoản, nên không mục nào lên được "đã xác minh". Đề xuất: thêm ba tên miền này vào danh sách cho phép của môi trường. Chúng chỉ là nơi lưu file của hai cổng đã có trong `official_sources.json`; URL dẫn nguồn trong nội dung vẫn dùng trang vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
