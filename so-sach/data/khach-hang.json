@@ -1,0 +1,79 @@
+{
+  "_ghi_chu": "Sổ công nợ khách hàng — Công ty TNHH TM-DV VLXD Đại Loan Gia. Mọi số tiền đơn vị VNĐ.",
+  "cap_nhat": "2026-12-29",
+  "khach_co_so_chi_tiet": [
+    {
+      "ten": "CHỊ TÌNH (Đỗ Thị Tình)",
+      "dien_thoai": "0378 618 251",
+      "cong_trinh": "Tiên Chu",
+      "ky": "14/08/2026 – 30/11/2026",
+      "so_dong": 104,
+      "tien_hang": 193653140,
+      "no_cu": 0,
+      "da_thu": 180000000,
+      "thanh_toan": [
+        {"ngay": "12/10/2026", "hinh_thuc": "Cọc trước", "noi_dung": "Ứng tiền cọc — nhận qua Mr. Đại", "so_tien": 50000000},
+        {"ngay": "30/10/2026", "hinh_thuc": "Chuyển khoản", "noi_dung": "Agribank, MGD 148513477 → Sacombank Mr. Đại", "so_tien": 40000000},
+        {"ngay": "14/11/2026", "hinh_thuc": "Chuyển khoản", "noi_dung": "Agribank, MGD 145231263 → Techcombank Ms. Trang", "so_tien": 40000000},
+        {"ngay": "05/12/2026", "hinh_thuc": "Tiền mặt", "noi_dung": "Khách thanh toán tiền mặt", "so_tien": 50000000}
+      ]
+    },
+    {
+      "ten": "ĐINH PHAN CÔNG CHÍNH",
+      "dien_thoai": "0918 991 101",
+      "cong_trinh": "Gần trường Đinh Tiên Hoàng",
+      "ky": "03/08/2026 – 16/10/2026",
+      "so_dong": 25,
+      "tien_hang": 63857000,
+      "no_cu": 8132700,
+      "da_thu": 60000000,
+      "thanh_toan": [
+        {"ngay": "08/09/2026", "hinh_thuc": "Chuyển khoản", "noi_dung": "Mã GD 6251ICBVC2CINFP3 → Techcombank Ms. Loan", "so_tien": 30000000},
+        {"ngay": "05/12/2026", "hinh_thuc": "Tiền mặt", "noi_dung": "Khách thanh toán tiền mặt", "so_tien": 30000000}
+      ]
+    },
+    {
+      "ten": "ANH HOAN 1",
+      "dien_thoai": "091 160 2612",
+      "cong_trinh": "Nhà ăn",
+      "ky": "19/10/2026",
+      "so_dong": 2,
+      "tien_hang": 56800000,
+      "no_cu": 0,
+      "da_thu": 0,
+      "thanh_toan": []
+    },
+    {
+      "ten": "ANH HOAN 2",
+      "dien_thoai": "091 160 2612",
+      "cong_trinh": "Khu công nghiệp Giang Điền",
+      "ky": "02/11/2026 – 11/11/2026",
+      "so_dong": 31,
+      "tien_hang": 30963600,
+      "no_cu": 0,
+      "da_thu": 0,
+      "thanh_toan": []
+    }
+  ],
+  "khach_chua_lap_so": [
+    {
+      "ten": "HOÀNG NHẬT KHANH",
+      "dien_thoai": "0966 330 010",
+      "ky": "08/2026 – 09/2026",
+      "so_don": 8,
+      "doanh_thu": 37054600,
+      "trang_thai": "Đã nhận chuyển khoản (người chuyển: Nguyễn Thị Mỹ Lệ) — cần đối chiếu lại đủ/thiếu"
+    },
+    {
+      "ten": "CÔNG TY TNHH THỰC PHẨM HIỆP PHÁT",
+      "mst": "0313910663",
+      "dia_chi": "65/10E Ấp Hậu Lân, Xã Bà Điểm, TP. Hồ Chí Minh",
+      "ky": "11/2026",
+      "so_don": 1,
+      "tien_hang": 87803010,
+      "thue_gtgt_10": 8780301,
+      "doanh_thu": 96583311,
+      "trang_thai": "Hoá đơn GTGT 12 dòng, thuế suất 10% — chưa ghi nhận thanh toán"
+    }
+  ]
+}

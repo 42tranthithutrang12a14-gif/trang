@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8" />
+<title>Bảng tổng hợp công nợ khách hàng</title>
+<style>
+  :root { --navy:#1D3A57; --navy-soft:#4A6580; --accent:#DD7A3E; }
+  .letterhead { margin-bottom:12px; }
+  .lh-main { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+  .lh-brand { display:flex; align-items:center; gap:14px; }
+  .logo { width:62px; height:62px; flex:0 0 62px; }
+  .lh-names { font-family:"Liberation Sans",Arial,"DejaVu Sans",sans-serif; }
+  .brand-name { font-size:21pt; font-weight:bold; color:var(--navy); letter-spacing:.5px; line-height:1.05; }
+  .brand-full { font-size:7.8pt; color:var(--navy-soft); letter-spacing:.5px; margin-top:3px; text-transform:uppercase; }
+  .brand-spec { font-size:8.2pt; color:#333; margin-top:5px; }
+  .brand-spec .dot { color:var(--accent); font-weight:bold; }
+  .lh-contact { font-family:"Liberation Sans",Arial,"DejaVu Sans",sans-serif; font-size:8.4pt; color:#333; text-align:right; line-height:1.55; white-space:nowrap; padding-top:2px; }
+  .lh-contact b { color:var(--navy); font-size:9pt; }
+  .lh-contact .lbl { color:#6B7A88; }
+  .lh-contact .email { color:var(--navy); margin-top:2px; }
+  .lh-rule { height:2.5px; background:var(--navy); margin:8px 0 0; position:relative; }
+  .lh-rule::after { content:""; position:absolute; left:0; top:0; bottom:0; width:92px; background:var(--accent); }
+  .lh-foot { font-family:"Liberation Sans",Arial,"DejaVu Sans",sans-serif; display:flex; justify-content:space-between; font-size:8pt; color:#56636E; padding-top:4px; }
+  @page { size:A4; margin:11mm; }
+  * { box-sizing:border-box; }
+  body { font-family:"Times New Roman",Times,serif; font-size:12pt; color:#000; margin:0; }
+  h1.title { text-align:center; font-size:18pt; margin:10px 0 2px; color:var(--navy); }
+  .asof { text-align:center; font-size:10.5pt; color:var(--navy-soft); margin-bottom:13px; }
+  h2.sec { font-size:11.5pt; color:var(--navy); margin:10px 0 5px; text-transform:uppercase;
+            font-family:"Liberation Sans",Arial,sans-serif; letter-spacing:.3px; }
+  table.goods { width:100%; border-collapse:collapse; margin-bottom:6px; border:1.5px solid #000; }
+  table.goods th, table.goods td { border:1px solid #000; padding:3px 6px; font-size:9.6pt; vertical-align:top; }
+  table.goods th { background:var(--navy); color:#fff; border-color:var(--navy); font-weight:bold; text-align:center; }
+  table.goods td.num { text-align:right; white-space:nowrap; }
+  table.goods td.center { text-align:center; }
+  table.goods td.bold { font-weight:bold; }
+  table.goods td.small { font-size:8.6pt; }
+  .sub { font-size:8.4pt; color:#56636E; margin-top:1px; }
+  table.goods tr.total td { font-weight:bold; font-size:10.5pt; }
+  table.goods tr.total td.label { text-align:right; }
+  table.goods tr.grand td { background:#EEF2F6; }
+  .amount-words { font-weight:bold; font-style:italic; color:var(--navy); margin:4px 0 0; font-size:11.5pt; }
+  .note { font-size:9.5pt; color:#56636E; margin:5px 0 0; }
+  .signatures { display:flex; margin-top:10px; }
+  .signatures .sig { flex:1; text-align:center; }
+  .signatures .sig .role { font-weight:bold; }
+  .signatures .sig .hint { font-style:italic; font-size:10.5pt; }
+</style></head><body>
+  <div class="letterhead">
+    <div class="lh-main">
+      <div class="lh-brand">
+        <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="100" height="100" rx="24" fill="#1D3A57"/>
+          <path d="M50 24 L85 78 L70 78 L50 48 L30 78 L15 78 Z" fill="#FFFFFF"/>
+          <path d="M50 53 L68 78 L32 78 Z" fill="#DD7A3E"/>
+        </svg>
+        <div class="lh-names">
+          <div class="brand-name">ĐẠI LOAN GIA</div>
+          <div class="brand-full">Công ty TNHH Thương mại Dịch vụ Vật liệu Xây dựng</div>
+          <div class="brand-spec">Gạch lát <span class="dot">•</span> Thiết bị vệ sinh, thiết bị ống nước <span class="dot">•</span> Máy năng lượng mặt trời</div>
+        </div>
+      </div>
+      <div class="lh-contact">
+        <div><span class="lbl">Ms. Trang</span> &nbsp;<b>0382 743 844</b></div>
+        <div><span class="lbl">Ms. Loan</span> &nbsp;<b>0395 933 247</b></div>
+        <div><span class="lbl">Tư vấn – xây dựng, Mr. Đại</span> &nbsp;<b>0987 616 055</b></div>
+        <div class="email">dailoangia@gmail.com</div>
+      </div>
+    </div>
+    <div class="lh-rule"></div>
+    <div class="lh-foot">
+      <span>Địa điểm kinh doanh: 373 - 374, Khu phố 4, Phường Hố Nai, Thành phố Đồng Nai</span>
+      <span>MST: 3604042449</span>
+    </div>
+  </div>
+
+  <h1 class="title">BẢNG TỔNG HỢP CÔNG NỢ KHÁCH HÀNG</h1>
+  <div class="asof">Số liệu cập nhật đến ngày 29/12/2026</div>
+
+  <h2 class="sec">A. Khách hàng đã lập sổ công nợ chi tiết</h2>
+  <table class="goods">
+    <thead><tr>
+      <th style="width:4%">STT</th><th style="width:26%">Khách hàng / Công trình</th>
+      <th style="width:14%">Kỳ phát sinh</th><th style="width:5%">Số dòng</th>
+      <th style="width:12%">Tiền hàng</th><th style="width:10%">Nợ cũ</th>
+      <th style="width:12%">Phải thu</th><th style="width:9%">Đã thu</th><th style="width:12%">Còn phải thu</th>
+    </tr></thead><tbody>
+      <tr><td class="center">1</td><td><b>CHỊ TÌNH (Đỗ Thị Tình)</b><div class="sub">Tiên Chu · 0378 618 251</div></td><td class="center small">14/08/2026 – 30/11/2026</td><td class="center">104</td><td class="num">193.653.140</td><td class="num">—</td><td class="num">193.653.140</td><td class="num">180.000.000</td><td class="num bold">13.653.140</td></tr>
+      <tr><td class="center">2</td><td><b>ĐINH PHAN CÔNG CHÍNH</b><div class="sub">Gần trường Đinh Tiên Hoàng · 0918 991 101</div></td><td class="center small">03/08/2026 – 16/10/2026</td><td class="center">25</td><td class="num">63.857.000</td><td class="num">8.132.700</td><td class="num">71.989.700</td><td class="num">60.000.000</td><td class="num bold">11.989.700</td></tr>
+      <tr><td class="center">3</td><td><b>ANH HOAN 1</b><div class="sub">Nhà ăn · 091 160 2612</div></td><td class="center small">19/10/2026</td><td class="center">2</td><td class="num">56.800.000</td><td class="num">—</td><td class="num">56.800.000</td><td class="num">—</td><td class="num bold">56.800.000</td></tr>
+      <tr><td class="center">4</td><td><b>ANH HOAN 2</b><div class="sub">Khu công nghiệp Giang Điền · 091 160 2612</div></td><td class="center small">02/11/2026 – 11/11/2026</td><td class="center">31</td><td class="num">30.963.600</td><td class="num">—</td><td class="num">30.963.600</td><td class="num">—</td><td class="num bold">30.963.600</td></tr>
+      <tr class="total grand"><td colspan="4" class="label">CỘNG</td><td class="num">345.273.740</td><td class="num">8.132.700</td><td class="num">353.406.440</td><td class="num">240.000.000</td><td class="num">113.406.440</td></tr>
+    </tbody></table>
+  <p class="amount-words">Tổng còn phải thu: 113.406.440đ <span style="font-weight:normal;">(Một trăm mười ba triệu, bốn trăm lẻ sáu nghìn, bốn trăm bốn mươi đồng)</span></p>
+
+  <h2 class="sec">B. Khách hàng chưa lập sổ công nợ chi tiết</h2>
+  <table class="goods">
+    <thead><tr>
+      <th style="width:4%">STT</th><th style="width:30%">Khách hàng</th>
+      <th style="width:7%">Số đơn</th><th style="width:14%">Doanh thu</th><th style="width:45%">Tình trạng</th>
+    </tr></thead><tbody>
+      <tr><td class="center">1</td><td><b>HOÀNG NHẬT KHANH</b><div class="sub">08/2026 – 09/2026 · 0966 330 010</div></td><td class="center">8</td><td class="num">37.054.600</td><td class="small">Đã nhận chuyển khoản (người chuyển: Nguyễn Thị Mỹ Lệ) — cần đối chiếu lại đủ/thiếu</td></tr>
+      <tr><td class="center">2</td><td><b>CÔNG TY TNHH THỰC PHẨM HIỆP PHÁT</b><div class="sub">11/2026 · MST 0313910663</div></td><td class="center">1</td><td class="num">96.583.311</td><td class="small">Hoá đơn GTGT 12 dòng, thuế suất 10% — chưa ghi nhận thanh toán</td></tr>
+      <tr class="total grand"><td colspan="3" class="label">CỘNG</td><td class="num">133.637.911</td><td></td></tr>
+    </tbody></table>
+  <p class="note">Hai khách ở mục B đã xuất hàng và ghi nhận doanh thu nhưng chưa đối chiếu xong thanh toán, nên chưa cộng vào công nợ ở mục A.</p>
+
+  <h2 class="sec">C. Chi tiết các khoản đã thu</h2>
+  <table class="goods">
+    <thead><tr>
+      <th style="width:11%">Ngày</th><th style="width:26%">Khách hàng</th>
+      <th style="width:14%">Hình thức</th><th style="width:36%">Nội dung</th><th style="width:13%">Số tiền</th>
+    </tr></thead><tbody>
+      <tr><td class="center">08/09/2026</td><td>ĐINH PHAN CÔNG CHÍNH</td><td class="center">Chuyển khoản</td><td class="small">Mã GD 6251ICBVC2CINFP3 → Techcombank Ms. Loan</td><td class="num">30.000.000</td></tr>
+      <tr><td class="center">12/10/2026</td><td>CHỊ TÌNH (Đỗ Thị Tình)</td><td class="center">Cọc trước</td><td class="small">Ứng tiền cọc — nhận qua Mr. Đại</td><td class="num">50.000.000</td></tr>
+      <tr><td class="center">30/10/2026</td><td>CHỊ TÌNH (Đỗ Thị Tình)</td><td class="center">Chuyển khoản</td><td class="small">Agribank, MGD 148513477 → Sacombank Mr. Đại</td><td class="num">40.000.000</td></tr>
+      <tr><td class="center">14/11/2026</td><td>CHỊ TÌNH (Đỗ Thị Tình)</td><td class="center">Chuyển khoản</td><td class="small">Agribank, MGD 145231263 → Techcombank Ms. Trang</td><td class="num">40.000.000</td></tr>
+      <tr><td class="center">05/12/2026</td><td>CHỊ TÌNH (Đỗ Thị Tình)</td><td class="center">Tiền mặt</td><td class="small">Khách thanh toán tiền mặt</td><td class="num">50.000.000</td></tr>
+      <tr><td class="center">05/12/2026</td><td>ĐINH PHAN CÔNG CHÍNH</td><td class="center">Tiền mặt</td><td class="small">Khách thanh toán tiền mặt</td><td class="num">30.000.000</td></tr>
+      <tr class="total grand"><td colspan="4" class="label">CỘNG ĐÃ THU</td><td class="num">240.000.000</td></tr>
+    </tbody></table>
+  <p class="note">Lưu ý: các khoản chuyển khoản trên đều vào tài khoản cá nhân (Mr. Đại, Ms. Loan, Ms. Trang), không phải tài khoản công ty.</p>
+
+  <div class="signatures">
+    <div class="sig"><div class="role">NGƯỜI LẬP BẢNG</div><div class="hint">(Ký, họ tên)</div></div>
+    <div class="sig"><div class="role">GIÁM ĐỐC</div><div class="hint">(Ký, họ tên, đóng dấu)</div>
+      <div style="font-weight:bold;margin-top:30px;">Trần Thị Thu Trang</div></div>
+  </div>
+</body></html>
