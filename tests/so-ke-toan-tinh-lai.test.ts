@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { SHEETS, ledgerLayout } from "@/lib/so-ke-toan";
+import { FIX_TEXT, REVIEW_TEXT, SHEETS, ledgerLayout } from "@/lib/so-ke-toan";
+import { computeBook } from "@/lib/so-thu-chi/engine";
 import {
   HAS_LIBREOFFICE,
   buildAndRecalculate,
@@ -266,6 +267,38 @@ run("Sổ thu chi tính lại bằng LibreOffice", () => {
       // 20 người cuối nằm ngoài danh sách: đúng 20 × 1,1 triệu
       expect(Math.abs(num(wsFull, `E${D.diff}`))).toBe(20 * 1_100_000);
       expect(compareDebts(SPEC, full, partnerBalances(SPEC, GAP_CONFIG, many))).toEqual([]);
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "TL12: engine của app và file Excel cho cùng lời nhắc ở từng dòng (năm khấu trừ, năm trực tiếp, bảng 25 lỗi cố ý)",
+    async () => {
+      const cases = [
+        { name: "W1", config: YEAR_DEDUCTION.config, entries: YEAR_DEDUCTION.entries },
+        { name: "W2", config: YEAR_DIRECT.config, entries: YEAR_DIRECT.entries },
+        { name: "catalog", config: CATALOG_CONFIG, entries: CATALOG.map((row) => row.entry) },
+      ];
+      for (const item of cases) {
+        const calc = await buildAndRecalculate(SPEC, item.config, item.entries);
+        const computed = computeBook(SPEC, item.config, item.entries);
+        item.entries.forEach((entry, i) => {
+          if (!entry) return;
+          const excel = rowTexts(calc, SPEC, i);
+          const row = computed.rows[i];
+          expect(row.fix.map((code) => FIX_TEXT[code]).join("; "), `${item.name} dòng ${i}: cần sửa`).toBe(excel.fix);
+          expect(row.review.map((code) => REVIEW_TEXT[code]).join("; "), `${item.name} dòng ${i}: cần xem lại`).toBe(excel.review);
+          expect(row.kind, `${item.name} dòng ${i}: Kiểu`).toBe(excel.kind);
+          if (typeof excel.balance === "number") expect(row.balance, `${item.name} dòng ${i}: tồn quỹ`).toBe(excel.balance);
+          else expect(row.balance === null || excel.balance === "", `${item.name} dòng ${i}: tồn quỹ trống`).toBe(true);
+        });
+        const check = calc.getWorksheet(SHEETS.check)!;
+        expect(computed.checks.errorRows, item.name).toBe(num(check, `B${LAYOUT.check.errors}`));
+        expect(computed.checks.reviewRows, item.name).toBe(num(check, `B${LAYOUT.check.warnings}`));
+        expect(computed.checks.noStockMonths, item.name).toBe(num(check, `B${LAYOUT.check.noStock}`));
+        expect(computed.checks.transferGap, item.name).toBe(num(check, `B${LAYOUT.check.transferGap}`));
+        expect(computed.checks.rowsUsed, item.name).toBe(num(check, `B${LAYOUT.check.rowsUsed}`));
+      }
     },
     TIMEOUT,
   );
