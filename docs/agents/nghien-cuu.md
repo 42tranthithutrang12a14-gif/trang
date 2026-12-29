@@ -2032,6 +2032,33 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
   - Trang "Ghi thế nào", "Khách trả hàng": "Lập hóa đơn điều chỉnh giảm, ghi dòng giảm doanh thu vào ngày lập hóa đơn điều chỉnh, ghi số hóa đơn điều chỉnh." "Giảm giá lúc bán": ghi luôn số sau giảm.
   - Ô kiểm tra mới: dòng doanh thu bán chịu mà không có số hóa đơn thì nhắc "Bán chịu vẫn phải lập hóa đơn khi giao hàng".
 
+### NC-048 — Bán lẻ, ăn uống: dùng hóa đơn từ máy tính tiền (hoặc hóa đơn điện tử đã đăng ký khác), mỗi lần bán vẫn phải có hóa đơn; Bảng kê thu mua là Mẫu 02/TNDN (Thông tư 20/2026), không có hạn mức tổng, chỉ có mốc 5 triệu/người/ngày phải không dùng tiền mặt
+
+- **Trạng thái:** đã xác minh (bổ sung cho NC-020, NC-024). Việc "không được gộp hóa đơn cuối ngày" là cách hiểu.
+- **Liên quan:** `guides/hoa-don-dien-tu.json`; sổ thu chi (nhóm mua hàng, trang "Ghi thế nào" phần bán lẻ, ăn uống); `phan-tich-so-thu-chi.md` mục 5.2.
+- **Kết luận cho người dùng:**
+  1. Công ty bán trực tiếp cho người tiêu dùng (bán lẻ, ăn uống, khách sạn, giải trí, dịch vụ cá nhân…) thuộc diện dùng hóa đơn từ máy tính tiền. Nếu đã đăng ký hóa đơn điện tử có mã hoặc không mã rồi thì không bắt buộc đăng ký thêm loại này.
+  2. Hóa đơn từ máy tính tiền không bắt buộc chữ ký số. Gửi hóa đơn cho khách ngay; cuối ngày chuyển dữ liệu cho cơ quan thuế. Khách cá nhân không yêu cầu thì không phải ghi tên, địa chỉ khách.
+  3. Bán hàng là phải lập hóa đơn, kể cả khuyến mại, biếu tặng, tiêu dùng nội bộ. Chưa thấy quy định cho cửa hàng bán lẻ, quán ăn được gộp cả ngày thành một hóa đơn (cách hiểu: mỗi lần bán một hóa đơn). Việc ghi **sổ** gộp theo ngày là chuyện khác.
+  4. Mua của người bán không có hóa đơn (thuộc các trường hợp được phép): lập Bảng kê thu mua theo Mẫu 02/TNDN, kèm chứng từ trả tiền.
+- **Trích:**
+  - Nghị định 254/2026/NĐ-CP:
+    - Điều 3 khoản 3, 4 (trang 3): hóa đơn từ máy tính tiền là hóa đơn do người bán lập "từ hệ thống tính tiền", dữ liệu được chuyển đến cơ quan thuế.
+    - Điều 4 khoản 1 (trang 5): "Khi bán hàng hóa, cung cấp dịch vụ, người bán phải lập hóa đơn điện tử để giao cho người mua (bao gồm cả các trường hợp hàng hóa, dịch vụ dùng để khuyến mại, quảng cáo, hàng mẫu; … cho, biếu, tặng, trao đổi, trả thay lương cho người lao động và tiêu dùng nội bộ; …)".
+    - Điều 6 khoản 1 điểm c (trang 8): đối tượng và ngoại lệ, đã trích ở NC-020.
+    - Điều 8 khoản 9 (trang 16): hóa đơn từ máy tính tiền "Không bắt buộc có chữ ký số"; khoản chi mua có hóa đơn loại này (tra được trên hệ thống thuế) là khoản chi "có đủ hóa đơn, chứng từ hợp pháp".
+    - Điều 10 khoản 4 (trang 22): nội dung gồm tên, địa chỉ, mã số thuế người bán; thông tin người mua "nếu người mua yêu cầu"; tên hàng, đơn giá, số lượng, giá thanh toán (nộp thuế khấu trừ thì tách giá chưa thuế, thuế suất, tiền thuế); thời điểm lập; mã của cơ quan thuế hoặc dữ liệu để tra cứu.
+    - Điều 15 khoản 3 (trang 25–26): gửi hóa đơn cho người mua ngay; "cuối ngày gửi dữ liệu hóa đơn điện tử khởi tạo từ máy tính tiền đến cơ quan thuế".
+  - Thông tư 20/2026/TT-BTC, Điều 4 khoản 13 điểm a (trang 7–8 của PDF): hồ sơ khi mua của người trực tiếp sản xuất, đánh bắt (nông, lâm, thủy sản), người làm hàng thủ công, người nhặt phế liệu, mua đồ dùng, tài sản của hộ gia đình, cá nhân, và mua của cá nhân, hộ kinh doanh có doanh thu dưới ngưỡng chịu GTGT: "Chứng từ chi trả tiền cho người bán … (đối với trường hợp giá trị mua hàng hóa, dịch vụ trong ngày của từng hộ, cá nhân từ 05 triệu đồng trở lên phải thanh toán không dùng tiền mặt); bảng kê thu mua hàng hóa, dịch vụ theo Mẫu số 02/TNDN … do người đại diện theo pháp luật hoặc người được ủy quyền của doanh nghiệp ký và chịu trách nhiệm".
+  - Thông tư 20/2026, Mẫu số 02/TNDN (trang 22, đã xem ảnh trang): tiêu đề "BẢNG KÊ THU MUA HÀNG HÓA, DỊCH VỤ KHÔNG CÓ HÓA ĐƠN". Đầu bảng: tên doanh nghiệp, mã số thuế, địa chỉ, số điện thoại, địa chỉ nơi tổ chức thu mua. 10 cột: (1) ngày mua; (2) tên người bán; (3) địa chỉ; (4) số căn cước; (5) số điện thoại (nếu có); (6) tên hàng hóa, dịch vụ; (7) số lượng, trọng lượng; (8) đơn giá; (9) tổng giá thanh toán; (10) ghi chú. Cuối: tổng giá trị (bằng số, bằng chữ), người lập ký, người đại diện ký, đóng dấu. Ghi chú mẫu: ghi theo thứ tự thời gian, "tổng hợp bảng kê hàng tháng"; nhiều trạm thu mua thì mỗi trạm một bảng.
+- **Hạn mức:** trong Điều 4 khoản 13 điểm a và mẫu không thấy hạn mức tổng số tiền theo năm hay theo doanh nghiệp. Chỉ có mốc 5 triệu đồng trở lên trong ngày với từng hộ, cá nhân. Không được dùng bảng kê cho người bán có doanh thu từ ngưỡng chịu GTGT trở lên (họ phải xuất hóa đơn). Mức ngưỡng: xem NC-054.
+- **Nguồn:** Nghị định 254/2026 https://vanban.chinhphu.vn/?pageid=27160&docid=218689&classid=1 ; Thông tư 20/2026 https://vanban.chinhphu.vn/?pageid=27160&docid=217191&classid=1 (PDF https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/20-btc.pdf). Ngày mở 2026-12-29.
+- **Đề xuất cho sổ/app:**
+  - Thêm một trang Excel "Bảng kê thu mua (02/TNDN)" đúng 10 cột trên, hoặc nút tải mẫu trống. Cột (4) là số căn cước: AGENTS.md cấm app thu thập số CCCD. Vì vậy chỉ để ô trống trong file người dùng tự điền; không có ô nhập trên web, không lưu lên máy chủ. Cần chủ dự án đồng ý trước khi đưa cột này vào file tải.
+  - Ô kiểm tra: dòng mua hàng không có hóa đơn thì nhắc "Có Bảng kê thu mua (02/TNDN) và chứng từ trả tiền chưa? Người bán có doanh thu từ ngưỡng chịu thuế thì phải lấy hóa đơn."
+  - Câu chữ phần bán lẻ: "Mỗi lần bán lập một hóa đơn trên máy tính tiền hoặc phần mềm. Sổ thu chi được ghi gộp một dòng mỗi ngày cho mỗi mức thuế, ghi kèm số hóa đơn đầu, cuối."
+  - "Ghi gộp theo ngày" là cách ghi sổ, chưa đối chiếu yêu cầu chứng từ của Thông tư 132/2018 cho việc này; ghi vào `todo_for_reviewer`.
+
 ## Cần chủ dự án quyết
 
 - Mạng của môi trường "trang" chặn các máy chủ chứa toàn văn PDF: `datafiles.chinhphu.vn` (PDF của vanban.chinhphu.vn), `congbaocdn.chinhphu.vn` và `g7.cdnchinhphu.vn` (PDF của Công báo). Không có các máy chủ này thì agent Nghiên cứu không trích được điều, khoản, nên không mục nào lên được "đã xác minh". Đề xuất: thêm ba tên miền này vào danh sách cho phép của môi trường. Chúng chỉ là nơi lưu file của hai cổng đã có trong `official_sources.json`; URL dẫn nguồn trong nội dung vẫn dùng trang vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
