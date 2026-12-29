@@ -1,0 +1,21 @@
+{
+  "so_bao_gia": "",
+  "ngay": "29/12/2026",
+  "khach_hang": "CÔNG TY TNHH THỰC PHẨM HIỆP PHÁT",
+  "mst": "0313910663",
+  "dia_chi": "65/10E Ấp Hậu Lân, Xã Bà Điểm, TP. Hồ Chí Minh",
+  "nguon": "Báo giá mua An Phát BG17385 ngày 29/12/2026",
+  "quy_tac_gia": "Panel EPS 75mm: mua 146.000 → bán 210.000. U nhôm: mua + 10.000. Vận chuyển giữ nguyên giá mua.",
+  "da_gom_vat": true,
+  "_cot": ["ten_hang", "dvt", "so_tam", "chieu_dai", "kho", "so_luong", "don_gia", "gia_mua"],
+  "dong": [
+    ["Panel EPS dày 75mm, hai mặt tôn Tovico hoặc tương đương màu trắng sữa, tôn dày 0.3mm, tỷ trọng tôn nền 1.6 – 1.7 kg/m, tỷ trọng xốp 8 kg/m³ (±1), khổ ngang 1.15m. Hai mặt gân hoặc phẳng, dán PE chống trầy",
+     "m²", "5,00", "1,50", "1,15", "8,63", 210000, 146000],
+    ["Panel EPS dày 75mm, hai mặt tôn Tovico hoặc tương đương màu trắng sữa, tôn dày 0.3mm, tỷ trọng tôn nền 1.6 – 1.7 kg/m, tỷ trọng xốp 8 kg/m³ (±1), khổ ngang 1.15m. Hai mặt gân hoặc phẳng, dán PE chống trầy",
+     "m²", "5,00", "3,00", "1,15", "17,25", 210000, 146000],
+    ["Panel EPS dày 75mm, hai mặt tôn Tovico hoặc tương đương màu trắng sữa, tôn dày 0.3mm, tỷ trọng tôn nền 1.6 – 1.7 kg/m, tỷ trọng xốp 8 kg/m³ (±1), khổ ngang 1.15m. Hai mặt gân hoặc phẳng, dán PE chống trầy",
+     "m²", "3,00", "2,40", "1,15", "8,28", 210000, 146000],
+    ["U nhôm 75", "m", "10,00", "6,00", "—", "60,00", 50000, 40000],
+    ["Vận chuyển (bên mua chịu trách nhiệm xuống hàng)", "chuyến", "—", "—", "—", "1,00", 300000, 300000]
+  ]
+}
