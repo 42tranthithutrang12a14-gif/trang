@@ -2060,6 +2060,35 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
   - Câu chữ phần bán lẻ: "Mỗi lần bán lập một hóa đơn trên máy tính tiền hoặc phần mềm. Sổ thu chi được ghi gộp một dòng mỗi ngày cho mỗi mức thuế, ghi kèm số hóa đơn đầu, cuối."
   - "Ghi gộp theo ngày" là cách ghi sổ, chưa đối chiếu yêu cầu chứng từ của Thông tư 132/2018 cho việc này; ghi vào `todo_for_reviewer`.
 
+### NC-049 — Bán qua sàn, ứng dụng giao đồ ăn: sàn không khấu trừ thuế thay cho công ty Việt Nam (chỉ thay cho hộ, cá nhân và nhà cung cấp nước ngoài); Nghị định 117/2025 đã được Nghị định 252/2026 thay từ 01/07/2026; công ty tự lập hóa đơn và tính toàn bộ tiền hàng là doanh thu
+
+- **Trạng thái:** đã xác minh (phạm vi khấu trừ, hiệu lực). Phần hóa đơn phí sàn, COD, thời điểm doanh thu trên sàn là cách hiểu.
+- **Liên quan:** sổ thu chi (quỹ "Ví điện tử / sàn TMĐT", trang "Ghi thế nào" phần bán online, ăn uống); `phan-tich-so-thu-chi.md` mục 5.3; NC-047.
+- **Kết luận cho người dùng:**
+  1. Công ty (doanh nghiệp) bán trên sàn **tự lập hóa đơn, tự kê khai, tự nộp thuế** như bán ngoài sàn. Sàn không khấu trừ thuế thay cho công ty Việt Nam (cách hiểu theo phạm vi Điều 43).
+  2. Sàn khấu trừ thay cho hộ kinh doanh, cá nhân kinh doanh và nhà cung cấp nước ngoài.
+  3. Doanh thu là toàn bộ tiền khách trả cho hàng của công ty, không phải số sàn chuyển về sau khi trừ phí. Phí sàn, hoa hồng, quảng cáo ghi thành chi phí riêng.
+  4. Thời điểm: hóa đơn và doanh thu tính khi chuyển giao quyền sở hữu hàng cho người mua, không đợi sàn hay đơn vị vận chuyển trả tiền (kể cả COD).
+- **Trích:**
+  - Nghị định 252/2026/NĐ-CP (quy định chi tiết Luật Quản lý thuế):
+    - Điều 43 khoản 1 (Công báo trang 80): chủ quản nền tảng có chức năng đặt hàng trực tuyến và thanh toán khấu trừ, nộp thay "đối với hoạt động kinh doanh trên nền tảng thương mại điện tử của **hộ kinh doanh, cá nhân kinh doanh**". Khoản 2: khấu trừ GTGT, TNDN của **nhà cung cấp nước ngoài**. Không khoản nào nói đến doanh nghiệp thành lập theo pháp luật Việt Nam.
+    - Điều 45 khoản 2 (trang 81–82): giao dịch hủy, trả hàng thì sàn bù trừ số thuế đã khấu trừ (chỉ liên quan người bị khấu trừ).
+    - Điều 74 khoản 1, khoản 3 điểm d (phần hiệu lực cuối Nghị định): có hiệu lực từ 01/07/2026; thay thế Nghị định 117/2025/NĐ-CP.
+  - Nghị định 68/2026/NĐ-CP Điều 11 khoản 1 (Công báo trang 14): cũng chỉ nói về hộ kinh doanh, cá nhân kinh doanh.
+  - Nghị định 320/2025/NĐ-CP Điều 8 khoản 1, khoản 2 điểm a (trang 18): doanh thu là "toàn bộ tiền bán hàng"; thời điểm là lúc chuyển giao quyền sở hữu, quyền sử dụng hàng hóa.
+  - Nghị định 254/2026/NĐ-CP Điều 9 khoản 1 (trang 16): lập hóa đơn khi chuyển giao quyền, không phân biệt đã thu tiền hay chưa.
+- **Cách hiểu, chưa có văn bản nói thẳng:**
+  - Đơn giao qua vận chuyển: lúc nào là "chuyển giao quyền sở hữu" tùy điều khoản bán của sàn, hợp đồng. Chưa thấy quy định riêng cho đơn trên sàn.
+  - Đơn hoàn, đơn hủy sau khi đã lập hóa đơn: lập hóa đơn điều chỉnh (Thông tư 91/2026 Điều 10 khoản 5 điểm c.1, xem NC-047).
+  - Phí sàn: lấy hóa đơn của sàn để tính chi phí và khấu trừ GTGT. Nghị định 254/2026 Điều 9 khoản 4 điểm a cho dịch vụ thương mại điện tử lập hóa đơn khi đối soát xong, chậm nhất ngày 07 tháng sau. Sàn ở nước ngoài, không có hóa đơn Việt Nam: xem NC-056.
+- **Chưa đọc:** Điều 4 khoản 5 Luật Thuế GTGT 48/2024 bản đã sửa (Nghị định 252 dẫn tới); thông tư hướng dẫn hồ sơ khấu trừ của Nghị định 252.
+- **Nguồn:** Nghị định 252/2026 (PDF Công báo https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469958-1784169386_v1_1784170386_signed.pdf); Nghị định 68/2026 (PDF Công báo https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469047-1773796836_v1_1773803477_signed.pdf); Nghị định 117/2025 (PDF https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/117-ndcp.signed.pdf). Ngày mở 2026-12-29. Các PDF nằm ở máy chủ lưu file; khi đưa vào `legal_basis` cần tìm trang văn bản trên vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
+- **Đề xuất cho sổ/app:**
+  - Trang "Ghi thế nào", bán online: "Ghi đủ tiền khách trả (theo từng kỳ đối soát, mỗi mức thuế một dòng) vào Doanh thu, quỹ Ví sàn. Ghi phí sàn thành dòng Chi riêng, có số hóa đơn của sàn. Tiền sàn chuyển về ngân hàng là Chuyển quỹ, không phải doanh thu."
+  - COD: "Đơn đã giao mà đơn vị vận chuyển chưa trả tiền: ghi doanh thu, quỹ Ghi nợ."
+  - Câu chữ: "Công ty bán trên sàn tự lập hóa đơn và tự nộp thuế. Việc sàn khấu trừ thay chỉ áp dụng cho hộ, cá nhân kinh doanh và người bán nước ngoài."
+  - Ô kiểm tra: tổng doanh thu kỳ ở sổ so với tổng giá trị đơn thành công trên báo cáo đối soát của sàn (người dùng tự gõ số này), lệch thì tô cam.
+
 ## Cần chủ dự án quyết
 
 - Mạng của môi trường "trang" chặn các máy chủ chứa toàn văn PDF: `datafiles.chinhphu.vn` (PDF của vanban.chinhphu.vn), `congbaocdn.chinhphu.vn` và `g7.cdnchinhphu.vn` (PDF của Công báo). Không có các máy chủ này thì agent Nghiên cứu không trích được điều, khoản, nên không mục nào lên được "đã xác minh". Đề xuất: thêm ba tên miền này vào danh sách cho phép của môi trường. Chúng chỉ là nơi lưu file của hai cổng đã có trong `official_sources.json`; URL dẫn nguồn trong nội dung vẫn dùng trang vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
