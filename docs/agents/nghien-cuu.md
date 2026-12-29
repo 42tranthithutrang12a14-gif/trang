@@ -1995,6 +1995,43 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
 - Rà commit Biên tập `000ccdb` (NC-045 bổ sung): câu tra vùng ghi theo năm (2026: Nghị định 293/2025; từ 2027: Nghị định 399/2026), thêm "Phụ lục" vào `article`, đóng todo. Đúng đề xuất.
 - Rà các todo còn mở trong `src/content`. Chọn todo tiêu chí DN siêu nhỏ ở bước miễn TNDN 3 năm: ghi NC-046.
 
+### Đợt tra cứu 2026-12-29 — bảy mục của vòng 68 và hộ kinh doanh (NC-047 trở đi)
+
+- Một phiên tra cứu riêng, làm một lượt. Toàn văn tải từ `datafiles.chinhphu.vn`. Bản quét được OCR, câu trích đã sửa lại dấu tiếng Việt theo ngữ cảnh. "Trang" là trang của file PDF.
+- Chỗ ghi "cách hiểu" là diễn giải của agent, không phải câu chữ văn bản.
+
+### NC-047 — Lập hóa đơn và tính doanh thu: bán chịu vẫn tính ngay; tiền cọc chưa phải doanh thu; dịch vụ thu trước thì phải lập hóa đơn lúc thu tiền (thuế GTGT tính lúc đó) nhưng thuế TNDN tính lúc làm xong; hàng trả lại lập hóa đơn điều chỉnh
+
+- **Trạng thái:** đã xác minh (các câu trích). Chỗ ghép nhiều điều được ghi "cách hiểu".
+- **Liên quan:** sổ thu chi (Nhật ký, nhóm "Khách trả nợ, đặt cọc, ứng trước", trang "Ghi thế nào"); NC-009, NC-020; `phan-tich-so-thu-chi.md` mục 5.1.
+- **Kết luận cho người dùng:**
+  1. Bán chịu: giao hàng là phải lập hóa đơn và tính doanh thu, dù khách chưa trả.
+  2. Khách đặt cọc để giữ hợp đồng: chưa lập hóa đơn, chưa phải doanh thu.
+  3. Bán **hàng**, khách trả trước: lập hóa đơn khi giao hàng. Tiền nhận trước chưa phải doanh thu (cách hiểu).
+  4. Làm **dịch vụ**, thu tiền trước hoặc đang làm (không phải tiền cọc): lập hóa đơn lúc thu tiền. Thuế GTGT tính theo hóa đơn đó. Doanh thu tính thuế TNDN tính khi làm xong dịch vụ hoặc xong từng phần (cách hiểu).
+  5. Giao nhiều lần, làm theo từng phần: mỗi lần giao, mỗi phần đều lập hóa đơn.
+  6. Khách trả lại hàng hoặc đổi hàng làm đổi giá trị: người bán lập hóa đơn điều chỉnh (hoặc người mua lập hóa đơn trả hàng nếu hai bên thỏa thuận).
+  7. Giảm giá, chiết khấu ngay lúc bán: ghi trên hóa đơn, doanh thu là số sau khi trừ. Phát sinh sau: trừ vào doanh thu của kỳ phát sinh khoản giảm.
+- **Trích:**
+  - Nghị định 254/2026/NĐ-CP, Điều 9 khoản 1 (trang 16): thời điểm lập hóa đơn bán hàng là lúc chuyển giao quyền sở hữu hoặc quyền sử dụng "không phân biệt đã thu được tiền hay chưa thu được tiền". Khoản 2: dịch vụ lập khi hoàn thành; "Trường hợp người cung cấp dịch vụ có thu tiền trước hoặc trong khi cung cấp dịch vụ thì thời điểm lập hóa đơn là thời điểm thu tiền (không bao gồm trường hợp thu tiền đặt cọc theo quy định Bộ luật Dân sự để đảm bảo thực hiện hợp đồng cung cấp dịch vụ)." Khoản 3: "giao hàng nhiều lần hoặc bàn giao từng hạng mục, công đoạn dịch vụ thì mỗi lần giao hàng hoặc bàn giao đều phải lập hóa đơn".
+  - Luật Thuế GTGT 48/2024/QH15, Điều 8 khoản 1 (Công báo trang 84): hàng hóa: lúc chuyển giao quyền "hoặc thời điểm lập hóa đơn"; dịch vụ: "thời điểm hoàn thành việc cung cấp dịch vụ hoặc thời điểm lập hóa đơn cung cấp dịch vụ, không phân biệt đã thu được tiền hay chưa thu được tiền."
+  - Nghị định 320/2025/NĐ-CP, Điều 8 khoản 1 (trang 18): doanh thu tính thuế TNDN là toàn bộ tiền bán hàng, cung ứng dịch vụ "không phân biệt đã thu được tiền hay chưa thu được tiền". Khoản 2: a) hàng hóa: lúc chuyển giao quyền sở hữu, quyền sử dụng cho người mua; b) dịch vụ: lúc "hoàn thành việc cung ứng dịch vụ hoặc hoàn thành từng phần việc cung ứng dịch vụ cho người mua", trừ trường hợp ở khoản 3. Khoản 3 điểm b (trang 19): bán trả góp, trả chậm thì doanh thu là giá trả một lần, không gồm lãi trả chậm.
+  - Thông tư 91/2026/TT-BTC, Điều 10 khoản 5 (trang 19–21):
+    - điểm b: chiết khấu thương mại tính theo số lượng, doanh số thì trừ trên hóa đơn của lần mua cuối cùng hoặc kỳ sau, "hoặc được lập hóa đơn điều chỉnh kèm theo bảng kê các số hóa đơn cần điều chỉnh";
+    - điểm c.1: "người mua trả lại toàn bộ hoặc một phần hàng hóa (bao gồm cả trường hợp đổi hàng làm thay đổi giá trị của hàng hóa đã mua) thì người bán lập hóa đơn điều chỉnh, trừ trường hợp các bên có thỏa thuận về việc người mua lập hóa đơn khi trả lại hàng hóa";
+    - điểm c.4: đã lập hóa đơn thu tiền trước dịch vụ, sau đó hủy hoặc chấm dứt giao dịch thì điều chỉnh hóa đơn.
+    - Khoản 6 điểm c, d (trang 21–22): hóa đơn điều chỉnh ghi tăng là số dương, giảm là số âm. Hóa đơn điều chỉnh theo khoản 5: người bán kê khai vào kỳ lập hóa đơn điều chỉnh, người mua kê khai vào kỳ nhận.
+  - Thông tư 91/2026, Điều 10 khoản 1 (trang 16–18), khi hóa đơn **lập sai**: a) sai tên, địa chỉ, chữ viết số tiền… mà không sai mã số thuế, số tiền, thuế suất, tiền thuế, hàng hóa: thông báo cho người mua, gửi cơ quan thuế Mẫu 04/SS-HĐĐT, không phải lập lại; b) sai mã số thuế, hàng hóa, số tiền, thuế suất, tiền thuế…: chọn lập hóa đơn **điều chỉnh** hoặc **thay thế**. Người mua là tổ chức, hộ kinh doanh thì trước đó hai bên lập văn bản thỏa thuận ghi nội dung sai; người mua là cá nhân thì thông báo cho họ. c) Hóa đơn từ máy tính tiền lập sai thì lập hóa đơn thay thế. Khoản 6 điểm a: đã chọn điều chỉnh (hoặc thay thế) thì lần sai sau làm cùng cách.
+  - Thông tư 132/2018/TT-BTC, phụ lục tài khoản 911, mục 1.2.2 (trang 49–50): giảm trừ doanh thu phát sinh ngay lúc bán thì trừ trên hóa đơn; "phát sinh sau thời điểm bán hàng hóa, dịch vụ thì được trừ vào doanh thu… của kỳ phát sinh các khoản giảm trừ doanh thu." Mục này thuộc phần hướng dẫn ghi tài khoản; DN nộp TNDN theo % doanh thu dùng sổ riêng ở Chương III.
+- **Nguồn:** Nghị định 254/2026 https://vanban.chinhphu.vn/?pageid=27160&docid=218689&classid=1 ; Luật 48/2024 https://vanban.chinhphu.vn/?pageid=27160&docid=212476&classid=1 ; Nghị định 320/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=216219&classid=1 ; Thông tư 91/2026 https://vanban.chinhphu.vn/?pageid=27160&docid=219006&classid=1 ; Thông tư 132/2018 https://vanban.chinhphu.vn/?pageid=27160&docid=196286&classid=1. Ngày mở 2026-12-29.
+- **Còn mở:** Thông tư 20/2026 Điều 5 (thời điểm doanh thu trong trường hợp đặc biệt) không có quy định riêng cho bán lẻ hay dịch vụ thu trước. Chưa tra các luật sửa Luật 48/2024 có sửa Điều 8 không.
+- **Đề xuất cho sổ/app:**
+  - Giữ cách ghi hiện tại: bán chịu là doanh thu ngay (quỹ "Ghi nợ"); tiền khách trả nợ không tính lần hai.
+  - Tách nhóm "Khách trả nợ, đặt cọc, ứng trước" bằng lời nhắc: "Tiền cọc, tiền trả trước mua hàng: chưa ghi doanh thu. Thu trước tiền **dịch vụ** (không phải cọc): phải lập hóa đơn ngay khi thu."
+  - Trang "Ghi thế nào", thêm việc "Thu trước tiền dịch vụ": ghi số hóa đơn; chú thích "Thuế GTGT tính theo hóa đơn này. Doanh thu tính thuế TNDN tính khi làm xong. Nếu hai lúc rơi vào hai kỳ khác nhau, ghi lại để tự điều chỉnh." Sổ hiện chỉ có một ngày cho một dòng, nên chưa tách được.
+  - Trang "Ghi thế nào", "Khách trả hàng": "Lập hóa đơn điều chỉnh giảm, ghi dòng giảm doanh thu vào ngày lập hóa đơn điều chỉnh, ghi số hóa đơn điều chỉnh." "Giảm giá lúc bán": ghi luôn số sau giảm.
+  - Ô kiểm tra mới: dòng doanh thu bán chịu mà không có số hóa đơn thì nhắc "Bán chịu vẫn phải lập hóa đơn khi giao hàng".
+
 ## Cần chủ dự án quyết
 
 - Mạng của môi trường "trang" chặn các máy chủ chứa toàn văn PDF: `datafiles.chinhphu.vn` (PDF của vanban.chinhphu.vn), `congbaocdn.chinhphu.vn` và `g7.cdnchinhphu.vn` (PDF của Công báo). Không có các máy chủ này thì agent Nghiên cứu không trích được điều, khoản, nên không mục nào lên được "đã xác minh". Đề xuất: thêm ba tên miền này vào danh sách cho phép của môi trường. Chúng chỉ là nơi lưu file của hai cổng đã có trong `official_sources.json`; URL dẫn nguồn trong nội dung vẫn dùng trang vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
