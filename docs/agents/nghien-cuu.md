@@ -2233,6 +2233,48 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
   - Ba mẫu theo thứ tự làm trước: S1a, S2a, rồi nhóm S2b–S2e.
   - Câu chữ: "Giữ sổ và chứng từ ít nhất 5 năm."
 
+### NC-054 — Hộ kinh doanh từ 2026 (bỏ thuế khoán): ngưỡng 01 tỷ, thuế, kê khai, hóa đơn
+
+- **Trạng thái:** đã đọc văn bản gốc. Chưa đọc Luật số 09/2026/QH16 (luật sửa đổi mà NĐ 141 căn cứ) và chưa rà luật mới thông qua cuối năm 2026.
+- **Liên quan:** NC-053 (sổ), NC-049 (bán qua sàn), NC-051 (tỷ lệ GTGT).
+- **Kết luận cho người dùng:**
+  1. Doanh thu năm **từ 01 tỷ đồng trở xuống**: không chịu GTGT, không phải nộp TNCN. Vẫn phải **thông báo doanh thu** cho thuế chậm nhất 31/01 năm sau.
+  2. Trong năm doanh thu vượt 01 tỷ: khai, nộp thuế từ quý vượt.
+  3. Hộ mới, chưa vượt ngưỡng: ra kinh doanh trong 6 tháng đầu năm thì thông báo doanh thu đến 30/6 chậm nhất 31/7, phần 6 tháng cuối chậm nhất 31/01 năm sau. Ra trong 6 tháng cuối thì thông báo chậm nhất 31/01 năm sau.
+  4. Doanh thu trên 01 tỷ, GTGT: tỷ lệ % nhân doanh thu (NC-051). Khai theo quý; trên 50 tỷ khai theo tháng.
+  5. TNCN, cách 1 (doanh thu trên 01 tỷ đến 03 tỷ, được chọn): thuế suất × **phần doanh thu vượt 01 tỷ**.
+  6. TNCN, cách 2 (bắt buộc khi trên 03 tỷ; dưới đó được chọn): thu nhập (doanh thu trừ chi phí) × 15% (đến 03 tỷ), 17% (trên 03 đến 50 tỷ), 20% (trên 50 tỷ). Đã chọn cách 2 thì giữ 02 năm liên tục. Khai quyết toán chậm nhất 31/3.
+  7. Hạn tờ khai: quý — ngày cuối tháng đầu quý sau; tháng — ngày 20 tháng sau. Nộp điện tử.
+  8. Hóa đơn điện tử có mã hoặc từ máy tính tiền: **bắt buộc khi doanh thu năm trên 01 tỷ**; từ 01 tỷ trở xuống được tự nguyện. Vượt trong năm thì đăng ký trong 30 ngày kể từ cuối kỳ tính thuế vượt.
+  9. Cách 2: tiền lương trả cho chính chủ hộ, thành viên hộ **không** được trừ. Khoản chi từ 05 triệu đồng một lần cần chứng từ thanh toán không dùng tiền mặt.
+
+| Hoạt động | TNCN cách 1 (trên phần vượt) |
+|---|---|
+| Phân phối, bán hàng | 0,5% |
+| Dịch vụ, xây dựng không bao thầu vật liệu | 2% |
+| Cho thuê tài sản, đại lý bảo hiểm, xổ số, đa cấp | 5% |
+| Sản xuất, vận tải, dịch vụ gắn hàng hóa (ăn uống), xây dựng bao thầu vật liệu | 1,5% |
+| Nội dung số giải trí, game, phim/ảnh/nhạc số, quảng cáo số | 5% |
+| Khác | 1% |
+
+- **Trích:**
+  - NĐ 141/2026 Điều 1 khoản 1 (trang PDF 1): sửa "500 triệu đồng" thành "01 tỷ đồng" tại các Điều 3, 4, 8 khoản 1, 9, 10... của NĐ 68/2026; khoản 2 (trang PDF 2): hóa đơn điện tử. Điều 3: hiệu lực từ 01/01/2026.
+  - NĐ 141 Điều 4 khoản 1: đã nộp thuế theo ngưỡng cũ thì được xử lý số đã nộp.
+  - NĐ 68/2026 Điều 3, 4 (Công báo số 152, trang 4–6), Điều 6, Điều 8, 9, 10 (trang 7–14).
+  - Luật TNCN 109/2025 Điều 7 khoản 2, 3, 4 (trang PDF 6–7): thuế suất. Luật ghi 500 triệu; mức đang áp dụng theo NĐ 141 là 01 tỷ.
+  - NĐ 68 Điều 18 khoản 4 (Công báo trang 20–21): hộ tính TNCN theo thu nhập phải lập bảng kê hàng tồn kho, máy móc, thiết bị tại 31/12/2025.
+- **Cách hiểu / còn mở:**
+  - Nhiều ngành, nhiều địa điểm: mức trừ 01 tỷ được chia, tổng không quá 01 tỷ một năm (NĐ 68 Điều 4 khoản 3, đã sửa).
+  - Cho thuê bất động sản (không phải lưu trú) của cá nhân: TNCN 5% phần vượt, có cách khai riêng (6 tháng hoặc năm).
+  - Thủ tục đăng ký hộ kinh doanh, lệ phí môn bài: chưa tra trong đợt này.
+  - Tờ khai, mẫu thông báo doanh thu: chưa đọc thông tư ban hành mẫu.
+- **Nguồn:** NĐ 68/2026 https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469047-1773796836_v1_1773803477_signed.pdf ; NĐ 141/2026 https://vanban.chinhphu.vn/?pageid=27160&docid=217960 ; Luật 109/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=216495 (mở ngày 2026-12-29).
+- **Đề xuất cho sổ/app:**
+  - Công cụ "Hộ tôi phải làm gì": nhập doanh thu năm → dưới/bằng 01 tỷ, trên 01 đến 03 tỷ, trên 03 tỷ, trên 50 tỷ.
+  - Nhắc hạn: 31/01 (thông báo doanh thu), 31/7 (hộ mới), cuối tháng đầu quý, 31/3 (quyết toán cách 2).
+  - Thanh theo dõi doanh thu lũy kế, cảnh báo khi gần 01 tỷ.
+  - **Không ghi ngưỡng 500 triệu hay 200 triệu.** Nhiều bài trên mạng còn dùng số cũ.
+
 ## Cần chủ dự án quyết
 
 - Mạng của môi trường "trang" chặn các máy chủ chứa toàn văn PDF: `datafiles.chinhphu.vn` (PDF của vanban.chinhphu.vn), `congbaocdn.chinhphu.vn` và `g7.cdnchinhphu.vn` (PDF của Công báo). Không có các máy chủ này thì agent Nghiên cứu không trích được điều, khoản, nên không mục nào lên được "đã xác minh". Đề xuất: thêm ba tên miền này vào danh sách cho phép của môi trường. Chúng chỉ là nơi lưu file của hai cổng đã có trong `official_sources.json`; URL dẫn nguồn trong nội dung vẫn dùng trang vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
