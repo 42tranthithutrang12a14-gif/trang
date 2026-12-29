@@ -2039,13 +2039,14 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
 - **Kết luận cho người dùng:**
   1. Công ty bán trực tiếp cho người tiêu dùng (bán lẻ, ăn uống, khách sạn, giải trí, dịch vụ cá nhân…) thuộc diện dùng hóa đơn từ máy tính tiền. Nếu đã đăng ký hóa đơn điện tử có mã hoặc không mã rồi thì không bắt buộc đăng ký thêm loại này.
   2. Hóa đơn từ máy tính tiền không bắt buộc chữ ký số. Gửi hóa đơn cho khách ngay; cuối ngày chuyển dữ liệu cho cơ quan thuế. Khách cá nhân không yêu cầu thì không phải ghi tên, địa chỉ khách.
-  3. Bán hàng là phải lập hóa đơn, kể cả khuyến mại, biếu tặng, tiêu dùng nội bộ. Chưa thấy quy định cho cửa hàng bán lẻ, quán ăn được gộp cả ngày thành một hóa đơn (cách hiểu: mỗi lần bán một hóa đơn). Việc ghi **sổ** gộp theo ngày là chuyện khác.
+  3. Bán hàng là phải lập hóa đơn, kể cả khuyến mại, biếu tặng, tiêu dùng nội bộ. Riêng hàng khuyến mại theo luật thương mại và hàng cho, biếu, tặng được lập **một hóa đơn tổng hợp** theo tháng hoặc quý (khách yêu cầu thì lập từng lần). Với hàng **bán**, chưa thấy quy định cho cửa hàng bán lẻ, quán ăn gộp cả ngày thành một hóa đơn (cách hiểu: mỗi lần bán một hóa đơn). Việc ghi **sổ** gộp theo ngày là chuyện khác.
   4. Mua của người bán không có hóa đơn (thuộc các trường hợp được phép): lập Bảng kê thu mua theo Mẫu 02/TNDN, kèm chứng từ trả tiền.
 - **Trích:**
   - Nghị định 254/2026/NĐ-CP:
     - Điều 3 khoản 3, 4 (trang 3): hóa đơn từ máy tính tiền là hóa đơn do người bán lập "từ hệ thống tính tiền", dữ liệu được chuyển đến cơ quan thuế.
     - Điều 4 khoản 1 (trang 5): "Khi bán hàng hóa, cung cấp dịch vụ, người bán phải lập hóa đơn điện tử để giao cho người mua (bao gồm cả các trường hợp hàng hóa, dịch vụ dùng để khuyến mại, quảng cáo, hàng mẫu; … cho, biếu, tặng, trao đổi, trả thay lương cho người lao động và tiêu dùng nội bộ; …)".
     - Điều 6 khoản 1 điểm c (trang 8): đối tượng và ngoại lệ, đã trích ở NC-020.
+    - Phụ lục kèm theo, mục về nội dung hàng hóa trên hóa đơn (trang 51, đã xem ảnh trang): "hàng hóa, dịch vụ khuyến mại theo quy định của pháp luật về thương mại; hàng hóa, dịch vụ cho, biếu, tặng phù hợp với quy định của pháp luật, doanh nghiệp được lập hóa đơn tổng hợp cho các giao dịch phát sinh trong tháng, quý phù hợp với kỳ khai thuế giá trị gia tăng". Hóa đơn ghi "kèm theo bảng kê số…"; bảng kê có tên, mã số thuế, địa chỉ người bán, tên hàng, số lượng, đơn giá, thành tiền, ngày lập, chữ ký người lập.
     - Điều 8 khoản 9 (trang 16): hóa đơn từ máy tính tiền "Không bắt buộc có chữ ký số"; khoản chi mua có hóa đơn loại này (tra được trên hệ thống thuế) là khoản chi "có đủ hóa đơn, chứng từ hợp pháp".
     - Điều 10 khoản 4 (trang 22): nội dung gồm tên, địa chỉ, mã số thuế người bán; thông tin người mua "nếu người mua yêu cầu"; tên hàng, đơn giá, số lượng, giá thanh toán (nộp thuế khấu trừ thì tách giá chưa thuế, thuế suất, tiền thuế); thời điểm lập; mã của cơ quan thuế hoặc dữ liệu để tra cứu.
     - Điều 15 khoản 3 (trang 25–26): gửi hóa đơn cho người mua ngay; "cuối ngày gửi dữ liệu hóa đơn điện tử khởi tạo từ máy tính tiền đến cơ quan thuế".
