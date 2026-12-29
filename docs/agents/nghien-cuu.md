@@ -2089,6 +2089,43 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
   - Câu chữ: "Công ty bán trên sàn tự lập hóa đơn và tự nộp thuế. Việc sàn khấu trừ thay chỉ áp dụng cho hộ, cá nhân kinh doanh và người bán nước ngoài."
   - Ô kiểm tra: tổng doanh thu kỳ ở sổ so với tổng giá trị đơn thành công trên báo cáo đối soát của sàn (người dùng tự gõ số này), lệch thì tô cam.
 
+### NC-050 — Thuế GTGT theo loại hàng: 0% xuất khẩu; 5% và không chịu thuế theo danh mục; còn lại 10%; mức giảm còn 8% (và giảm 20% tỷ lệ trực tiếp) **hết sau ngày 31/12/2026**
+
+- **Trạng thái:** đã xác minh (văn bản hợp nhất Luật GTGT, Nghị quyết 204/2025, Nghị định 174/2025). Việc gia hạn giảm thuế cho 2027: **chưa thấy văn bản** (tìm ngày 29/12/2026).
+- **Liên quan:** sổ thu chi (`DEFAULT_VAT_RATES` trong `src/lib/so-ke-toan.ts`, cột thuế suất, tỷ lệ GTGT trực tiếp); guide thuế GTGT; `phan-tich-so-thu-chi.md` mục 5.4.
+- **Gấp:** từ **01/01/2027**, nếu không có văn bản mới, hàng đang 8% trở lại 10%; người tính trực tiếp trở lại đủ 1%, 5%, 3%, 2%. Sổ dùng cho năm 2027 không được để mặc định 8%.
+- **Bảng loại hàng → thuế suất** (phương pháp khấu trừ):
+
+  | Loại hàng, dịch vụ | Đến 31/12/2026 | Từ 01/01/2027 | Căn cứ |
+  | --- | --- | --- | --- |
+  | Hàng hóa thông thường (tạp hóa, quần áo, đồ gia dụng, vật liệu xây dựng không phải kim loại), ăn uống, sửa chữa, làm đẹp, tư vấn… | 8% | 10% | Luật Điều 9 khoản 3; NQ 204 Điều 1 |
+  | Sản phẩm kim loại (sắt, thép…), viễn thông, tài chính, ngân hàng, chứng khoán, bảo hiểm, bất động sản, khai khoáng (trừ than) | 10% (hoặc theo mức riêng) | 10% | NĐ 174 Điều 1 khoản 1 điểm a, Phụ lục I |
+  | Hàng chịu thuế tiêu thụ đặc biệt: rượu, bia, thuốc lá… (trừ xăng), kể cả ở khâu bán lẻ | 10% | 10% | NĐ 174 Điều 1 khoản 1 điểm b, c, Phụ lục II |
+  | Nước sạch; thuốc chữa bệnh, thiết bị y tế; đồ chơi trẻ em; sách (trừ loại không chịu thuế); phân bón, thuốc bảo vệ thực vật; thiết bị dạy học | 5% | 5% | Luật Điều 9 khoản 2 |
+  | Nông, lâm, thủy sản chưa chế biến hoặc chỉ sơ chế, bán ở khâu thương mại cho người tiêu dùng, hộ, cá nhân (trừ gỗ, măng) | 5% | 5% | Luật Điều 9 khoản 2 điểm d |
+  | Cùng loại nông sản đó, doanh nghiệp mua rồi bán cho **doanh nghiệp, hợp tác xã** khác | không phải kê khai, tính nộp | như cũ | Luật Điều 5 khoản 1 |
+  | Người trồng, nuôi, đánh bắt tự bán; giống vật nuôi, cây trồng; thức ăn chăn nuôi; muối | không chịu thuế | như cũ | Luật Điều 5 khoản 1–4 |
+  | Khám chữa bệnh, thú y; dạy học, dạy nghề theo luật giáo dục; phần mềm và dịch vụ phần mềm; tang lễ; xe buýt | không chịu thuế | như cũ | Luật Điều 5 khoản 10, 11, 13, 16, 21 |
+  | Hàng hóa, dịch vụ xuất khẩu | 0% (có điều kiện, xem Điều 9 khoản 1) | như cũ | Luật Điều 9 khoản 1 |
+
+- **Phương pháp trực tiếp** (doanh nghiệp doanh thu hằng năm dưới 01 tỷ, trừ khi tự nguyện khấu trừ): 1% phân phối hàng hóa; 5% dịch vụ, xây dựng không bao thầu vật liệu; 3% sản xuất, vận tải, dịch vụ gắn với hàng hóa, xây dựng có bao thầu vật liệu; 2% hoạt động khác (Luật Điều 12 khoản 2). Đến hết 31/12/2026, hàng, dịch vụ thuộc diện giảm được giảm 20% tỷ lệ: **0,8% / 4% / 2,4% / 1,6%** (NĐ 174 Điều 1 khoản 2 điểm b).
+- **Trích:**
+  - VBHN 114/VBHN-VPQH ngày 20/05/2026 (hợp nhất Luật Thuế GTGT; Công báo số 305, PDF trang 3–12):
+    - Điều 9 khoản 3: "Mức thuế suất 10% áp dụng đối với hàng hóa, dịch vụ không quy định tại khoản 1 và khoản 2 Điều này…". Khoản 4: bán nhiều mức mà không tách được thì "phải tính và nộp thuế theo mức thuế suất cao nhất".
+    - Điều 5 khoản 1 đoạn 2: DN, HTX mua nông sản chưa chế biến bán cho DN, HTX khác "thì không phải kê khai, tính nộp thuế giá trị gia tăng nhưng được khấu trừ thuế giá trị gia tăng đầu vào".
+    - Điều 5 khoản 27: cơ sở kinh doanh hàng không chịu thuế "không được khấu trừ… thuế giá trị gia tăng đầu vào", trừ trường hợp 0%.
+    - Điều 12 khoản 2 điểm c: doanh thu tính thuế trực tiếp "là tổng số tiền bán hàng hóa, dịch vụ ghi trên hóa đơn bán hàng".
+  - Nghị quyết 204/2025/QH15: Điều 1 khoản 1: giảm 2% cho nhóm 10% "(còn 8%), trừ… viễn thông, hoạt động tài chính, ngân hàng, chứng khoán, bảo hiểm, kinh doanh bất động sản, sản phẩm kim loại, sản phẩm khai khoáng (trừ than), sản phẩm hàng hóa và dịch vụ chịu thuế tiêu thụ đặc biệt (trừ xăng)". Điều 2: hiệu lực "từ ngày 01 tháng 7 năm 2025 đến hết ngày 31 tháng 12 năm 2026."
+  - Nghị định 174/2025/NĐ-CP: Điều 1 khoản 2 điểm a, b (trang 2): khấu trừ áp dụng 8%; tỷ lệ % được "giảm 20% mức tỷ lệ % để tính thuế giá trị gia tăng khi thực hiện xuất hóa đơn". Khoản 3 điểm b: hóa đơn bán hàng ghi chú "đã giảm… (số tiền) tương ứng 20% mức tỷ lệ % … theo Nghị quyết số 204/2025/QH15". Điều 2 khoản 1: hiệu lực đến hết 31/12/2026.
+  - Nghị định 181/2025/NĐ-CP Điều 4 khoản 1 (trang 2–3): sơ chế thông thường gồm làm sạch, phơi, sấy khô, bóc vỏ, xay xát, cắt, ướp muối, đóng hộp kín khí, ướp lạnh, đông lạnh…
+- **Chưa xác minh:** danh mục chi tiết mã hàng ở Phụ lục I, II Nghị định 174 (người bán vật liệu xây dựng, điện máy nên tra mã hàng của mình); Luật Thuế TTĐB mới có thêm mặt hàng chịu thuế từ 2027 hay không; luật sửa đổi thuế thông qua tháng 11/2026 (chưa đọc).
+- **Nguồn:** VBHN 114 https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-114-vbhn-vpqh-469597.htm ; Nghị quyết 204/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=214209&classid=1 ; Nghị định 174/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=214310 ; Nghị định 181/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=214336&classid=1. Ngày mở 2026-12-29.
+- **Đề xuất cho sổ/app:**
+  - **Trước 01/01/2027:** thêm ở trang Thiết lập ô "Năm của sổ". Sổ năm 2027: danh sách thuế suất vẫn giữ 8% để gõ hóa đơn cũ, nhưng nhắc khi dòng ngày từ 01/01/2027 chọn 8%: "Mức giảm 8% hết hiệu lực sau 31/12/2026. Kiểm tra có văn bản gia hạn không."
+  - **Sổ 2026, phương pháp trực tiếp:** `src/content/so-ke-toan.json` và `so-ke-toan.ts` chưa thấy chỗ nào nhắc giảm 20%. Thêm ô "Được giảm 20% (đến 31/12/2026)?" theo nhóm doanh thu; tỷ lệ tính = tỷ lệ gốc × 80% cho dòng ngày đến 31/12/2026. Hiện sổ có thể tính thuế trực tiếp cao hơn số phải nộp.
+  - Thêm bảng trên (rút gọn) vào trang "Ghi thế nào", ghi ngày tra.
+  - Câu chữ: "Không chắc mặt hàng thuộc mức nào thì xem thuế suất trên hóa đơn mua vào và tra Phụ lục Nghị định 174/2025. Bán nhiều mức mà không tách được thì phải tính mức cao nhất."
+
 ## Cần chủ dự án quyết
 
 - Mạng của môi trường "trang" chặn các máy chủ chứa toàn văn PDF: `datafiles.chinhphu.vn` (PDF của vanban.chinhphu.vn), `congbaocdn.chinhphu.vn` và `g7.cdnchinhphu.vn` (PDF của Công báo). Không có các máy chủ này thì agent Nghiên cứu không trích được điều, khoản, nên không mục nào lên được "đã xác minh". Đề xuất: thêm ba tên miền này vào danh sách cho phép của môi trường. Chúng chỉ là nơi lưu file của hai cổng đã có trong `official_sources.json`; URL dẫn nguồn trong nội dung vẫn dùng trang vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
