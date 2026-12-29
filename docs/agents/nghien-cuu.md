@@ -2200,6 +2200,39 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
   - Danh sách tài sản: nguyên giá, ngày dùng, số năm phân bổ. Gợi ý: "từ 30 triệu và dùng trên 1 năm → tài sản cố định (quy định đến hết 2026)".
   - Không gắn cứng con số 30 triệu vào phép tính cho năm 2027 trước khi có văn bản mới.
 
+### NC-053 — Hộ kinh doanh: sổ kế toán từ 2026 (Thông tư 152/2025/TT-BTC)
+
+- **Trạng thái:** đã đọc toàn văn (bản quét 14 trang, OCR). Chưa tìm thấy thông tư sửa đổi (tìm 2026-12-29).
+- **Liên quan:** NC-054 (ngưỡng thuế, hóa đơn, kê khai). App chưa có nội dung cho hộ kinh doanh.
+- **Kết luận cho người dùng:**
+  1. TT 152 có hiệu lực từ 01/01/2026, thay TT 88/2021.
+  2. Người đại diện hộ được tự ghi sổ, nhờ người thân, người làm kế toán hoặc thuê dịch vụ.
+  3. Lưu sổ, chứng từ bằng giấy hoặc điện tử, **ít nhất 05 năm**. Hóa đơn lưu theo luật thuế.
+  4. Được thêm cột, thêm sổ cho hợp việc; vẫn phải có tên sổ, ngày lập, chữ ký người đại diện.
+  5. Chọn sổ theo cách nộp thuế:
+
+| Trường hợp | Sổ phải dùng |
+|---|---|
+| Không chịu GTGT, không phải nộp TNCN (dưới ngưỡng, NC-054) | S1a-HKD: doanh thu (ngày, diễn giải, số tiền) |
+| Nộp GTGT và TNCN theo % doanh thu | S2a-HKD: doanh thu, tách theo nhóm ngành cùng tỷ lệ |
+| Nộp GTGT theo %, TNCN theo thu nhập (doanh thu trừ chi phí) | S2b-HKD doanh thu; S2c-HKD doanh thu, chi phí; S2d-HKD vật liệu, hàng hóa (nhập, xuất, tồn); S2e-HKD tiền mặt, tiền gửi |
+| Có thuế khác (tiêu thụ đặc biệt, tài nguyên, bảo vệ môi trường, đất, xuất nhập khẩu) | Thêm S3a-HKD |
+
+  6. Sổ S2d tính giá xuất kho bình quân: (giá trị tồn đầu + nhập trong kỳ) / (số lượng tồn đầu + nhập trong kỳ).
+  7. Mua hàng của người không có hóa đơn: dùng Bảng kê mua hàng hóa, dịch vụ làm chứng từ (trường hợp TNCN theo thu nhập).
+- **Trích:**
+  - Điều 2 (trang PDF 1–2): người đại diện hộ "tự ghi chép sổ sách kế toán hoặc bố trí người làm kế toán hoặc thuê dịch vụ".
+  - Điều 3 khoản 2 (trang PDF 2): thời hạn lưu trữ "tối thiểu là 05 năm".
+  - Điều 4 (S1a, trang PDF 2–3), Điều 5 (S2a, trang PDF 4–5), Điều 6 (S2b–S2e, trang PDF 5–12), Điều 7 (S3a, trang PDF 12–13), Điều 8 (hiệu lực, trang PDF 14).
+  - Điều 3 khoản 4: nếu cơ quan thuế đã tính thuế từ hóa đơn điện tử và thông báo, hộ dùng sổ để đối chiếu.
+- **Cách hiểu / còn mở:**
+  - TT 152 viết trước khi ngưỡng đổi. Thông tư không ghi con số ngưỡng, nên áp theo ngưỡng hiện hành ở NC-054 (cách hiểu).
+- **Nguồn:** https://vanban.chinhphu.vn/?pageid=27160&docid=216533 (mở ngày 2026-12-29).
+- **Đề xuất cho sổ/app:**
+  - Màn hình đầu hỏi: "Bạn là công ty hay hộ kinh doanh?". Hộ dùng bộ sổ riêng, không dùng sổ TT 132.
+  - Ba mẫu theo thứ tự làm trước: S1a, S2a, rồi nhóm S2b–S2e.
+  - Câu chữ: "Giữ sổ và chứng từ ít nhất 5 năm."
+
 ## Cần chủ dự án quyết
 
 - Mạng của môi trường "trang" chặn các máy chủ chứa toàn văn PDF: `datafiles.chinhphu.vn` (PDF của vanban.chinhphu.vn), `congbaocdn.chinhphu.vn` và `g7.cdnchinhphu.vn` (PDF của Công báo). Không có các máy chủ này thì agent Nghiên cứu không trích được điều, khoản, nên không mục nào lên được "đã xác minh". Đề xuất: thêm ba tên miền này vào danh sách cho phép của môi trường. Chúng chỉ là nơi lưu file của hai cổng đã có trong `official_sources.json`; URL dẫn nguồn trong nội dung vẫn dùng trang vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
