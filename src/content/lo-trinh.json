@@ -45,7 +45,7 @@
         "Lưu chứng từ dùng để ghi sổ ít nhất 10 năm; chứng từ không dùng ghi sổ trực tiếp ít nhất 5 năm.",
         "Khoản chi từ 5 triệu đồng: chuyển khoản, đừng trả tiền mặt, để được tính vào chi phí và khấu trừ thuế GTGT."
       ],
-      "tool": { "label": "Tải sổ thu chi (Excel)", "href": "/cong-cu#so-thu-chi" },
+      "tool": { "label": "Mở sổ thu chi", "href": "/so-thu-chi" },
       "legal_basis": [
         {
           "doc_type": "Nghị định",

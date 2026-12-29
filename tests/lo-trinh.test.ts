@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import loTrinhJson from "@/content/lo-trinh.json";
 import tu0Den1Json from "@/content/tu-0-den-1.json";
-import { nextStep, stepsForStage, visibleRoutines, type RoadmapContent } from "@/lib/lo-trinh";
+import { STAFF_STEP_IDS, hasStaffSteps, nextStep, stepsForStage, visibleRoutines, withoutStaffSteps, type RoadmapContent } from "@/lib/lo-trinh";
 import type { Tu0Den1Content } from "@/lib/tu-0-den-1";
 
 const CONTENT = loTrinhJson as RoadmapContent;
@@ -53,5 +53,29 @@ describe("stepsForStage / nextStep", () => {
 
   it("LT7: xong hết thì không còn việc tiếp theo", () => {
     expect(nextStep(steps, ids, [])).toBeUndefined();
+  });
+});
+
+describe("việc chỉ dành cho công ty có nhân viên", () => {
+  const all = CHECKLIST.flatMap((part) => part.steps);
+
+  it("LT8: các việc ẩn khi chưa thuê nhân viên có thật và tên bắt đầu bằng \"Nếu\"", () => {
+    for (const id of STAFF_STEP_IDS) {
+      const step = all.find((item) => item.id === id);
+      expect(step, id).toBeDefined();
+      expect(step!.title, id).toMatch(/^Nếu /);
+    }
+  });
+
+  it("LT9: ẩn đúng các việc đó, giữ nguyên thứ tự các việc còn lại", () => {
+    const stage = CONTENT.stages.find((item) => item.checklist_stages.includes("truoc-khi-ban"))!;
+    const steps = stepsForStage(stage, CHECKLIST);
+    expect(hasStaffSteps(steps)).toBe(true);
+    const kept = withoutStaffSteps(steps);
+    expect(kept.some((step) => STAFF_STEP_IDS.includes(step.id))).toBe(false);
+    expect(kept).toHaveLength(steps.length - STAFF_STEP_IDS.length);
+    expect(kept.map((step) => step.id)).toEqual(steps.map((step) => step.id).filter((id) => !STAFF_STEP_IDS.includes(id)));
+    // Stages with no such steps are left alone.
+    expect(hasStaffSteps(stepsForStage(CONTENT.stages[0], CHECKLIST))).toBe(false);
   });
 });

@@ -33,6 +33,13 @@ export function stepsForStage(stage: RoadmapStage, checklist: ChecklistStage[]):
   return checklist.filter((part) => stage.checklist_stages.includes(part.id)).flatMap((part) => part.steps);
 }
 
+/** Steps that only matter once the company has employees (their titles start with "Nếu"). */
+export const STAFF_STEP_IDS = ["lao-dong-bhxh", "thue-tncn-nhan-vien"];
+
+export const hasStaffSteps = (steps: ChecklistStep[]) => steps.some((step) => STAFF_STEP_IDS.includes(step.id));
+
+export const withoutStaffSteps = (steps: ChecklistStep[]) => steps.filter((step) => !STAFF_STEP_IDS.includes(step.id));
+
 // Skipped steps come back once every other open step is done or skipped too.
 export function nextStep(steps: ChecklistStep[], done: string[], skipped: string[]): ChecklistStep | undefined {
   const open = steps.filter((step) => !done.includes(step.id));

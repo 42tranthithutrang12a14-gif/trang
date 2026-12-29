@@ -43,3 +43,5 @@ export function createLocalStore(key: string) {
 export const checklistStore = createLocalStore("sotay_tu0den1_v1");
 export const yearOneStore = createLocalStore("sotay_namdau_v1");
 export const stageStore = createLocalStore("sotay_giaidoan_v1");
+/** "co" = has employees, "chua" = no employees yet, "" = not asked. */
+export const staffStore = createLocalStore("sotay_nhan_vien_v1");

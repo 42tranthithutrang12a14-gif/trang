@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { DraftNotice } from "@/components/draft-notice";
 import { StepLevel } from "@/components/step-level";
-import { checklistStore, stageStore } from "@/lib/local-store";
-import { nextStep, stepsForStage, type RoadmapStage, type Routine } from "@/lib/lo-trinh";
+import { checklistStore, stageStore, staffStore } from "@/lib/local-store";
+import { hasStaffSteps, nextStep, stepsForStage, withoutStaffSteps, type RoadmapStage, type Routine } from "@/lib/lo-trinh";
 import type { GuideLinks } from "@/lib/thao-tac";
 import { countDone, parseDone, toggleDone, type ChecklistStage, type ChecklistStep } from "@/lib/tu-0-den-1";
 
@@ -108,6 +108,34 @@ function NextStepCard({
   );
 }
 
+function StaffQuestion({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const options = [
+    ["co", "Có thuê"],
+    ["chua", "Chưa thuê"],
+  ];
+  return (
+    <div className="mt-4 rounded-xl border border-border bg-surface p-3">
+      <p className="text-sm font-semibold text-foreground">Công ty bạn có thuê nhân viên không?</p>
+      <p className="mt-0.5 text-xs leading-relaxed text-muted">Chưa thuê thì sổ tay ẩn các việc chỉ dành cho người có nhân viên. Thuê người đầu tiên thì bật lại ở đây.</p>
+      <div className="mt-2 flex gap-2">
+        {options.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => onChange(id)}
+            aria-pressed={value === id}
+            className={`min-h-10 rounded-full border-2 px-4 text-sm font-semibold transition-colors ${
+              value === id ? "border-accent bg-accent/5 text-foreground" : "border-border text-muted hover:border-accent/40"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function RoutineList({ routines }: { routines: Routine[] }) {
   if (routines.length === 0) {
     return (
@@ -149,11 +177,13 @@ function RoutineList({ routines }: { routines: Routine[] }) {
 export function Roadmap({ stages, checklist, routines, guideLinks }: Props) {
   const stageId = stageStore.useValue();
   const done = parseDone(checklistStore.useValue());
+  const staff = staffStore.useValue();
   const [skipped, setSkipped] = useState<string[]>([]);
 
   const stageIndex = stages.findIndex((stage) => stage.id === stageId);
   const stage = stages[stageIndex];
-  const steps = stage ? stepsForStage(stage, checklist) : [];
+  const stageSteps = stage ? stepsForStage(stage, checklist) : [];
+  const steps = staff === "chua" ? withoutStaffSteps(stageSteps) : stageSteps;
   const doneCount = countDone(steps, done);
   const current = nextStep(steps, done, skipped);
   const followingStage = stages[stageIndex + 1];
@@ -193,9 +223,22 @@ export function Roadmap({ stages, checklist, routines, guideLinks }: Props) {
       {stage && (
         <div className="mt-8">
           <p className="text-sm font-semibold text-foreground">{stage.goal}</p>
+          {hasStaffSteps(stageSteps) && <StaffQuestion value={staff} onChange={(value) => staffStore.write(value)} />}
 
           {stage.checklist_stages.length === 0 ? (
             <div className="mt-4">
+              <Link
+                href="/so-thu-chi"
+                className="mb-5 flex items-center gap-3 rounded-2xl border-2 border-accent bg-accent/5 p-4 transition-colors hover:bg-accent/10"
+              >
+                <span className="text-3xl" aria-hidden>
+                  📒
+                </span>
+                <span>
+                  <span className="block text-base font-bold text-foreground">Ghi sổ hôm nay</span>
+                  <span className="block text-xs leading-relaxed text-muted">Bán được bao nhiêu, chi bao nhiêu, ai còn nợ. Ghi ngay trên điện thoại.</span>
+                </span>
+              </Link>
               <p className="mb-4 text-sm text-muted">Các việc lặp lại. Làm đều là sổ sách gọn.</p>
               <RoutineList routines={routines} />
             </div>
@@ -287,7 +330,7 @@ export function Roadmap({ stages, checklist, routines, guideLinks }: Props) {
         <h2 className="mb-3 text-base font-bold text-foreground">Công cụ và hỗ trợ</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           {[
-            { href: "/cong-cu#so-thu-chi", icon: "📒", title: "Sổ thu chi (Excel)", desc: "Tải về, ghi tiền vào, tiền ra mỗi ngày." },
+            { href: "/so-thu-chi", icon: "📒", title: "Sổ thu chi", desc: "Ghi tiền vào, tiền ra ngay trên điện thoại. Xuất Excel khi cần." },
             { href: "/cong-cu#thao-tac", icon: "🖱️", title: "Từng cú nhấp chuột", desc: "Thao tác trên các cổng nhà nước." },
             { href: "/can-giup", icon: "🙋", title: "Cần người giúp?", desc: "Gửi yêu cầu, chúng tôi kết nối người hỗ trợ." },
           ].map((tool) => (
