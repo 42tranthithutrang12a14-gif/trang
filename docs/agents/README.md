@@ -61,6 +61,7 @@ Không agent nào sửa file của agent kia.
 | Phần | Trang | Nội dung | Code |
 | --- | --- | --- | --- |
 | Lộ trình | `/lo-trinh` | `src/content/lo-trinh.json` (giai đoạn, việc định kỳ); việc của 2 giai đoạn đầu lấy từ `tu-0-den-1.json` | `src/lib/lo-trinh.ts`, `src/app/(public)/lo-trinh/` |
+| Sổ thu chi trên web | `/so-thu-chi` | Dùng chung `so-ke-toan.json`; sổ của người dùng lưu trong trình duyệt | `src/lib/so-thu-chi/`, `src/app/(public)/so-thu-chi/`, `src/app/api/so-thu-chi/xlsx/route.ts` (xem `ke-hoach-de-dung.md`) |
 | Sổ thu chi Excel | `/cong-cu`, tải ở `/tai-ve/so-thu-chi.xlsx` | `src/content/so-ke-toan.json` (nhóm thu chi, cách dùng, ví dụ) | `src/lib/so-ke-toan.ts` (dựng bằng exceljs 13 trang: Hướng dẫn, Ghi thế nào, Thiết lập, Nhật ký thu chi, Kiểm tra, Tổng hợp, Công nợ, S1–S4, thuế TNDN theo %, thuế TNCN) |
 | Thao tác từng cú nhấp chuột | `/thao-tac/<slug>` | `src/content/thao-tac.json`, ảnh trong `public/thao-tac/<slug>/` | `src/lib/thao-tac.ts`, `src/app/(public)/thao-tac/` |
 
@@ -75,6 +76,8 @@ Mọi nội dung mới đều là "draft". Sửa nội dung thì sửa file JSON
 - `npm test` có hai file cho sổ. `tests/so-ke-toan.test.ts` kiểm cấu trúc (nhóm, Kiểu, danh sách chọn, khóa ô, công thức, nguồn pháp lý). `tests/so-ke-toan-tinh-lai.test.ts` điền sổ, cho LibreOffice tính lại, rồi so cả 12 tháng và cả năm với mô hình tính độc lập trong `tests/helpers/ledger-recalc.ts`; kịch bản nằm ở `tests/helpers/ledger-scenarios.ts` (năm GTGT khấu trừ, năm GTGT trực tiếp, bảng 25 lỗi cố ý, lỗi trang Thiết lập, năm 2.900 dòng). Test tự bỏ qua nếu máy không có LibreOffice (`soffice`). Thêm Kiểu, cột hoặc công thức mới thì thêm kịch bản và phép so tương ứng.
 - Muốn xem file: `npm run tao-so -- <đường dẫn>.xlsx`.
 - Phân tích lỗ hổng của sổ cũ, vấn đề theo từng loại hàng, việc sổ chưa làm: `docs/agents/phan-tich-so-thu-chi.md` (do phiên chính viết, không agent nào sửa).
+- Sổ trên web dùng bộ tính `src/lib/so-thu-chi/engine.ts`, cùng luật với file Excel; kế hoạch, quyết định, việc chưa làm, cấu trúc code: `docs/agents/ke-hoach-de-dung.md` (phiên chính viết).
+- Kết quả NC-047 đến NC-055 (tra ngày 2026-12-29) đã đưa vào `so-ke-toan.json` ngày 2026-12-29; todo còn lại của sổ nằm ở `todo_for_reviewer` trong file đó.
 
 ### Ảnh minh họa cho thao tác
 
@@ -84,7 +87,7 @@ Mọi nội dung mới đều là "draft". Sửa nội dung thì sửa file JSON
 
 ## Hiện trạng đã biết
 
-- `npm test`: 83/83 qua (1 test cần LibreOffice).
+- `npm test`: 120+ test qua (nhiều test cần LibreOffice; máy không có thì tự bỏ qua).
 - `npm run lint`: 15 vấn đề có sẵn (6 lỗi ở dieu-khoan, ket-qua, kham, rieng-tu).
 - Mạng của môi trường "trang" mở các cổng chính thức trong `src/content/official_sources.json`. Trang ngoài danh sách sẽ bị chặn. `thuedientu.gdt.gov.vn` và `hoadondientu.gdt.gov.vn` chưa được mở.
 
