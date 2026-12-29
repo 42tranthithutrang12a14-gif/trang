@@ -23,8 +23,8 @@ export default function DieuKhoanPage() {
           <h2 className="text-lg font-semibold mb-2">2. Mục đích và giới hạn</h2>
           <p className="text-sm leading-relaxed text-muted">
             App cung cấp thông tin tham khảo về thuế, kế toán và pháp lý cho doanh nghiệp siêu nhỏ
-            tại Việt Nam. Thông tin trong App đã được kế toán viên có chứng chỉ hành nghề rà soát
-            nhưng không phải dịch vụ kế toán, dịch vụ làm thủ tục về thuế, hay tư vấn pháp lý.
+            tại Việt Nam. Thông tin trong App chưa được người có chứng chỉ hành nghề rà soát
+            và không phải dịch vụ kế toán, dịch vụ làm thủ tục về thuế, hay tư vấn pháp lý.
           </p>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             Với trường hợp cụ thể của doanh nghiệp bạn, hãy đối chiếu với văn bản gốc còn hiệu lực

@@ -1,3 +1,4 @@
+import { DraftBanner } from "@/components/draft-banner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import loTrinhJson from "@/content/lo-trinh.json";
@@ -25,11 +26,7 @@ export default function LoTrinhPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      {showsUnpublished && (
-        <div className="mb-6 rounded-lg border-2 border-red-500 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700">
-          Nội dung mẫu chưa xác minh — chỉ dùng để thử nghiệm
-        </div>
-      )}
+      {showsUnpublished && <DraftBanner />}
 
       <div className="mb-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Lộ trình</p>

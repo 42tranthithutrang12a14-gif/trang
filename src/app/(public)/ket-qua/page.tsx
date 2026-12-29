@@ -1,5 +1,6 @@
 "use client";
 
+import { DraftBanner } from "@/components/draft-banner";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -135,11 +136,7 @@ export default function KetQuaPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      {CONTENT_PREVIEW && (
-        <div className="mb-6 rounded-lg border-2 border-red-500 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700">
-          Nội dung mẫu chưa xác minh — chỉ dùng để thử nghiệm
-        </div>
-      )}
+      {CONTENT_PREVIEW && <DraftBanner />}
 
       {/* Summary header */}
       <div className="mb-8 text-center">
@@ -297,7 +294,7 @@ export default function KetQuaPage() {
           <p className="text-3xl mb-3">🔍</p>
           <p className="font-semibold text-foreground mb-2">Nội dung đang được xác minh</p>
           <p className="text-sm text-muted max-w-sm mx-auto">
-            Cơ sở dữ liệu pháp lý đang được kế toán viên có chứng chỉ rà soát.
+            Cơ sở dữ liệu pháp lý đang được đối chiếu với văn bản gốc.
             Kết quả đầy đủ sẽ hiển thị sau khi nội dung được xác nhận.
           </p>
           <div className="mt-5">

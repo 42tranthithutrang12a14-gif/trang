@@ -13,8 +13,8 @@ export default function MienTruPage() {
       <div className="rounded-xl border-2 border-warning/40 bg-warning-bg p-5 mb-8">
         <p className="text-sm font-semibold text-warning mb-1">Lưu ý quan trọng</p>
         <p className="text-sm leading-relaxed text-foreground">
-          Sổ tay DN Siêu nhỏ cung cấp thông tin tham khảo đã được kế toán viên có chứng chỉ hành
-          nghề rà soát. Đây <strong>không phải</strong> dịch vụ kế toán, dịch vụ làm thủ tục về
+          Sổ tay DN Siêu nhỏ cung cấp thông tin tham khảo, chưa được người có chứng chỉ hành nghề
+          rà soát. Đây <strong>không phải</strong> dịch vụ kế toán, dịch vụ làm thủ tục về
           thuế hay tư vấn pháp lý.
         </p>
       </div>

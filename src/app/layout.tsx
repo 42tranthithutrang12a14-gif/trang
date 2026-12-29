@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s — Sổ tay DN Siêu nhỏ",
   },
   description:
-    "Biết ngay công ty bạn đang thiếu gì về thuế và pháp lý. Trả lời 23 câu hỏi trong 5 phút. Nhận danh sách việc cần làm và lịch hạn nộp của riêng công ty bạn. Miễn phí.",
+    "Ghi tiền bán hàng, tiền chi, công nợ ngay trên điện thoại. Biết việc nào cần làm trước. Hiểu thuế bằng tiếng người. Miễn phí, dữ liệu nằm trên máy bạn.",
   openGraph: {
     locale: "vi_VN",
     type: "website",

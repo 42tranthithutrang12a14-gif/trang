@@ -8,12 +8,15 @@ export function SiteFooter() {
           <div>
             <p className="font-semibold text-foreground">Sổ tay DN Siêu nhỏ</p>
             <p className="mt-1 text-sm text-muted">
-              Thông tin tham khảo đã được kế toán viên rà soát — không phải dịch vụ kế toán hay tư vấn pháp lý.
+              Thông tin tham khảo, chưa được người có chứng chỉ hành nghề rà soát. Không phải dịch vụ kế toán hay tư vấn pháp lý.
             </p>
           </div>
           <nav className="flex flex-wrap gap-4 text-sm text-muted">
+            <Link href="/so-thu-chi" className="hover:text-foreground transition-colors">
+              Sổ thu chi
+            </Link>
             <Link href="/lo-trinh" className="hover:text-foreground transition-colors">
-              Lộ trình
+              Việc cần làm
             </Link>
             <Link href="/bat-dau" className="hover:text-foreground transition-colors">
               Khung tư duy
@@ -36,7 +39,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="mt-6 text-xs text-muted/70">
-          Sổ tay DN Siêu nhỏ cung cấp thông tin tham khảo đã được kế toán viên rà soát.
+          Sổ tay DN Siêu nhỏ cung cấp thông tin tham khảo, chưa được người có chứng chỉ hành nghề rà soát.
           Đây không phải dịch vụ kế toán, dịch vụ làm thủ tục về thuế hay tư vấn pháp lý.
           Với trường hợp cụ thể, hãy đối chiếu văn bản gốc hoặc hỏi người có chứng chỉ hành nghề.
         </p>

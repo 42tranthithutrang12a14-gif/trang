@@ -1,3 +1,4 @@
+import { DraftBanner } from "@/components/draft-banner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import tu0Den1Json from "@/content/tu-0-den-1.json";
@@ -32,11 +33,7 @@ export default function Tu0Den1Page() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      {showsUnpublished && (
-        <div className="mb-6 rounded-lg border-2 border-red-500 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700">
-          Nội dung mẫu chưa xác minh — chỉ dùng để thử nghiệm
-        </div>
-      )}
+      {showsUnpublished && <DraftBanner />}
 
       <div className="mb-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Từ 0 - đến 1</p>

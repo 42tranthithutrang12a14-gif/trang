@@ -1,3 +1,4 @@
+import { DraftBanner } from "@/components/draft-banner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import obligationRules from "@/content/rules/obligation_rules.json";
@@ -58,11 +59,7 @@ export default function ThuVienPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      {CONTENT_PREVIEW && (
-        <div className="mb-6 rounded-lg border-2 border-red-500 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700">
-          Nội dung mẫu chưa xác minh — chỉ dùng để thử nghiệm
-        </div>
-      )}
+      {CONTENT_PREVIEW && <DraftBanner />}
 
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-foreground">Thư viện hướng dẫn</h1>
@@ -90,8 +87,8 @@ export default function ThuVienPage() {
             Nội dung đang được biên soạn
           </h2>
           <p className="text-sm leading-relaxed text-muted max-w-sm mx-auto">
-            Thư viện hướng dẫn đang được kế toán viên có chứng chỉ rà soát và xác minh.
-            Nội dung sẽ được đăng theo từng phần sau khi được xác nhận.
+            Thư viện hướng dẫn đang được soạn từ văn bản của cơ quan nhà nước.
+            Nội dung sẽ được đăng theo từng phần sau khi đối chiếu với văn bản gốc.
           </p>
           <div className="mt-6">
             <Link
@@ -135,8 +132,8 @@ export default function ThuVienPage() {
       <div className="mt-10 rounded-xl border border-border bg-surface p-5">
         <p className="text-xs font-semibold text-foreground mb-1">Về nội dung thư viện</p>
         <p className="text-xs leading-relaxed text-muted">
-          Mọi nội dung pháp lý được kế toán viên có chứng chỉ hành nghề rà soát và đối chiếu với
-          văn bản gốc trước khi đăng. Thông tin mang tính tham khảo — không thay thế tư vấn chuyên nghiệp.
+          Nội dung pháp lý chỉ được đăng chính thức sau khi đối chiếu với văn bản gốc. Thông tin mang
+          tính tham khảo, chưa được người có chứng chỉ hành nghề rà soát, không thay thế tư vấn chuyên nghiệp.
         </p>
       </div>
     </div>

@@ -94,7 +94,7 @@ export default function KhungPhapLyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       {CONTENT_PREVIEW && isDraft && (
-        <div className="mb-6 rounded-lg border-2 border-red-500 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700">
+        <div className="mb-5 rounded-2xl border border-warning-border bg-warning-bg px-3 py-2 text-center text-xs font-semibold leading-snug text-warning">
           {framework.sample_notice}
         </div>
       )}

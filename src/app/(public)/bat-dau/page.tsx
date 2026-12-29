@@ -1,3 +1,4 @@
+import { DraftBanner } from "@/components/draft-banner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import batDauJson from "@/content/bat-dau.json";
@@ -57,11 +58,7 @@ export default function BatDauPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      {showsUnpublished && (
-        <div className="mb-6 rounded-lg border-2 border-red-500 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700">
-          Nội dung mẫu chưa xác minh — chỉ dùng để thử nghiệm
-        </div>
-      )}
+      {showsUnpublished && <DraftBanner />}
 
       {/* Hero */}
       <div className="mb-10">

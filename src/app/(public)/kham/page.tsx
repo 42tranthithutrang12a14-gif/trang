@@ -1,5 +1,6 @@
 "use client";
 
+import { DraftBanner } from "@/components/draft-banner";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import questions from "@/content/questions.json";
@@ -131,11 +132,7 @@ export default function KhamPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10">
-      {CONTENT_PREVIEW && (
-        <div className="mb-6 rounded-lg border-2 border-red-500 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700">
-          Nội dung mẫu chưa xác minh — chỉ dùng để thử nghiệm
-        </div>
-      )}
+      {CONTENT_PREVIEW && <DraftBanner />}
 
       {/* Progress */}
       <div className="mb-6">

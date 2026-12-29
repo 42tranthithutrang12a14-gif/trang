@@ -1,3 +1,4 @@
+import { DraftBanner } from "@/components/draft-banner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ledgerJson from "@/content/so-ke-toan.json";
@@ -22,11 +23,7 @@ export default function CongCuPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      {showsUnpublished && (
-        <div className="mb-6 rounded-lg border-2 border-red-500 bg-red-50 px-4 py-3 text-center text-sm font-semibold text-red-700">
-          Nội dung mẫu chưa xác minh — chỉ dùng để thử nghiệm
-        </div>
-      )}
+      {showsUnpublished && <DraftBanner />}
 
       <div className="mb-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-2">Công cụ</p>
@@ -53,35 +50,48 @@ export default function CongCuPage() {
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl border border-warning/40 bg-warning-bg px-4 py-3 text-xs leading-relaxed text-foreground">
-            {ledger.notice}
-          </div>
-
-          <div className="mt-5 flex flex-wrap items-center gap-3">
+          <div className="mt-5 grid gap-3">
+            <Link
+              href="/so-thu-chi"
+              className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-accent-dark"
+            >
+              📱 Dùng ngay trên web (điện thoại, máy tính)
+            </Link>
             <a
               href="/tai-ve/so-thu-chi.xlsx"
               download={ledger.file_name}
-              className="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+              className="flex min-h-12 items-center justify-center rounded-xl border-2 border-accent/40 bg-surface px-6 py-3 text-center text-sm font-semibold text-accent transition-colors hover:border-accent"
             >
-              ⬇ Tải sổ thu chi (Excel)
+              ⬇ Tải file Excel trống ({ledger.sheets.length} trang)
             </a>
-            <p className="text-xs text-muted">Mở bằng Excel, Google Sheets hoặc LibreOffice.</p>
           </div>
+          <p className="mt-2 text-xs leading-relaxed text-muted">
+            Sổ trên web dễ dùng hơn: ghi bằng điện thoại, không cần biết Excel. Cần file Excel đầy đủ để đưa kế toán hoặc lưu hồ sơ thì bấm &ldquo;Tải file Excel&rdquo; ở phần Cài đặt của sổ: file có sẵn các dòng bạn đã ghi.
+            File Excel trống dành cho ai quen dùng Excel. Mở bằng Excel, Google Sheets hoặc LibreOffice.
+          </p>
 
-          <h3 className="mt-6 mb-2 text-sm font-bold text-foreground">Dùng thế nào</h3>
-          <ol className="space-y-2">
-            {ledger.how_to_use.map((line, i) => (
-              <li key={i} className="flex gap-3 text-sm text-foreground">
-                <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
-                  {i + 1}
-                </span>
-                <span className="leading-relaxed">{line}</span>
-              </li>
-            ))}
-          </ol>
+          <details className="mt-4 rounded-xl border border-warning/40 bg-warning-bg px-4 py-3">
+            <summary className="cursor-pointer text-sm font-semibold text-foreground">Sổ này khác sổ kế toán theo mẫu thế nào?</summary>
+            <p className="mt-2 text-xs leading-relaxed text-foreground">{ledger.notice}</p>
+          </details>
 
-          <h3 className="mt-6 mb-2 text-sm font-bold text-foreground">Trong file có {ledger.sheets.length} trang</h3>
-          <ul className="space-y-1.5">
+          <details className="mt-3">
+            <summary className="cursor-pointer text-sm font-semibold text-accent">Cách dùng file Excel, từng bước</summary>
+            <ol className="mt-3 space-y-2">
+              {ledger.how_to_use.map((line, i) => (
+                <li key={i} className="flex gap-3 text-sm text-foreground">
+                  <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <span className="leading-relaxed">{line}</span>
+                </li>
+              ))}
+            </ol>
+          </details>
+
+          <details className="mt-3">
+            <summary className="cursor-pointer text-sm font-semibold text-accent">Trong file Excel có {ledger.sheets.length} trang</summary>
+          <ul className="mt-3 space-y-1.5">
             {ledger.sheets.map((sheet) => (
               <li key={sheet.name} className="text-sm leading-relaxed text-muted">
                 <span className="font-semibold text-foreground">{sheet.name}: </span>
@@ -89,8 +99,9 @@ export default function CongCuPage() {
               </li>
             ))}
           </ul>
+          </details>
 
-          <details className="mt-5">
+          <details className="mt-3">
             <summary className="cursor-pointer text-sm font-semibold text-accent">
               Xem {[...ledger.income_groups, ...ledger.expense_groups].filter((group) => group.name).length} nhóm thu, chi có sẵn (bạn sửa và thêm được)
             </summary>
