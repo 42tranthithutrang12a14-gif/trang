@@ -2080,7 +2080,7 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
 - **Cách hiểu, chưa có văn bản nói thẳng:**
   - Đơn giao qua vận chuyển: lúc nào là "chuyển giao quyền sở hữu" tùy điều khoản bán của sàn, hợp đồng. Chưa thấy quy định riêng cho đơn trên sàn.
   - Đơn hoàn, đơn hủy sau khi đã lập hóa đơn: lập hóa đơn điều chỉnh (Thông tư 91/2026 Điều 10 khoản 5 điểm c.1, xem NC-047).
-  - Phí sàn: lấy hóa đơn của sàn để tính chi phí và khấu trừ GTGT. Nghị định 254/2026 Điều 9 khoản 4 điểm a cho dịch vụ thương mại điện tử lập hóa đơn khi đối soát xong, chậm nhất ngày 07 tháng sau. Sàn ở nước ngoài, không có hóa đơn Việt Nam: xem NC-056.
+  - Phí sàn: lấy hóa đơn của sàn để tính chi phí và khấu trừ GTGT. Nghị định 254/2026 Điều 9 khoản 4 điểm a cho dịch vụ thương mại điện tử lập hóa đơn khi đối soát xong, chậm nhất ngày 07 tháng sau. Sàn ở nước ngoài, không có hóa đơn Việt Nam: xem NC-055.
 - **Chưa đọc:** Điều 4 khoản 5 Luật Thuế GTGT 48/2024 bản đã sửa (Nghị định 252 dẫn tới); thông tư hướng dẫn hồ sơ khấu trừ của Nghị định 252.
 - **Nguồn:** Nghị định 252/2026 (PDF Công báo https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469958-1784169386_v1_1784170386_signed.pdf); Nghị định 68/2026 (PDF Công báo https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469047-1773796836_v1_1773803477_signed.pdf); Nghị định 117/2025 (PDF https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/6/117-ndcp.signed.pdf). Ngày mở 2026-12-29. Các PDF nằm ở máy chủ lưu file; khi đưa vào `legal_basis` cần tìm trang văn bản trên vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
 - **Đề xuất cho sổ/app:**
@@ -2274,6 +2274,37 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
   - Nhắc hạn: 31/01 (thông báo doanh thu), 31/7 (hộ mới), cuối tháng đầu quý, 31/3 (quyết toán cách 2).
   - Thanh theo dõi doanh thu lũy kế, cảnh báo khi gần 01 tỷ.
   - **Không ghi ngưỡng 500 triệu hay 200 triệu.** Nhiều bài trên mạng còn dùng số cũ.
+
+### NC-055 — Mua dịch vụ của nhà cung cấp nước ngoài (quảng cáo Facebook, Google, phần mềm trên mạng)
+
+- **Trạng thái:** đã đọc văn bản gốc. Một phần là **cách hiểu**, nhất là DN tính GTGT trực tiếp. Rủi ro cao: nên hỏi cơ quan thuế hoặc kế toán trước khi áp dụng, vì văn bản không nói thẳng từng trường hợp.
+- **Liên quan:** NC-049 (bán qua sàn).
+- **Kết luận cho người dùng:**
+  1. **DN tính GTGT theo khấu trừ**, mua dịch vụ qua sàn hoặc nền tảng số: DN phải khấu trừ, nộp thay GTGT và TNDN. Thời điểm là khi trả tiền. Khai từng lần; nhiều lần trong tháng thì khai theo tháng.
+  2. Nhà cung cấp nước ngoài có thể tự đăng ký, tự khai thuế ở Việt Nam. Nếu doanh nghiệp Việt Nam loại khấu trừ hoặc sàn đã nộp thay toàn bộ, họ không phải đăng ký.
+  3. **DN tính GTGT trực tiếp:** quy định khấu trừ ở NĐ 252 Điều 43 khoản 3 không nêu loại này. Hỏi trước xem nhà cung cấp đã tự nộp thuế tại Việt Nam chưa (cách hiểu).
+  4. Mức tham khảo khi nộp thay: GTGT 10% cho dịch vụ nước ngoài qua nền tảng số; TNDN 5% trên doanh thu cho dịch vụ (tiền bản quyền 10%). Phần mềm, dịch vụ phần mềm không chịu GTGT.
+  5. Tính vào chi phí được trừ: khoản chi phục vụ kinh doanh, có hóa đơn hoặc chứng từ, trả không dùng tiền mặt khi từ 05 triệu đồng.
+  6. Thuế TNDN nộp thay chỉ được trừ khi hợp đồng thỏa thuận giá nhà cung cấp nhận **chưa gồm** thuế này.
+  7. Muốn khấu trừ GTGT đầu vào: giữ chứng từ nộp thuế thay.
+- **Trích:**
+  - NĐ 252/2026 Điều 43 khoản 3 (Công báo số 401, khoảng trang 80): "Tổ chức kinh doanh tại Việt Nam áp dụng phương pháp khấu trừ thuế giá trị gia tăng khi mua hàng hóa, dịch vụ của nhà cung cấp nước ngoài... trên nền tảng thương mại điện tử có trách nhiệm" khấu trừ, nộp thay.
+  - NĐ 252 Điều 40 khoản 1 (trang 76), Điều 44 (trang 80–81), Điều 45 khoản 3 (trang 82).
+  - Luật GTGT (VBHN 114) Điều 9 khoản 3: thuế suất 10% "bao gồm cả dịch vụ được các nhà cung cấp nước ngoài... cung cấp... qua kênh thương mại điện tử và các nền tảng số". Điều 5 khoản 21: phần mềm.
+  - NĐ 320/2025 Điều 12 khoản 3 (trang PDF 44): "Dịch vụ: 5%"; "Tiền bản quyền: 10%".
+  - TT 20/2026 Điều 7 (trang PDF 10 trở đi): thuế TNDN của nhà thầu nước ngoài, gồm kinh doanh trên nền tảng số; có trường hợp bên Việt Nam khai, nộp thay.
+  - NĐ 320 Điều 9 khoản 1 (trang PDF 21–22): điều kiện chi phí được trừ. Điều 10 (khoản về thuế): thuế nộp thay nhà thầu chỉ được trừ theo điều kiện nêu ở điểm 6.
+  - TT 69/2025 Điều 6: chứng từ nộp thuế thay để khấu trừ GTGT đầu vào.
+- **Cách hiểu / còn mở:**
+  - Mức 10% có được giảm còn 8% trong năm 2026 hay không: **chưa xác minh**.
+  - Phí quảng cáo là "dịch vụ" (5%) hay "bản quyền" (10%), phí thuê phần mềm xếp loại nào: chưa thấy câu trả lời rõ.
+  - Chưa kiểm tra danh sách nhà cung cấp nước ngoài đã đăng ký thuế trên cổng của cơ quan thuế.
+  - Hiệp định tránh đánh thuế hai lần có thể làm khác mức TNDN.
+- **Nguồn:** NĐ 252/2026 https://congbaocdn.chinhphu.vn/180507251028987904/2026/7/16/469958-1784169386_v1_1784170386_signed.pdf ; TT 20/2026 https://vanban.chinhphu.vn/?pageid=27160&docid=217191&classid=1 ; NĐ 320/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=216219&classid=1 ; VBHN 114 https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-114-vbhn-vpqh-469597.htm ; TT 69/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=214417 (mở ngày 2026-12-29).
+- **Đề xuất cho sổ/app:**
+  - Sổ chi thêm ô "Mua của nhà cung cấp nước ngoài?".
+  - Nếu có: nhắc "Giữ invoice và sao kê. Kiểm tra: ai nộp thuế nhà thầu?".
+  - Không tự tính thuế nộp thay trong app khi các điểm còn mở chưa rõ.
 
 ## Cần chủ dự án quyết
 
