@@ -2168,6 +2168,38 @@ Chỉ agent Nghiên cứu ghi file này. Agent Biên tập đọc để làm.
   - Cột doanh thu: "Tổng tiền trên hóa đơn (đã trừ chiết khấu ghi trên hóa đơn)".
   - Nhắc: "Bán nhiều loại thì ghi riêng từng loại. Không tách được sẽ bị tính tỷ lệ cao nhất."
 
+### NC-052 — Hàng tồn kho, tài sản: tổn thất được trừ, giá xuất kho, tiêu chuẩn tài sản cố định và công cụ, dụng cụ
+
+- **Trạng thái:** đã đọc văn bản gốc. **Cần tra lại ngay đầu năm 2027:** Thông tư 45/2013/TT-BTC (tài sản cố định) chỉ áp dụng không quá 31/12/2026. Chưa tìm thấy văn bản thay thế (tìm 2026-12-29).
+- **Kết luận cho người dùng:**
+  1. Hàng hư hỏng, hết hạn, lỗi thời, không còn dùng được mà đem hủy: được tính vào chi phí, nếu đủ hồ sơ.
+  2. Hồ sơ hủy hàng: quyết định hủy, biên bản kiểm kê (nguyên nhân, loại, số lượng, giá trị, cách xử lý), quyết định lập hội đồng hủy, quyết định xử lý của hội đồng.
+  3. Mất do thiên tai, dịch bệnh, hỏa hoạn, tai nạn bất ngờ: được trừ phần không được bồi thường. Cần biên bản kiểm kê và bảng kê xuất nhập tồn hàng bị tổn thất, kèm chứng từ bảo hiểm, bồi thường nếu có.
+  4. Hao hụt lặt vặt, mất cắp: chưa thấy quy định riêng trong Điều 9, 10 NĐ 320. Đừng tự coi là được trừ (cách hiểu).
+  5. DN siêu nhỏ theo TT 132 tính giá xuất kho theo **bình quân gia quyền cả kỳ**.
+  6. Đến hết 31/12/2026, tài sản cố định phải đủ cả ba: chắc chắn có lợi ích kinh tế; dùng trên 1 năm; nguyên giá từ **30 triệu đồng** trở lên.
+  7. Đồ dùng không đủ tiêu chuẩn đó là công cụ, dụng cụ: phân bổ dần vào chi phí, tối đa 03 năm.
+  8. Khấu hao chỉ được trừ khi tài sản dùng cho kinh doanh, có giấy tờ sở hữu (trừ thuê tài chính) và được ghi sổ. Ô tô chở người từ 9 chỗ trở xuống: phần khấu hao trên 1,6 tỷ đồng/xe không được trừ (trừ xe dùng cho kinh doanh vận tải, du lịch, khách sạn, lái thử).
+- **Trích:**
+  - NĐ 320/2025 Điều 9, điểm g (trang PDF 25): "Phần giá trị tổn thất do thiên tai, dịch bệnh và trường hợp bất khả kháng khác không được bồi thường"; gồm "thảm họa, hỏa hoạn, tai nạn bất ngờ".
+  - NĐ 320 Điều 9, điểm i, tiết i17 và i18 (trang PDF 26–27): chi phí hủy hàng tồn kho hư hỏng, hết hạn, lỗi thời; chi phí hủy tài sản hư hỏng.
+  - TT 20/2026/TT-BTC Điều 4 (trang PDF 4–7): hồ sơ tổn thất (khoản 7), hủy hàng (khoản 9 điểm g), hủy tài sản (điểm h).
+  - TT 132/2018 phần tài khoản 152, mục 1.6 (trang PDF 32): "doanh nghiệp áp dụng phương pháp bình quân gia quyền cả kỳ".
+  - TT 45/2013 Điều 3 khoản 1: "Có thời gian sử dụng trên 1 năm trở lên"; "có giá trị từ 30.000.000 đồng (Ba mươi triệu đồng) trở lên".
+  - NĐ 320 Điều 10 khoản 6, tiết d2 (trang PDF 30): công cụ, dụng cụ "được phân bổ dần vào chi phí... nhưng tối đa không quá 03 năm".
+  - QĐ 1760/QĐ-BTC ngày 04/7/2026, Điều 1 (trang PDF 2, đối chiếu ảnh): TT 45/2013 và TT 48/2019 (dự phòng giảm giá hàng tồn kho, nợ khó đòi) áp dụng "cho đến khi có văn bản thay thế, bãi bỏ nhưng không quá ngày 31/12/2026".
+- **Cách hiểu / còn mở:**
+  - Giá xuất kho theo TT 132 nằm trong phần dành cho DN nộp TNDN theo thu nhập tính thuế. DN nộp theo tỷ lệ % doanh thu không dùng phần này (cách hiểu).
+  - Từ 01/01/2027: ngưỡng tài sản cố định và cách khấu hao chưa chắc. Có dự thảo thông tư mới, nghe nói định bỏ ngưỡng 30 triệu (nguồn không chính thức, **không dùng**).
+  - Bản TT 45 đã đọc là bản gốc 2013. Chưa đọc từng thông tư sửa đổi để xác nhận Điều 3 không đổi.
+  - Chưa tra quy định bắt buộc kiểm kê cuối năm trong Luật Kế toán.
+- **Nguồn:** NĐ 320/2025 https://vanban.chinhphu.vn/?pageid=27160&docid=216219&classid=1 ; TT 20/2026 https://vanban.chinhphu.vn/?pageid=27160&docid=217191&classid=1 ; TT 132/2018 https://vanban.chinhphu.vn/?pageid=27160&docid=196286&classid=1 ; TT 45/2013 https://congbao.chinhphu.vn/van-ban/thong-tu-so-45-2013-tt-btc-4118.htm ; QĐ 1760/QĐ-BTC https://vanban.chinhphu.vn/?classid=2&docid=218751&pageid=27160 (mở ngày 2026-12-29).
+- **Đề xuất cho sổ/app:**
+  - Thêm sổ "Kho": ngày, mặt hàng, nhập (lượng, tiền), xuất (lượng), tồn; giá xuất bình quân cả kỳ.
+  - Thêm ô kiểm tra "Hàng hỏng, hết hạn: đã lập biên bản và hội đồng hủy chưa?".
+  - Danh sách tài sản: nguyên giá, ngày dùng, số năm phân bổ. Gợi ý: "từ 30 triệu và dùng trên 1 năm → tài sản cố định (quy định đến hết 2026)".
+  - Không gắn cứng con số 30 triệu vào phép tính cho năm 2027 trước khi có văn bản mới.
+
 ## Cần chủ dự án quyết
 
 - Mạng của môi trường "trang" chặn các máy chủ chứa toàn văn PDF: `datafiles.chinhphu.vn` (PDF của vanban.chinhphu.vn), `congbaocdn.chinhphu.vn` và `g7.cdnchinhphu.vn` (PDF của Công báo). Không có các máy chủ này thì agent Nghiên cứu không trích được điều, khoản, nên không mục nào lên được "đã xác minh". Đề xuất: thêm ba tên miền này vào danh sách cho phép của môi trường. Chúng chỉ là nơi lưu file của hai cổng đã có trong `official_sources.json`; URL dẫn nguồn trong nội dung vẫn dùng trang vanban.chinhphu.vn hoặc congbao.chinhphu.vn.
