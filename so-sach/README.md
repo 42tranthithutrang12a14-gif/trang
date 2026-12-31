@@ -53,7 +53,6 @@ Chi tiết từng dòng hàng của các khách sau đã mất khi thư mục t�
 còn số tổng trong `khach-hang.json`. Khi có lại phiếu gốc thì bổ sung vào `data/`:
 
 - Chị Tình — 104 dòng (14/08–30/11/2026)
-- Anh Hoan 1 — 2 dòng (19/10/2026)
-- Anh Hoan 2 — 31 dòng (02/11–11/11/2026)
+
 - Hoàng Nhật Khanh — 8 đơn (08–09/2026)
 - Hiệp Phát — hoá đơn GTGT 12 dòng (11/2026)

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8" />
+<title>Phiếu mua hàng — Anh Hoan</title>
+<style>
+  :root { --navy:#1D3A57; --navy-soft:#4A6580; --accent:#DD7A3E; }
+  .letterhead { margin-bottom:10px; }
+  .lh-main { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+  .lh-brand { display:flex; align-items:center; gap:14px; }
+  .logo { width:62px; height:62px; flex:0 0 62px; }
+  .lh-names { font-family:"Liberation Sans",Arial,"DejaVu Sans",sans-serif; }
+  .brand-name { font-size:21pt; font-weight:bold; color:var(--navy); letter-spacing:.5px; line-height:1.05; }
+  .brand-full { font-size:7.8pt; color:var(--navy-soft); letter-spacing:.5px; margin-top:3px; text-transform:uppercase; }
+  .brand-spec { font-size:8.2pt; color:#333; margin-top:5px; }
+  .brand-spec .dot { color:var(--accent); font-weight:bold; }
+  .lh-contact { font-family:"Liberation Sans",Arial,"DejaVu Sans",sans-serif; font-size:8.4pt; color:#333; text-align:right; line-height:1.55; white-space:nowrap; padding-top:2px; }
+  .lh-contact b { color:var(--navy); font-size:9pt; }
+  .lh-contact .lbl { color:#6B7A88; }
+  .lh-contact .email { color:var(--navy); margin-top:2px; }
+  .lh-rule { height:2.5px; background:var(--navy); margin:8px 0 0; position:relative; }
+  .lh-rule::after { content:""; position:absolute; left:0; top:0; bottom:0; width:92px; background:var(--accent); }
+  .lh-foot { font-family:"Liberation Sans",Arial,"DejaVu Sans",sans-serif; display:flex; justify-content:space-between; font-size:8pt; color:#56636E; padding-top:4px; }
+  @page { size:A4; margin:11mm; }
+  * { box-sizing:border-box; }
+  body { font-family:"Times New Roman",Times,serif; font-size:12.5pt; color:#000; margin:0; }
+  h1.title { text-align:center; font-size:18pt; margin:8px 0 8px; color:var(--navy); }
+  .info-row { display:flex; margin-bottom:6px; }
+  .info-row .col1 { flex:0 0 52%; } .info-row .col2 { flex:1; }
+  .fill { display:inline-block; border-bottom:1px dotted #000; min-width:160px; }
+  .divider { border-bottom:1px dotted #000; margin:3px 0 8px; }
+  table.goods { width:100%; border-collapse:collapse; margin-bottom:10px; border:1.5px solid #000; }
+  table.goods th, table.goods td { border:1px solid #000; padding:1.5px 6px; font-size:9.4pt; }
+  table.goods th { background:var(--navy); color:#fff; border-color:var(--navy); font-weight:bold; text-align:center; }
+  table.goods td.num { text-align:right; }
+  table.goods td.center { text-align:center; }
+  table.goods td.ct { font-size:8.2pt; color:#36495C; white-space:nowrap; }
+  table.goods tr.total td { font-weight:bold; font-size:10.5pt; }
+  table.goods tr.total td.label { text-align:right; }
+  table.goods tr.sub td { background:#F4F7FA; font-size:10pt; }
+  table.goods tr.grand td { font-size:12pt; background:#EEF2F6; }
+  .amount-words { font-weight:bold; font-style:italic; color:var(--navy); margin:0 0 6px; }
+  .note-line { margin-bottom:6px; font-size:11pt; }
+  .signatures { display:flex; margin-top:16px; }
+  .signatures .sig { flex:1; text-align:center; }
+  .signatures .sig .role { font-weight:bold; }
+  .signatures .sig .hint { font-style:italic; font-size:10.5pt; }
+</style></head><body>
+  <div class="letterhead">
+    <div class="lh-main">
+      <div class="lh-brand">
+        <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="100" height="100" rx="24" fill="#1D3A57"/>
+          <path d="M50 24 L85 78 L70 78 L50 48 L30 78 L15 78 Z" fill="#FFFFFF"/>
+          <path d="M50 53 L68 78 L32 78 Z" fill="#DD7A3E"/>
+        </svg>
+        <div class="lh-names">
+          <div class="brand-name">ĐẠI LOAN GIA</div>
+          <div class="brand-full">Công ty TNHH Thương mại Dịch vụ Vật liệu Xây dựng</div>
+          <div class="brand-spec">Gạch lát <span class="dot">•</span> Thiết bị vệ sinh, thiết bị ống nước <span class="dot">•</span> Máy năng lượng mặt trời</div>
+        </div>
+      </div>
+      <div class="lh-contact">
+        <div><span class="lbl">Ms. Trang</span> &nbsp;<b>0382 743 844</b></div>
+        <div><span class="lbl">Ms. Loan</span> &nbsp;<b>0395 933 247</b></div>
+        <div><span class="lbl">Tư vấn – xây dựng, Mr. Đại</span> &nbsp;<b>0987 616 055</b></div>
+        <div class="email">dailoangia@gmail.com</div>
+      </div>
+    </div>
+    <div class="lh-rule"></div>
+    <div class="lh-foot">
+      <span>Địa điểm kinh doanh: 373 - 374, Khu phố 4, Phường Hố Nai, Thành phố Đồng Nai</span>
+      <span>MST: 3604042449</span>
+    </div>
+  </div>
+
+  <h1 class="title">PHIẾU MUA HÀNG</h1>
+
+  <div class="info">
+    <div class="info-row">
+      <div class="col1"><b>Khách hàng:</b> ANH HOAN</div>
+      <div class="col2"><b>Từ ngày:</b> 19/10/2026 – 29/12/2026</div>
+    </div>
+    <div class="info-row">
+      <div class="col1"><b>Điện thoại:</b> 091 160 2612</div>
+      <div class="col2"><b>Công trình:</b> Nhà ăn · KCN Giang Điền</div>
+    </div>
+    <div class="divider"></div>
+  </div>
+
+  <table class="goods">
+    <thead><tr>
+      <th style="width:13%">Công trình</th><th style="width:7%">Ngày</th><th style="width:4%">STT</th>
+      <th style="width:31%">Tên mặt hàng</th><th style="width:7%">Đvt</th><th style="width:8%">Số lượng</th>
+      <th style="width:12%">Đơn giá</th><th style="width:15%">Thành tiền</th>
+    </tr></thead><tbody>
+      <tr><td class="center ct">Nhà ăn</td><td class="center">19/10</td><td class="center">1</td><td>Gạch 40x80 (mã 3633)</td><td class="center">m²</td><td class="num">500</td><td class="num">100.000</td><td class="num">50.000.000</td></tr>
+      <tr><td class="center ct">Nhà ăn</td><td class="center">19/10</td><td class="center">2</td><td>Gạch 80x80 (mã 8080)</td><td class="center">m²</td><td class="num">700</td><td class="num">110.000</td><td class="num">77.000.000</td></tr>
+      <tr><td class="center ct">Nhà ăn</td><td class="center">19/10</td><td class="center">3</td><td>Keo dán gạch</td><td class="center">Bao</td><td class="num">40</td><td class="num">170.000</td><td class="num">6.800.000</td></tr>
+      <tr><td class="center ct">Nhà ăn</td><td class="center">29/12</td><td class="center">4</td><td>Ke nêm 1,5</td><td class="center">Bịch</td><td class="num">14</td><td class="num">80.000</td><td class="num">1.120.000</td></tr>
+      <tr><td class="center ct">Nhà ăn</td><td class="center">29/12</td><td class="center">5</td><td>Kìm xiết</td><td class="center">Cái</td><td class="num">2</td><td class="num">65.000</td><td class="num">130.000</td></tr>
+      <tr><td class="center ct">Nhà ăn</td><td class="center">29/12</td><td class="center">6</td><td>Ống 27</td><td class="center">Cây</td><td class="num">9</td><td class="num">54.000</td><td class="num">486.000</td></tr>
+      <tr><td class="center ct">Nhà ăn</td><td class="center">29/12</td><td class="center">7</td><td>Ống 21</td><td class="center">Cây</td><td class="num">1</td><td class="num">33.000</td><td class="num">33.000</td></tr>
+      <tr><td class="center ct">Nhà ăn</td><td class="center">29/12</td><td class="center">8</td><td>Van 21 ren trong</td><td class="center">Cái</td><td class="num">5</td><td class="num">25.000</td><td class="num">125.000</td></tr>
+      <tr class="total sub"><td colspan="7" class="label">Cộng công trình Nhà ăn</td><td class="num">135.694.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">02/11</td><td class="center">9</td><td>Gạch 40x80</td><td class="center">m²</td><td class="num">130</td><td class="num">103.000</td><td class="num">13.390.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">02/11</td><td class="center">10</td><td>Keo dán gạch</td><td class="center">Bao</td><td class="num">12</td><td class="num">170.000</td><td class="num">2.040.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">02/11</td><td class="center">11</td><td>Keo chà ron</td><td class="center">Bịch</td><td class="num">20</td><td class="num">20.000</td><td class="num">400.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">12</td><td>Ống 114</td><td class="center">Cây</td><td class="num">6</td><td class="num">455.000</td><td class="num">2.730.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">13</td><td>Tê 114</td><td class="center">Cái</td><td class="num">2</td><td class="num">90.000</td><td class="num">180.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">14</td><td>Co 114</td><td class="center">Cái</td><td class="num">5</td><td class="num">70.000</td><td class="num">350.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">15</td><td>Lơi 114</td><td class="center">Cái</td><td class="num">5</td><td class="num">60.000</td><td class="num">300.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">16</td><td>Ống 32 nóng</td><td class="center">Cây</td><td class="num">20</td><td class="num">220.000</td><td class="num">4.400.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">17</td><td>Co 32</td><td class="center">Cái</td><td class="num">10</td><td class="num">12.000</td><td class="num">120.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">18</td><td>Tê 32</td><td class="center">Cái</td><td class="num">10</td><td class="num">15.000</td><td class="num">150.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">19</td><td>Lơi 32</td><td class="center">Cái</td><td class="num">10</td><td class="num">12.000</td><td class="num">120.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">20</td><td>Nối 32</td><td class="center">Cái</td><td class="num">10</td><td class="num">10.000</td><td class="num">100.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">21</td><td>Giảm 32 › 25</td><td class="center">Cái</td><td class="num">10</td><td class="num">9.500</td><td class="num">95.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">22</td><td>Ống 25 nóng</td><td class="center">Cây</td><td class="num">1</td><td class="num">160.000</td><td class="num">160.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">23</td><td>Co ren ngoài 25 › 21</td><td class="center">Cái</td><td class="num">5</td><td class="num">65.000</td><td class="num">325.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">24</td><td>Co ren trong 25 › 21</td><td class="center">Cái</td><td class="num">5</td><td class="num">60.000</td><td class="num">300.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">25</td><td>Van 25</td><td class="center">Cái</td><td class="num">5</td><td class="num">235.000</td><td class="num">1.175.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">26</td><td>Ống 90</td><td class="center">Cây</td><td class="num">1</td><td class="num">300.000</td><td class="num">300.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">27</td><td>Co 90</td><td class="center">Cái</td><td class="num">4</td><td class="num">35.000</td><td class="num">140.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">06/11</td><td class="center">28</td><td>Keo dán ống 500g</td><td class="center">Hộp</td><td class="num">1</td><td class="num">100.000</td><td class="num">100.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">29</td><td>Ống 60</td><td class="center">Cây</td><td class="num">3</td><td class="num">135.000</td><td class="num">405.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">30</td><td>Nối răng thau 49</td><td class="center">Cái</td><td class="num">20</td><td class="num">17.000</td><td class="num">340.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">31</td><td>Ống PP Ø32 nóng</td><td class="center">Mét</td><td class="num">30</td><td class="num">30.000</td><td class="num">900.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">32</td><td>Nối PP 32 nóng</td><td class="center">Cái</td><td class="num">2</td><td class="num">50.000</td><td class="num">100.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">33</td><td>Van 32 nóng</td><td class="center">Cái</td><td class="num">1</td><td class="num">250.000</td><td class="num">250.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">34</td><td>Tê 60</td><td class="center">Cái</td><td class="num">10</td><td class="num">14.000</td><td class="num">140.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">35</td><td>Co 60</td><td class="center">Cái</td><td class="num">10</td><td class="num">12.000</td><td class="num">120.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">36</td><td>Keo chà ron 20kg</td><td class="center">Thùng</td><td class="num">1</td><td class="num">400.000</td><td class="num">400.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">37</td><td>Giảm 90 › 60</td><td class="center">Cái</td><td class="num">2</td><td class="num">13.000</td><td class="num">26.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">38</td><td>Gạch 60x60 sửa chữa (13 viên)</td><td class="center">m²</td><td class="num">4,68</td><td class="num">170.000</td><td class="num">795.600</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">11/11</td><td class="center">39</td><td>Gạch 60x60 (10 viên)</td><td class="center">m²</td><td class="num">3,60</td><td class="num">170.000</td><td class="num">612.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">40</td><td>Ống</td><td class="center">Mét</td><td class="num">39</td><td class="num">30.000</td><td class="num">1.170.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">41</td><td>Nối</td><td class="center">Cái</td><td class="num">2</td><td class="num">50.000</td><td class="num">100.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">42</td><td>Tê</td><td class="center">Bộ</td><td class="num">1</td><td class="num">200.000</td><td class="num">200.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">43</td><td>Ống 90</td><td class="center">Cây</td><td class="num">6</td><td class="num">300.000</td><td class="num">1.800.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">44</td><td>Tê 90 › 60</td><td class="center">Cái</td><td class="num">2</td><td class="num">45.000</td><td class="num">90.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">45</td><td>Co 90</td><td class="center">Cái</td><td class="num">2</td><td class="num">35.000</td><td class="num">70.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">46</td><td>Keo dán ống 200g</td><td class="center">Hộp</td><td class="num">1</td><td class="num">50.000</td><td class="num">50.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">47</td><td>Đai dê 90</td><td class="center">Cái</td><td class="num">10</td><td class="num">7.000</td><td class="num">70.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">48</td><td>Đai dê 34</td><td class="center">Cái</td><td class="num">20</td><td class="num">3.000</td><td class="num">60.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">49</td><td>Tắc kê 4F</td><td class="center">Bịch</td><td class="num">5</td><td class="num">2.500</td><td class="num">12.500</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">50</td><td>Vít bake</td><td class="center">Nắm</td><td class="num">2</td><td class="num">7.000</td><td class="num">14.000</td></tr>
+      <tr><td class="center ct">KCN Giang Điền</td><td class="center">12/12</td><td class="center">51</td><td>Tiền xe giao hàng</td><td class="center">Chuyến</td><td class="num">1</td><td class="num">300.000</td><td class="num">300.000</td></tr>
+      <tr class="total sub"><td colspan="7" class="label">Cộng công trình KCN Giang Điền</td><td class="num">34.900.100</td></tr>
+      <tr class="total"><td colspan="7" class="label">Tổng tiền hàng</td><td class="num">170.594.100</td></tr>
+      <tr class="total"><td colspan="7" class="label">Đã thanh toán</td><td class="num">—</td></tr>
+      <tr class="total grand"><td colspan="7" class="label">Số dư còn lại</td><td class="num">170.594.100</td></tr>
+    </tbody></table>
+
+  <p class="amount-words">Số dư còn lại: 170.594.100đ <span style="font-weight:normal;">(Một trăm bảy mươi triệu, năm trăm chín mươi bốn nghìn, một trăm đồng)</span></p>
+  <p class="note-line"><b>Chia theo công trình:</b> Nhà ăn (135.694.000đ) · KCN Giang Điền (34.900.100đ)</p>
+  <p class="note-line"><b>Ghi chú:</b> <span class="fill" style="min-width:470px;">&nbsp;</span></p>
+
+  <div class="signatures">
+    <div class="sig"><div class="role">NGƯỜI LẬP PHIẾU</div><div class="hint">(Ký, họ tên)</div></div>
+    <div class="sig"><div class="role">KHÁCH HÀNG</div><div class="hint">(Ký, họ tên)</div></div>
+  </div>
+</body></html>
